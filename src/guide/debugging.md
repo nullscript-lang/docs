@@ -27,8 +27,6 @@ terminal.timeEnd("load");
 
 ## Pause the program
 
-The debugger and the profiler need [Node.js](https://nodejs.org).
-
 Stop at a line and look around:
 
 ```bash

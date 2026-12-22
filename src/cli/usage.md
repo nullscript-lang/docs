@@ -14,7 +14,6 @@ The `nsc` command builds, runs, converts, and inspects NullScript code. Run `nsc
 | `nsc convert` | Turn JavaScript into NullScript |
 | `nsc upgrade` | Update files written for version 2 |
 | `nsc init` | Create a project |
-| `nsc add`, `nsc remove`, `nsc install` | Manage npm packages |
 | `nsc config` | Create or check `nsconfig.json` |
 | `nsc debug` | Debug or profile a file |
 | `nsc analyze` | Write a build report |
@@ -24,8 +23,6 @@ The `nsc` command builds, runs, converts, and inspects NullScript code. Run `nsc
 | `nsc keywords` | List every keyword |
 | `nsc complete` | Print completions for an editor |
 | `nsc system` | Show versions |
-| `nsc setup` | Install `nsc` and a runtime for your user account |
-| `nsc self` | Update or remove NullScript |
 
 ## Build and run
 
@@ -67,7 +64,7 @@ It finds the same problems as `nsc build` and writes nothing. [Error messages](/
 ```bash
 nsc run hello.ns
 nsc run hello.ns first --second    # Arguments are passed to your program
-nsc run --runtime node hello.ns    # Use Node.js instead of Bun
+nsc run --runtime node hello.ns    # Use Node.js even if Bun is installed
 ```
 
 Input, output, and the exit code are those of your program, and errors point to the original `.ns` line. Imported `.ns` files are compiled automatically. If the check finds an error, the program does not start.
@@ -123,16 +120,6 @@ nsc init --force                   # Allow a non-empty directory
 ```
 
 Existing files are never overwritten.
-
-### `nsc add`, `nsc remove`, `nsc install`
-
-```bash
-nsc add chalk                      # Add a package
-nsc remove chalk
-nsc install                        # Install everything in package.json
-```
-
-Packages come from npm. If the project has a `package-lock.json` and Node.js is installed, `npm` does the work, so the lock file stays correct. Otherwise Bun does it.
 
 ### `nsc config`
 
@@ -215,16 +202,6 @@ nsc complete src/app.ns --line 10 --column 5 --format json
 ```bash
 nsc system
 ```
-
-### `nsc setup` and `nsc self`
-
-```bash
-nsc setup                          # Install nsc and Bun into ~/.nullscript
-nsc self update                    # Install the newest version
-nsc self uninstall                 # Remove NullScript and its runtime
-```
-
-See [Installation](/guide/installation).
 
 ## Continuous integration
 

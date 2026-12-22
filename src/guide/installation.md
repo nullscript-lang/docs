@@ -1,80 +1,48 @@
 # Installation
 
-One command installs `nsc` and a fast runtime for your programs. You need nothing else, not even Node.js.
+You need [Node.js](https://nodejs.org) 18 or higher.
 
-## macOS and Linux
+## Install for every project
 
 ```bash
-curl -fsSL https://nullscript.js.org/install.sh | sh
+npm install -g nullscript
 ```
 
-## Windows
-
-Run this in PowerShell:
-
-```powershell
-irm https://nullscript.js.org/install.ps1 | iex
-```
-
-## Check that it works
-
-Open a new terminal:
+Check that it works:
 
 ```bash
 nsc --version
-nsc init my-app
+nsc system
 ```
 
-## Download one file instead
-
-Each [release](https://github.com/nullscript-lang/nullscript/releases/latest) has one file per system. Download it and run it.
-
-| System | File |
-| --- | --- |
-| macOS, Apple silicon | `nullscript-setup-darwin-arm64` |
-| macOS, Intel | `nullscript-setup-darwin-x64` |
-| Linux, x64 | `nullscript-setup-linux-x64` |
-| Linux, arm64 | `nullscript-setup-linux-arm64` |
-| Windows | `nullscript-setup-win32-x64.exe` |
-
-On macOS and Linux, make it executable first:
+## Install in one project
 
 ```bash
-chmod +x nullscript-setup-darwin-arm64
-./nullscript-setup-darwin-arm64
+npm install --save-dev nullscript
 ```
 
-The files are not signed yet. If you download them with a browser, macOS and Windows warn you before the first start. The commands above avoid this.
+Then run it with `npx`, or use `nsc` in the `scripts` of `package.json`:
 
-## What gets installed
+```json
+{
+  "scripts": {
+    "build": "nsc build",
+    "start": "nsc run src/main.ns"
+  }
+}
+```
 
-Everything goes into `.nullscript` in your home folder. No administrator rights are needed.
-
-| Part | Purpose |
-| --- | --- |
-| `bin/nsc` | The compiler and every command |
-| `runtime/` | [Bun](https://bun.com), which runs your programs. About 140 MB |
-| A line in your shell profile, or your user `PATH` on Windows | Lets the terminal find `nsc` |
-
-Each download is compared with its checksum before it is used.
-
-| Option of `nsc setup` | Effect |
-| --- | --- |
-| `--no-runtime` | Do not install Bun. Programs then run with Node.js |
-| `--no-path` | Do not change your `PATH` |
-
-Add them to the install command like this: `curl -fsSL https://nullscript.js.org/install.sh | sh -s -- --no-runtime`. Set `NULLSCRIPT_HOME` to install into another folder.
-
-## Update or remove
+## Try it once
 
 ```bash
-nsc self update
-nsc self uninstall
+npx --package nullscript nsc --version
 ```
 
-## Bun or Node.js
+Plain `npx nsc` only works inside a project that has `nullscript` installed. Anywhere else, npm looks for a different package named `nsc`.
 
-`nsc run`, `nsc dev`, and `nsc test` use Bun when version 1.5 or newer is installed, and Node.js otherwise. Bun starts a small program in about 15 ms, Node.js in about 75 ms.
+## Start programs faster with Bun
+
+`nsc run`, `nsc dev`, and `nsc test` use [Bun](https://bun.com) when version 1.5 or newer is installed, and Node.js otherwise. A small program starts about 60 ms sooner with Bun.
 
 Bun supports nearly all of Node.js. If a package needs the real one, choose it for one run or for the whole terminal:
 
@@ -83,18 +51,19 @@ nsc run --runtime node src/main.ns
 export NULLSCRIPT_RUNTIME=node
 ```
 
-`nsc debug` always needs Node.js.
+`nsc debug` always uses Node.js.
 
-## Install with npm
+## Supported systems
 
-If you already use Node.js 18 or higher, npm works too. It pins the version for everyone who works on the project:
+The package contains ready-made programs for:
 
-```bash
-npm install --save-dev nullscript
-npx nsc --version
-```
+| System | Processor |
+| --- | --- |
+| macOS | Apple silicon, Intel |
+| Linux | x64, arm64 |
+| Windows | x64 |
 
-You can then use `nsc` in the `scripts` of `package.json`. Every command takes about 70 ms longer, because npm starts it through Node.js.
+On any other system, build it yourself.
 
 ## Build from source
 
