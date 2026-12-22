@@ -1,14 +1,14 @@
-# NullScript Best Practices
+# Best practices
 
-This guide outlines the recommended practices for writing clean, maintainable, and efficient NullScript code.
+Habits that keep NullScript code easy to read.
 
-## Code Style
+## Code style
 
-### Variable Declarations
+### Variable declarations
 
 Use the appropriate declaration keywords based on mutability:
 
-```javascript
+```nullscript
 // Use fixed for constants
 fixed PI = 3.14159;
 fixed BASE_URL = "https://api.example.com";
@@ -21,11 +21,11 @@ let userInput;
 var oldVar = "legacy"; // Not recommended
 ```
 
-### Function Declarations
+### Function declarations
 
 Use clear function names:
 
-```javascript
+```nullscript
 // Good: Clear name
 run calculateTotal(prices) {
   return prices.reduce((sum, price) => sum + price, 0);
@@ -43,11 +43,11 @@ run later fetchUserData(id) {
 }
 ```
 
-### Object Definitions
+### Object definitions
 
 Write clear and descriptive objects:
 
-```javascript
+```nullscript
 // Good: Clear property names
 fixed user = {
   id: "123",
@@ -67,11 +67,11 @@ fixed u = {
 };
 ```
 
-## Error Handling
+## Error handling
 
 Use structured error handling with descriptive error messages:
 
-```javascript
+```nullscript
 run processData(data) {
   test {
     let validated = validateData(data);
@@ -90,13 +90,13 @@ run processData(data) {
 }
 ```
 
-## Classes and Objects
+## Classes and objects
 
-### Class Structure
+### Class structure
 
 Organize class members logically:
 
-```javascript
+```nullscript
 model UserManager {
   // 1. Properties
   __init__() {
@@ -115,11 +115,11 @@ model UserManager {
 }
 ```
 
-### Object Creation
+### Object creation
 
 Use appropriate patterns for object creation:
 
-```javascript
+```nullscript
 // Factory function for complex objects
 run createUser(data) {
   return {
@@ -151,13 +151,13 @@ model RequestBuilder {
 }
 ```
 
-## Performance Optimization
+## Performance optimization
 
-### Loop Optimization
+### Loop optimization
 
 Choose appropriate loop constructs:
 
-```javascript
+```nullscript
 // For arrays, use map, filter, reduce
 fixed doubled = numbers.map(n => n * 2);
 
@@ -174,11 +174,11 @@ since (fixed key inside object) {
 }
 ```
 
-### Memory Management
+### Memory management
 
 Avoid memory leaks and manage resources properly:
 
-```javascript
+```nullscript
 model ResourceManager {
   __init__() {
     self.resources = fresh Set();
@@ -202,9 +202,9 @@ model ResourceManager {
 
 ## Testing
 
-Write comprehensive tests using your preferred testing framework:
+Test the compiled output with any JavaScript test framework:
 
-```javascript
+```nullscript
 // Test file: calculator.test.ns
 // Note: Use your preferred testing framework (Jest, Mocha, etc.)
 // This example shows the structure - adapt to your testing setup
@@ -233,7 +233,7 @@ run testCalculator() {
 
 Write clear and informative comments:
 
-```javascript
+```nullscript
 /**
  * Processes user data and returns a formatted result.
  * @param data - The raw user data to process
@@ -258,7 +258,7 @@ run calculateMetrics(data) {
 }
 ```
 
-## Project Structure
+## Project structure
 
 Organize your project files logically:
 
@@ -272,7 +272,7 @@ src/
   └── main.ns        # Entry point
 ```
 
-## Version Control
+## Version control
 
 Follow good version control practices:
 
@@ -286,7 +286,7 @@ Follow good version control practices:
 
 Follow security best practices:
 
-```javascript
+```nullscript
 // Input validation
 run validateInput(data) {
   whatever (!data || typeof data !== 'object') {
@@ -309,13 +309,13 @@ run sanitizeOutput(data) {
 }
 ```
 
-## Code Organization
+## Code organization
 
-### Module Structure
+### Module structure
 
 Organize your code into logical modules:
 
-```javascript
+```nullscript
 // utils/math.ns
 share run add(a, b) {
   return a + b;
@@ -332,11 +332,11 @@ let result = add(5, multiply(2, 3));
 speak.say(result); // 11
 ```
 
-### Configuration Management
+### Configuration management
 
 Keep configuration separate from business logic:
 
-```javascript
+```nullscript
 // config/settings.ns
 share fixed config = {
   apiUrl: process.env.API_URL || 'https://api.example.com',
@@ -359,7 +359,7 @@ run later fetchData(endpoint) {
 
 Use effective debugging techniques:
 
-```javascript
+```nullscript
 // Use speak.say for debugging
 run debugFunction(data) {
   speak.say('Input data:', data);
@@ -376,21 +376,17 @@ whatever (config.debug) {
 }
 ```
 
-## Performance Tips
+## Performance tips
 
-1. **Use appropriate data structures**
-2. **Avoid unnecessary object creation**
-3. **Cache expensive computations**
-4. **Use async/await properly**
-5. **Profile your code regularly**
+1. Use appropriate data structures
+2. Avoid unnecessary object creation
+3. Cache expensive computations
+4. Use async/await properly
+5. Profile your code regularly
 
-Remember: NullScript compiles to JavaScript, so all JavaScript performance best practices apply!
+Remember: NullScript compiles to JavaScript, so all JavaScript performance best practices apply.
 
-## Related Topics
+## Next
 
-Continue your learning journey with these advanced guides:
-
-- **[Advanced Async Patterns](../guide/async-patterns.md)** - Master asynchronous programming patterns
-- **[Module System](../guide/modules.md)** - Organize code with best practices
-- **[Class System](../guide/classes.md)** - Object-oriented programming patterns
-- **[JavaScript Compatibility](../guide/javascript-compatibility.md)** - Ensure smooth integration
+- [Modules](./modules.md) shows how to organize a project
+- [Async code](./async-patterns.md) covers errors and cancellation

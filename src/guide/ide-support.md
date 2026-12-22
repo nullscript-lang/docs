@@ -1,51 +1,10 @@
-# IDE Support
+# Other editors
 
-NullScript provides excellent development experience across different editors and IDEs through various extensions and integrations.
+Only [VS Code](./vscode-extension.md) has an official extension. For other editors, the settings below add basic keyword highlighting.
 
-## Visual Studio Code
+If your editor lets you pick a language for a file type, choosing JavaScript for `.ns` files is a good start. Strings and comments look right, but most NullScript words stay uncolored.
 
-The **NullScript Intelligence** extension is the most comprehensive IDE support available for NullScript development.
-
-### Quick Setup
-
-1. Install the [NullScript Intelligence](https://marketplace.visualstudio.com/items?itemName=nullscript-lang.nullscript-intelligence) extension
-2. Open any `.ns` file
-3. Start coding with full IntelliSense support!
-
-[📖 Full VS Code Extension Guide →](/guide/vscode-extension)
-
-## Language Server Protocol
-
-NullScript is built with Language Server Protocol (LSP) compatibility in mind, making it easy to add support to any LSP-compatible editor.
-
-### Supported Features
-
-- **Syntax Highlighting**: Full syntax highlighting for NullScript keywords
-- **Auto-completion**: Intelligent keyword and method suggestions
-- **Hover Information**: Contextual documentation on hover
-- **Error Detection**: Real-time syntax and semantic error checking
-- **Go to Definition**: Navigate to function and variable definitions
-- **Find References**: Find all usages of symbols
-
-## Other Editors
-
-### Sublime Text
-
-Create a NullScript syntax definition:
-
-1. Create `NullScript.sublime-syntax` in your Packages folder
-2. Add syntax rules based on JavaScript with NullScript keywords
-3. Associate `.ns` files with the NullScript syntax
-
-### Atom
-
-Use the Tree-sitter grammar system:
-
-1. Create a tree-sitter grammar for NullScript
-2. Generate syntax highlighting rules
-3. Package as an Atom extension
-
-### Vim/Neovim
+## Vim and neovim
 
 Create a Vim syntax file:
 
@@ -81,7 +40,7 @@ hi def link nsNumber Number
 let b:current_syntax = "nullscript"
 ```
 
-### Emacs
+## Emacs
 
 Create a major mode for NullScript:
 
@@ -102,9 +61,7 @@ Create a major mode for NullScript:
 (add-to-list 'auto-mode-alist '("\\.ns\\'" . nullscript-mode))
 ```
 
-## Web Editors
-
-### Monaco Editor
+## Monaco
 
 Add NullScript support to Monaco (used in VS Code Web):
 
@@ -172,151 +129,12 @@ monaco.languages.registerCompletionItemProvider("nullscript", {
 });
 ```
 
-### CodeMirror
+## Build your own
 
-Add NullScript mode to CodeMirror:
+`nsc complete` prints completions and problems as JSON, so any editor that can run a command can use it:
 
-```javascript
-import { LanguageSupport, LRLanguage } from "@codemirror/language";
-import { parser } from "./nullscript-parser"; // Generated from grammar
-
-const nullscriptLanguage = LRLanguage.define({
-  parser: parser,
-  languageData: {
-    commentTokens: { line: "//", block: { open: "/*", close: "*/" } },
-    indentOnInput: /^\s*[{}]$/,
-  },
-});
-
-export function nullscript() {
-  return new LanguageSupport(nullscriptLanguage);
-}
+```bash
+nsc complete src/main.ns --line 10 --column 5 --format json
 ```
 
-## Development Tools Integration
-
-### Prettier
-
-Configure Prettier to format NullScript files:
-
-```json
-{
-  "overrides": [
-    {
-      "files": "*.ns",
-      "options": {
-        "parser": "babel",
-        "printWidth": 80,
-        "tabWidth": 2,
-        "useTabs": false,
-        "semi": true,
-        "singleQuote": true,
-        "trailingComma": "es5"
-      }
-    }
-  ]
-}
-```
-
-### ESLint
-
-Create ESLint configuration for NullScript:
-
-```javascript
-// eslint-plugin-nullscript
-module.exports = {
-  rules: {
-    "use-nullscript-keywords": {
-      create(context) {
-        return {
-          FunctionDeclaration(node) {
-            if (node.type === "FunctionDeclaration") {
-              context.report({
-                node,
-                message: 'Use "run" instead of "function" in NullScript',
-                fix(fixer) {
-                  return fixer.replaceText(
-                    node,
-                    node.source().replace("function", "run"),
-                  );
-                },
-              });
-            }
-          },
-        };
-      },
-    },
-  },
-};
-```
-
-### Webpack
-
-Configure Webpack to handle `.ns` files:
-
-```javascript
-module.exports = {
-  module: {
-    rules: [
-      {
-        test: /\.ns$/,
-        use: [
-          {
-            loader: "babel-loader",
-            options: {
-              presets: ["@babel/preset-env"],
-            },
-          },
-          {
-            loader: "nullscript-loader", // Custom loader to transpile .ns to .js
-          },
-        ],
-      },
-    ],
-  },
-};
-```
-
-## GitHub Integration
-
-### Syntax Highlighting
-
-GitHub automatically detects `.ns` files and provides basic syntax highlighting through Linguist.
-
-### Adding to Linguist
-
-To improve GitHub support, contribute to [GitHub Linguist](https://github.com/github/linguist):
-
-```yaml
-# languages.yml
-NullScript:
-  type: programming
-  color: "#f1e05a"
-  extensions:
-    - ".ns"
-  tm_scope: source.nullscript
-  ace_mode: javascript
-  language_id: 998
-```
-
-### VS Code Web
-
-The NullScript Intelligence extension works in VS Code for the Web (vscode.dev), providing full IDE support in the browser.
-
-## Community Extensions
-
-### Popular Extensions
-
-- **NullScript Intelligence** (Official) - Full IDE support for VS Code
-- **NullScript Snippets** - Additional code snippets
-- **NullScript Themes** - Syntax highlighting themes optimized for NullScript
-
-### Creating Your Own Extension
-
-See our [Extension Development Guide](https://github.com/nullscript-lang/nullscript/blob/main/docs/EXTENSION_DEVELOPMENT.md) for creating IDE extensions.
-
-## Related
-
-- [VS Code Extension](/guide/vscode-extension) - Detailed VS Code extension documentation
-- [Installation](/guide/installation) - Setting up NullScript development environment
-- [CLI Usage](/cli/usage) - Command-line tools for NullScript development
+`nsc keywords --format json` prints every keyword. The VS Code extension's [TextMate grammar](https://github.com/nullscript-lang/nullscript-intelligence/blob/main/syntaxes/nullscript.tmLanguage.json) also works in Sublime Text and other editors that read that format.

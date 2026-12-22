@@ -1,12 +1,10 @@
-# Complete Syntax Reference
+# Syntax
 
-> **All NullScript Syntax in One Place**
+Every construct in one place. For single words, see [Keywords](./keywords.md).
 
-This comprehensive reference covers every aspect of NullScript syntax, from basic keywords to advanced language features.
+## Basic syntax
 
-## Basic Syntax
-
-### **File Extension**
+### File extension
 
 NullScript files use the `.ns` extension:
 
@@ -17,7 +15,7 @@ utils.ns        # Utility functions
 components.ns   # React components
 ```
 
-### **Comments**
+### Comments
 
 ```javascript
 // Single-line comment
@@ -27,20 +25,20 @@ components.ns   # React components
 // NullScript also supports JavaScript-style comments
 ```
 
-### **Semicolons**
+### Semicolons
 
 Semicolons are optional but recommended:
 
-```javascript
+```nullscript
 run greet() {
   speak.say("Hello")  // No semicolon needed
   return "Hello"       // But recommended for clarity
 }
 ```
 
-## Keywords and Operators
+## Keywords and operators
 
-### **Variable Declarations**
+### Variable declarations
 
 | JavaScript | NullScript | Description                                     |
 | ---------- | ---------- | ----------------------------------------------- |
@@ -48,7 +46,7 @@ run greet() {
 | `let`      | `let`      | Declare a mutable variable                      |
 | `var`      | `var`      | Function-scoped variable (avoid in modern code) |
 
-```javascript
+```nullscript
 // Variable declarations
 fixed MAX_RETRIES = 3;           // Constant
 let currentAttempt = 0;          // Mutable
@@ -59,88 +57,90 @@ fixed { name, age } = person;
 fixed [first, second] = array;
 ```
 
-### **Function Declarations**
+### Function declarations
 
 | JavaScript | NullScript | Description                       |
 | ---------- | ---------- | --------------------------------- |
 | `function` | `run`      | Declare a function                |
 | `=>`       | `=>`       | Arrow function syntax (unchanged) |
 
-```javascript
+```nullscript
 // Function declarations
 run greet(name) {
   return `Hello, ${name}!`;
 }
 
 // Arrow functions (unchanged)
-const greetArrow = (name) => `Hello, ${name}!`;
-const processData = (data) => {
+fixed greetArrow = (name) => `Hello, ${name}!`;
+fixed processData = (data) => {
   return data.map(item => item.name);
 };
 ```
 
-### **Console Methods**
+### Console methods
 
-| JavaScript        | NullScript        | Description                  |
-| ----------------- | ----------------- | ---------------------------- |
-| `console.log()`   | `speak.say()`     | Print information to console |
-| `console.error()` | `speak.scream()`  | Print error to console       |
-| `console.warn()`  | `speak.whisper()` | Print warning to console     |
-| `console.info()`  | `speak.tell()`    | Print info to console        |
-| `console.debug()` | `speak.murmur()`  | Print debug info to console  |
+| JavaScript | NullScript | Description |
+| --- | --- | --- |
+| `console.log()` | `speak.say()` | Print a message |
+| `console.info()` | `speak.whisper()` | Print info |
+| `console.warn()` | `speak.yell()` | Print a warning |
+| `console.error()` | `speak.scream()` | Print an error |
+| `console.debug()` | `speak.peek()` | Print debug output |
 
-```javascript
+```nullscript
 // Console methods
 speak.say("This is information");
 speak.scream("This is an error!");
-speak.whisper("This is a warning");
-speak.tell("This is info");
-speak.murmur("This is debug info");
+speak.yell("This is a warning");
+speak.whisper("This is info");
+speak.peek("This is debug info");
 ```
 
-### **Boolean Values**
+### Boolean values
 
 | JavaScript | NullScript | Description         |
 | ---------- | ---------- | ------------------- |
 | `true`     | `yes`      | Boolean true value  |
 | `false`    | `no`       | Boolean false value |
 
-```javascript
+```nullscript
 // Boolean values
 fixed isActive = yes;
 fixed isHidden = no;
 fixed hasPermission = yes;
 ```
 
-### **Control Flow Keywords**
+### Control flow keywords
 
-| JavaScript | NullScript           | Description                    |
-| ---------- | -------------------- | ------------------------------ |
-| `if`       | `whatever`           | Conditional statement          |
-| `else`     | `otherwise`          | Else clause                    |
-| `else if`  | `otherwise whatever` | Else if clause                 |
-| `switch`   | `choose`             | Switch statement               |
-| `case`     | `option`             | Case in switch                 |
-| `default`  | `fallback`           | Default case                   |
-| `for`      | `when`               | For loop                       |
-| `while`    | `during`             | While loop                     |
-| `do`       | `do`                 | Do-while loop (unchanged)      |
-| `break`    | `break`              | Break statement (unchanged)    |
-| `continue` | `continue`           | Continue statement (unchanged) |
+| JavaScript | NullScript | Description |
+| --- | --- | --- |
+| `if` | `whatever` | Conditional statement |
+| `else` | `otherwise` | Else clause |
+| `else if` | `otherwise whatever` | Else if clause |
+| `switch` | `switch` | Switch statement (unchanged) |
+| `case` | `case` | Case in switch (unchanged) |
+| `default` | `done` | Default case in switch |
+| `for` | `since` | For loop |
+| `while` | `when` | While loop |
+| `do` | `do` | Do-while loop (unchanged) |
+| `break` | `stop` | Leave a loop or switch |
+| `continue` | `keepgoing` | Skip to the next iteration |
 
-### **Class Keywords**
+### Class keywords
 
-| JavaScript    | NullScript | Description                         |
-| ------------- | ---------- | ----------------------------------- |
-| `class`       | `model`    | Define a class                      |
-| `new`         | `fresh`    | Create new instance                 |
-| `this`        | `self`     | Reference to current instance       |
-| `constructor` | `__init__` | Class constructor                   |
-| `extends`     | `extends`  | Class inheritance (unchanged)       |
-| `super`       | `super`    | Call parent constructor (unchanged) |
-| `static`      | `static`   | Static methods (unchanged)          |
+| JavaScript | NullScript | Description |
+| --- | --- | --- |
+| `class` | `model` | Define a class |
+| `new` | `fresh` | Create new instance |
+| `this` | `self` | Reference to current instance |
+| `constructor` | `__init__` | Class constructor |
+| `extends` | `inherits` | Class inheritance |
+| `super` | `parent` | Parent class |
+| `static` | `forever` | Static method or field |
+| `get` | `getter` | Getter |
+| `set` | `setter` | Setter |
 
-### **Module Keywords**
+### Module keywords
 
 | JavaScript | NullScript | Description                |
 | ---------- | ---------- | -------------------------- |
@@ -149,27 +149,27 @@ fixed hasPermission = yes;
 | `from`     | `from`     | Import source (unchanged)  |
 | `default`  | `default`  | Default export (unchanged) |
 
-### **Error Handling**
+### Error handling
 
-| JavaScript | NullScript | Description               |
-| ---------- | ---------- | ------------------------- |
-| `try`      | `test`     | Try block                 |
-| `catch`    | `grab`     | Catch block               |
-| `finally`  | `finally`  | Finally block (unchanged) |
-| `throw`    | `throw`    | Throw error (unchanged)   |
+| JavaScript | NullScript | Description |
+| --- | --- | --- |
+| `try` | `test` | Try block |
+| `catch` | `grab` | Catch block |
+| `finally` | `atLast` | Finally block |
+| `throw` | `trigger` | Throw error |
 
-### **Async/Await**
+### Async/Await
 
 | JavaScript | NullScript | Description    |
 | ---------- | ---------- | -------------- |
 | `async`    | `later`    | Async function |
 | `await`    | `hold`     | Await promise  |
 
-## Control Flow
+## Control flow
 
-### **Conditional Statements**
+### Conditional statements
 
-```javascript
+```nullscript
 // Basic if-else
 whatever (user.isLoggedIn) {
   speak.say("Welcome back!");
@@ -187,63 +187,53 @@ whatever (user.role === 'admin') {
 }
 
 // Ternary operator (unchanged)
-const message = user.isLoggedIn ? "Welcome!" : "Please log in";
+fixed message = user.isLoggedIn ? "Welcome!" : "Please log in";
 ```
 
-### **Switch Statements**
+### Switch statements
 
-```javascript
-// Switch statement
-choose (user.role) {
-  option 'admin':
+```nullscript
+switch (user.role) {
+  case 'admin':
     speak.say("Full access granted");
-    break;
-  option 'moderator':
-    speak.say("Moderate access granted");
-    break;
-  option 'user':
+    stop;
+  case 'user':
     speak.say("Basic access granted");
-    break;
-  fallback:
+    stop;
+  done:
     speak.say("Guest access granted");
 }
 ```
 
-### **Loops**
+### Loops
 
-```javascript
-// For loop
-when (let i = 0; i < 5; i++) {
+```nullscript
+since (let i = 0; i less 5; i++) {
   speak.say(`Count: ${i}`);
 }
 
-// For...of loop (unchanged)
-for (const item of items) {
+since (fixed item part items) {
   speak.say(item.name);
 }
 
-// For...in loop (unchanged)
-for (const key in object) {
+since (fixed key inside object) {
   speak.say(`${key}: ${object[key]}`);
 }
 
-// While loop
-during (condition) {
-  // Loop body
-  break; // Exit loop
+when (condition) {
+  stop;
 }
 
-// Do-while loop
 do {
-  // Loop body
-} during (condition);
+  keepgoing;
+} when (condition);
 ```
 
 ## Functions
 
-### **Function Declarations**
+### Function declarations
 
-```javascript
+```nullscript
 // Basic function
 run greet(name) {
   return `Hello, ${name}!`;
@@ -265,39 +255,39 @@ run sum(...numbers) {
 }
 
 // Arrow functions (unchanged)
-const multiply = (a, b) => a * b;
-const processItems = (items) => items.map(item => item.name);
+fixed multiply = (a, b) => a * b;
+fixed processItems = (items) => items.map(item => item.name);
 ```
 
-### **Function Types**
+### Function types
 
-```javascript
+```nullscript
 // Regular function
 run regularFunction() {
   return "Hello";
 }
 
 // Arrow function (unchanged)
-const arrowFunction = () => "Hello";
+fixed arrowFunction = () => "Hello";
 
-// Generator function (unchanged)
-function* generatorFunction() {
-  yield 1;
-  yield 2;
+// Generator function
+run* generatorFunction() {
+  pause 1;
+  pause 2;
 }
 
 // Async function
 later asyncFunction() {
-  const result = hold fetch('/api/data');
+  fixed result = hold fetch('/api/data');
   return hold result.json();
 }
 ```
 
-## Classes and Objects
+## Classes and objects
 
-### **Class Definition**
+### Class definition
 
-```javascript
+```nullscript
 // Basic class
 model User {
   __init__(name, email) {
@@ -333,9 +323,9 @@ fixed user = fresh User("Alice", "alice@example.com");
 fixed admin = fresh Admin("Bob", "bob@example.com", ["read", "write", "delete"]);
 ```
 
-### **Object Literals**
+### Object literals
 
-```javascript
+```nullscript
 // Object creation
 fixed person = {
   name: "Alice",
@@ -358,9 +348,9 @@ fixed updatedPerson = { ...person, age: 31 };
 
 ## Modules
 
-### **Import Statements**
+### Import statements
 
-```javascript
+```nullscript
 // Named imports
 use { useState, useEffect } from 'react';
 use { format, parseISO } from 'date-fns';
@@ -379,9 +369,9 @@ use { useState as useLocalState } from 'react';
 use * as utils from './utils.ns';
 ```
 
-### **Export Statements**
+### Export statements
 
-```javascript
+```nullscript
 // Named exports
 run formatDate(date) {
   return date.toLocaleDateString();
@@ -402,14 +392,14 @@ share default App;
 
 // Re-exporting
 share { formatDate } from './dateUtils.ns';
-share default from './MainComponent.ns';
+share { default } from './MainComponent.ns';
 ```
 
-## Advanced Features
+## Advanced features
 
-### **Template Literals**
+### Template literals
 
-```javascript
+```nullscript
 // Basic template literals (unchanged)
 fixed name = "Alice";
 fixed greeting = `Hello, ${name}!`;
@@ -429,9 +419,9 @@ run highlight(strings, ...values) {
 }
 ```
 
-### **Destructuring**
+### Destructuring
 
-```javascript
+```nullscript
 // Array destructuring
 fixed [first, second, ...rest] = [1, 2, 3, 4, 5];
 
@@ -445,9 +435,9 @@ fixed { address: { city, country } } = user;
 fixed { name = "Anonymous", age = 18 } = user;
 ```
 
-### **Spread and Rest**
+### Spread and rest
 
-```javascript
+```nullscript
 // Array spread
 fixed numbers = [1, 2, 3];
 fixed moreNumbers = [...numbers, 4, 5];
@@ -466,7 +456,7 @@ fixed [first, ...rest] = [1, 2, 3, 4, 5];
 fixed { name, ...otherProps } = user;
 ```
 
-### **Optional Chaining and Nullish Coalescing**
+### Optional chaining and nullish coalescing
 
 ```javascript
 // Optional chaining (unchanged)
@@ -478,9 +468,9 @@ const displayName = user.name ?? "Anonymous";
 const retryCount = config.retries ?? 3;
 ```
 
-## JavaScript Compatibility
+## JavaScript compatibility
 
-### **What Works Unchanged**
+### What works unchanged
 
 ```javascript
 // All JavaScript syntax works
@@ -504,29 +494,11 @@ async function fetchData() {
 }
 ```
 
-### **Mixed Usage**
+## Testing syntax
 
-```javascript
-// Mix JavaScript and NullScript
-function legacyFunction() {  // JavaScript function
-  return "legacy";
-}
+### Jest testing
 
-run modernFunction() {        // NullScript function
-  return "modern";
-}
-
-// Use both in the same file
-const legacy = legacyFunction();
-const modern = modernFunction();
-speak.say(`${legacy} + ${modern}`);
-```
-
-## Testing Syntax
-
-### **Jest Testing**
-
-```javascript
+```nullscript
 // Test file: user.test.ns
 use { User } from './user.ns';
 
@@ -549,91 +521,61 @@ describe('User Class', () => {
 });
 ```
 
-## Common Pitfalls
+## Common pitfalls
 
-### **1. Keyword Conflicts**
+### Keyword conflicts
 
 ```javascript
-// ❌ Don't use reserved keywords as variable names
+// Don't use reserved keywords as variable names
 let run = "function"; // 'run' is a keyword
 let whatever = "if"; // 'whatever' is a keyword
 
-// ✅ Use descriptive names instead
+// Use descriptive names instead
 let functionName = "function";
 let conditionType = "if";
 ```
 
-### **2. Module Import/Export Consistency**
+### Module import/export consistency
 
-```javascript
-// ❌ Mixing import styles
-use { useState } from 'react';
-import { useEffect } from 'react';  // Inconsistent
-
-// ✅ Use consistent NullScript syntax
+```nullscript
 use { useState, useEffect } from 'react';
 ```
 
-### **3. Boolean Value Usage**
+### Boolean value usage
 
-```javascript
-// ❌ Mixing boolean values
-let isActive = true; // JavaScript style
-let isHidden = no; // NullScript style
-
-// ✅ Use consistent NullScript style
+```nullscript
 let isActive = yes;
 let isHidden = no;
 ```
 
-## Quick Reference Card
+## Quick reference card
 
-### **Essential Keywords**
+### Essential keywords
 
-```javascript
-fixed; // const
-let // let (unchanged)
-  run; // function
-speak.say(); // console.log()
-yes; // true
-no; // false
-whatever; // if
-otherwise; // else
-when; // for
-during; // while
-model; // class
-fresh; // new
-self; // this
-use; // import
-share; // export
-test; // try
-grab; // catch
-later; // async
-hold; // await
+See the [Keywords Reference](./keywords.md) for the full list, or run `nsc keywords`.
+
+### Common patterns
+
+```nullscript
+run functionName(param) {
+  return param;
+}
+
+whatever (condition) {
+  first();
+} otherwise {
+  second();
+}
+
+since (let i = 0; i less n; i++) {
+  third(i);
+}
+
+model ClassName {
+  run __init__() {
+    self.ready = yes;
+  }
+}
+
+share { functionName };
 ```
-
-### **Common Patterns**
-
-```javascript
-// Function declaration
-run functionName(param) { ... }
-
-// Conditional
-whatever (condition) { ... } otherwise { ... }
-
-// Loop
-when (let i = 0; i < n; i++) { ... }
-
-// Class
-model ClassName { __init__() { ... } }
-
-// Import/Export
-use { name } from 'module';
-share { name };
-```
-
----
-
-**Need more details on specific features?** 📖
-
-[View Keywords](../reference/keywords.md) | [Try Examples](../examples/basic.md) | [Use Playground](../playground.md)

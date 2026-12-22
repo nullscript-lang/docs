@@ -1,0 +1,31 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import { instantiateCompiler } from "../.vitepress/playground/instantiate.js";
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const compile = await instantiateCompiler(
+  readFileSync(path.join(root, ".vitepress/playground/nullscript.wasm")),
+);
+
+const pages = readdirSync(path.join(root, "src"), { recursive: true })
+  .filter((file) => file.endsWith(".md"))
+  .map((file) => path.join("src", file));
+
+let samples = 0;
+let failures = 0;
+
+for (const page of pages) {
+  const text = readFileSync(path.join(root, page), "utf8");
+  for (const match of text.matchAll(/^```nullscript\n(.*?)^```/gms)) {
+    samples += 1;
+    const firstLine = text.slice(0, match.index).split("\n").length;
+    for (const { line, column, message } of compile(match[1]).diagnostics) {
+      failures += 1;
+      console.error(`${page}:${firstLine + line}:${column} ${message}`);
+    }
+  }
+}
+
+console.log(`Checked ${samples} samples in ${pages.length} pages.`);
+process.exitCode = failures > 0 ? 1 : 0;

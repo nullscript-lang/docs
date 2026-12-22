@@ -1,10 +1,8 @@
-# Class System
+# Classes
 
-> **Master object-oriented programming in NullScript with expressive and intuitive class syntax**
+`model` declares a class, `__init__` is its constructor, and `self` is the current instance.
 
-NullScript transforms JavaScript's class syntax into more readable and expressive patterns using `model`, `self`, `__init__`, and other intuitive keywords. This guide covers everything from basic classes to advanced inheritance patterns.
-
-## Core Class Keywords
+## Core class keywords
 
 | NullScript | JavaScript    | Description                    |
 | ---------- | ------------- | ------------------------------ |
@@ -15,11 +13,11 @@ NullScript transforms JavaScript's class syntax into more readable and expressiv
 | `fresh`    | `new`         | Create new instance            |
 | `super`    | `super`       | Call parent constructor/method |
 
-## Basic Class Definition
+## Basic class definition
 
-### Simple Class
+### Simple class
 
-```javascript
+```nullscript
 model Calculator {
     __init__() {
         self.result = 0;
@@ -46,9 +44,9 @@ calc.add(5).subtract(2);
 speak.say("Result:", calc.getResult());  // 3
 ```
 
-### Class with Parameters
+### Class with parameters
 
-```javascript
+```nullscript
 model User {
     __init__(name, email, role = 'user') {
         self.name = name;
@@ -79,11 +77,11 @@ speak.say(user.getDisplayName());  // "Alice (alice@example.com)"
 user.updateEmail("alice.new@example.com");
 ```
 
-## Inheritance and Polymorphism
+## Inheritance and polymorphism
 
-### Basic Inheritance
+### Basic inheritance
 
-```javascript
+```nullscript
 model Person {
     __init__(name, age) {
         self.name = name;
@@ -125,9 +123,9 @@ speak.say(student.introduce());
 speak.say("Birth year:", student.getBirthYear());
 ```
 
-### Method Overriding
+### Method overriding
 
-```javascript
+```nullscript
 model Animal {
     __init__(name) {
         self.name = name;
@@ -185,14 +183,14 @@ for (let animal of animals) {
 }
 ```
 
-## Advanced Class Patterns
+## Advanced class patterns
 
-### Abstract Base Classes
+### Abstract base classes
 
-```javascript
+```nullscript
 model DatabaseConnection {
     __init__() {
-        if (self.constructor === DatabaseConnection) {
+        whatever (self.constructor === DatabaseConnection) {
             trigger fresh fail("DatabaseConnection is abstract and cannot be instantiated");
         }
     }
@@ -228,14 +226,14 @@ model MySQLConnection inherits DatabaseConnection {
     }
 
     run disconnect() {
-        if (self.connection) {
+        whatever (self.connection) {
             self.connection = null;
             speak.say("Disconnected from MySQL");
         }
     }
 
     run query(sql) {
-        if (!self.connection) {
+        whatever (!self.connection) {
             trigger fresh fail("Not connected to database");
         }
         return `Executed: ${sql}`;
@@ -243,12 +241,12 @@ model MySQLConnection inherits DatabaseConnection {
 }
 ```
 
-### Singleton Pattern
+### Singleton pattern
 
-```javascript
+```nullscript
 model DatabaseConnection {
     __init__() {
-        if (DatabaseConnection.instance) {
+        whatever (DatabaseConnection.instance) {
             return DatabaseConnection.instance;
         }
 
@@ -257,7 +255,7 @@ model DatabaseConnection {
     }
 
     run connect() {
-        if (!self.connection) {
+        whatever (!self.connection) {
             self.connection = { status: 'connected' };
             speak.say("Database connected");
         }
@@ -265,7 +263,7 @@ model DatabaseConnection {
     }
 
     run disconnect() {
-        if (self.connection) {
+        whatever (self.connection) {
             self.connection = null;
             speak.say("Database disconnected");
         }
@@ -278,9 +276,9 @@ let db2 = fresh DatabaseConnection();
 speak.say(db1 === db2);  // true
 ```
 
-### Factory Pattern
+### Factory pattern
 
-```javascript
+```nullscript
 model VehicleFactory {
     run createVehicle(type, config) {
         whatever (type === 'car') {
@@ -328,23 +326,23 @@ car.start();
 bike.start();
 ```
 
-### Observer Pattern
+### Observer pattern
 
-```javascript
+```nullscript
 model EventEmitter {
     __init__() {
         self.events = {};
     }
 
     run on(event, callback) {
-        if (!self.events[event]) {
+        whatever (!self.events[event]) {
             self.events[event] = [];
         }
         self.events[event].push(callback);
     }
 
     run emit(event, data) {
-        if (self.events[event]) {
+        whatever (self.events[event]) {
             for (let callback of self.events[event]) {
                 callback(data);
             }
@@ -352,9 +350,9 @@ model EventEmitter {
     }
 
     run off(event, callback) {
-        if (self.events[event]) {
+        whatever (self.events[event]) {
             let index = self.events[event].indexOf(callback);
-            if (index > -1) {
+            whatever (index > -1) {
                 self.events[event].splice(index, 1);
             }
         }
@@ -374,7 +372,7 @@ model UserManager inherits EventEmitter {
 
     run removeUser(userId) {
         let index = self.users.findIndex(user => user.id === userId);
-        if (index > -1) {
+        whatever (index > -1) {
             let user = self.users.splice(index, 1)[0];
             self.emit('userRemoved', user);
         }
@@ -397,11 +395,11 @@ userManager.addUser(user);
 userManager.removeUser(user.id);
 ```
 
-## Encapsulation and Privacy
+## Encapsulation and privacy
 
-### Private Fields (Convention)
+### Private fields (convention)
 
-```javascript
+```nullscript
 model BankAccount {
     __init__(accountNumber, initialBalance) {
         self._accountNumber = accountNumber;  // Convention: _ means private
@@ -410,7 +408,7 @@ model BankAccount {
     }
 
     run deposit(amount) {
-        if (amount > 0) {
+        whatever (amount > 0) {
             self._balance += amount;
             self._addTransaction('deposit', amount);
             return true;
@@ -419,7 +417,7 @@ model BankAccount {
     }
 
     run withdraw(amount) {
-        if (amount > 0 && amount <= self._balance) {
+        whatever (amount > 0 && amount <= self._balance) {
             self._balance -= amount;
             self._addTransaction('withdrawal', amount);
             return true;
@@ -451,9 +449,9 @@ model BankAccount {
 }
 ```
 
-### Getters and Setters
+### Getters and setters
 
-```javascript
+```nullscript
 model Temperature {
     __init__(celsius) {
         self._celsius = celsius;
@@ -466,7 +464,7 @@ model Temperature {
 
     // Setter
     set celsius(value) {
-        if (value < -273.15) {
+        whatever (value < -273.15) {
             trigger fresh fail("Temperature cannot be below absolute zero");
         }
         self._celsius = value;
@@ -503,11 +501,11 @@ temp.fahrenheit = 100;  // Automatically converts to Celsius
 speak.say(`New Celsius: ${temp.celsius}°C`);
 ```
 
-## Testing Classes
+## Testing classes
 
-### Unit Testing
+### Unit testing
 
-```javascript
+```nullscript
 // calculator.test.ns
 use { Calculator } from './calculator.ns';
 
@@ -543,9 +541,9 @@ describe('Calculator', () => {
 });
 ```
 
-### Mocking and Stubbing
+### Mocking and stubbing
 
-```javascript
+```nullscript
 // user-service.test.ns
 use { UserService } from './user-service.ns';
 
@@ -569,7 +567,7 @@ describe('UserService', () => {
     });
 
     test('should create user successfully', async () => {
-        const result = await userService.createUser('Alice', 'alice@example.com');
+        fixed result = await userService.createUser('Alice', 'alice@example.com');
 
         expect(User).toHaveBeenCalledWith('Alice', 'alice@example.com');
         expect(result.name).toBe('Alice');
@@ -578,18 +576,18 @@ describe('UserService', () => {
 });
 ```
 
-## Performance and Best Practices
+## Performance and best practices
 
-### 1. **Use Composition Over Inheritance**
+### Use composition over inheritance
 
-```javascript
-// ❌ Bad: Deep inheritance hierarchy
+```nullscript
+// Avoid: Deep inheritance hierarchy
 model Animal { /* ... */ }
 model Mammal inherits Animal { /* ... */ }
 model Dog inherits Mammal { /* ... */ }
 model GoldenRetriever inherits Dog { /* ... */ }
 
-// ✅ Good: Composition
+// Better: Composition
 model Dog {
     __init__(name, breed) {
         self.name = name;
@@ -612,9 +610,9 @@ model HealthTracker {
 }
 ```
 
-### 2. **Implement Proper Cleanup**
+### Implement proper cleanup
 
-```javascript
+```nullscript
 model ResourceManager {
     __init__() {
         self.resources = new Set();
@@ -625,7 +623,7 @@ model ResourceManager {
     }
 
     run removeResource(resource) {
-        if (self.resources.has(resource)) {
+        whatever (self.resources.has(resource)) {
             resource.cleanup();  // Ensure cleanup
             self.resources.delete(resource);
         }
@@ -640,9 +638,9 @@ model ResourceManager {
 }
 ```
 
-### 3. **Use Static Methods Appropriately**
+### Use static methods appropriately
 
-```javascript
+```nullscript
 model MathUtils {
     // Static method - doesn't need instance
     static run add(a, b) {
@@ -667,9 +665,9 @@ let utils = fresh MathUtils();
 let result = utils.calculateWithHistory(10, 2, MathUtils.multiply);
 ```
 
-### 4. **Implement Proper Error Handling**
+### Implement proper error handling
 
-```javascript
+```nullscript
 model DataValidator {
     __init__() {
         self.rules = new Map();
@@ -694,7 +692,7 @@ model DataValidator {
             }
         }
 
-        if (errors.length > 0) {
+        whatever (errors.length > 0) {
             trigger fresh ValidationError("Validation failed", errors);
         }
 
@@ -710,13 +708,7 @@ model ValidationError inherits fail {
 }
 ```
 
-## Related Topics
+## Next
 
-- **[Basic Concepts](../guide/basic-concepts.md)** - Foundation of NullScript
-- **[Modules](../guide/modules.md)** - Organizing classes into modules
-- **[Best Practices](../guide/best-practices.md)** - Object-oriented best practices
-- **[Testing](../guide/best-practices.md#testing)** - Testing classes and objects
-
----
-
-**Next Steps**: Practice class patterns in the [Playground](../playground.md) or explore [Advanced Examples](../examples/advanced.md) for complex object-oriented scenarios.
+- [Modules](./modules.md) shows how to share classes between files
+- [Advanced examples](../examples/advanced.md) has larger class designs

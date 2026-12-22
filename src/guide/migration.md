@@ -1,244 +1,170 @@
-# Migration Guide
+# Convert existing code
 
-> **From JavaScript to NullScript: A Smooth Transition**
+`nsc convert` rewrites a JavaScript file as NullScript, so you can move a project over one file at a time.
 
-This guide helps you migrate existing JavaScript projects to NullScript, whether you're converting entire projects or introducing NullScript gradually.
+## Convert a file
 
-## Why Migrate to NullScript?
-
-- **Zero Breaking Changes** - Your existing JavaScript code continues to work
-- **Gradual Adoption** - Convert files one at a time
-- **Full Compatibility** - All JavaScript libraries and frameworks work unchanged
-- **Enhanced Readability** - More expressive keywords make code self-documenting
-
-## Pre-Migration Checklist
-
-Before starting your migration:
-
-- [ ] Ensure your project has a build process (Webpack, Vite, etc.)
-- [ ] Have tests in place to verify functionality
-- [ ] Backup your original JavaScript files
-- [ ] Install NullScript CLI: `npm install -g nullscript`
-
-## Migration Strategies
-
-### Strategy 1: File-by-File Migration (Recommended)
-
-Convert individual files while keeping the rest in JavaScript:
+Pass the file to `nsc convert`:
 
 ```bash
-# Convert a single file
-nsc build src/utils.js --outDir dist/
-
-# Convert multiple files
-nsc build src/ --outDir dist/
+nsc convert src/math.js
 ```
 
-### Strategy 2: Gradual Keyword Replacement
-
-Start by replacing only the most common keywords:
+This turns `src/math.js`
 
 ```javascript
-// Before (JavaScript)
-function greet(name) {
-  const message = `Hello, ${name}!`;
-  console.log(message);
-  return message;
-}
-
-// After (NullScript) - Partial migration
-function greet(name) {
-  const message = `Hello, ${name}!`;
-  speak.say(message); // Only this line changed
-  return message;
-}
-```
-
-### Strategy 3: New Features Only
-
-Use NullScript only for new code while keeping existing code unchanged.
-
-## Step-by-Step Migration Process
-
-### Step 1: Install and Configure
-
-```bash
-# Install NullScript
-npm install --save-dev nullscript
-
-# Add build script to package.json
-{
-  "scripts": {
-    "build:ns": "nsc build src/ --outDir dist/",
-    "dev:ns": "nsc build src/ --outDir dist/ --watch"
-  }
-}
-```
-
-### Step 2: Convert Your First File
-
-Choose a simple utility file to start with:
-
-```javascript
-// math.js → math.ns
 function add(a, b) {
   return a + b;
 }
 
-function multiply(a, b) {
-  return a * b;
-}
-
-module.exports = { add, multiply };
+export { add };
 ```
 
-Convert to:
+into `src/math.ns`:
 
-```javascript
-// math.ns
+```nullscript
 run add(a, b) {
   return a + b;
 }
 
-run multiply(a, b) {
-  return a * b;
-}
-
-share { add, multiply };
+share { add };
 ```
 
-### Step 3: Update Import Statements
+The command compiles the result back and compares it with your original. If the two differ, it stops and writes nothing. It also never overwrites an existing `.ns` file unless you pass `--force`.
 
-```javascript
-// Before
-const { add, multiply } = require('./math.js');
+### When a file cannot be converted
 
-// After
-use { add, multiply } from './math.ns';
+JavaScript names that mean something else in NullScript have to be renamed first. The command lists every one:
+
+```
+❌ src/shapes.js:4:7 'kind' is a reserved NullScript keyword. Rename it before converting.
 ```
 
-### Step 4: Test Thoroughly
+TypeScript files can only be converted when they contain no type syntax.
+
+## Migrate a project
+
+1. Install NullScript: `npm install --save-dev nullscript`
+2. Create the configuration: `npx nsc config --generate`
+3. Convert one file, then delete the original `.js` file.
+4. Build and run your tests:
 
 ```bash
-# Run your test suite
+npx nsc build
 npm test
-
-# Check the compiled output
-cat dist/math.js
 ```
 
-## Common Migration Patterns
+5. Repeat. Files you have not converted stay in JavaScript.
 
-### Function Declarations
+Imports between converted files use the `.ns` extension:
 
-```javascript
-// JavaScript → NullScript
-function calculateTotal(items) { ... }
-// ↓
-run calculateTotal(items) { ... }
-
-// Arrow functions remain the same
-const process = (data) => { ... };
+```nullscript
+use { add } from './math.ns';
 ```
 
-### Variable Declarations
+## Common migration patterns
+
+### Function declarations
+
+```nullscript
+run calculateTotal(items) {
+  return items.length;
+}
+
+fixed process = (data) => data;
+```
 
 ```javascript
-// JavaScript → NullScript
-const MAX_RETRIES = 3;
-let currentAttempt = 0;
-// ↓
+function calculateTotal(items) {
+  return items.length;
+}
+
+const process = (data) => data;
+```
+
+### Variable declarations
+
+```nullscript
 fixed MAX_RETRIES = 3;
 let currentAttempt = 0;
 ```
 
-### Console Methods
+```javascript
+const MAX_RETRIES = 3;
+let currentAttempt = 0;
+```
+
+### Console methods
+
+```nullscript
+speak.say("Info message");
+speak.scream("Error message");
+speak.yell("Warning message");
+```
 
 ```javascript
-// JavaScript → NullScript
 console.log("Info message");
 console.error("Error message");
 console.warn("Warning message");
-// ↓
-speak.say("Info message");
-speak.scream("Error message");
-speak.whisper("Warning message");
 ```
 
-### Control Flow
+### Control flow
 
-```javascript
-// JavaScript → NullScript
-if (condition) {
-  // do something
-} else if (otherCondition) {
-  // do something else
-} else {
-  // default
-}
-// ↓
+```nullscript
 whatever (condition) {
-  // do something
+  first();
 } otherwise whatever (otherCondition) {
-  // do something else
+  second();
 } otherwise {
-  // default
+  third();
 }
 ```
 
-### Boolean Values
-
 ```javascript
-// JavaScript → NullScript
-const isActive = true;
-const isHidden = false;
-// ↓
+if (condition) {
+  first();
+} else if (otherCondition) {
+  second();
+} else {
+  third();
+}
+```
+
+### Boolean values
+
+```nullscript
 fixed isActive = yes;
 fixed isHidden = no;
 ```
 
-## Potential Issues and Solutions
+```javascript
+const isActive = true;
+const isHidden = false;
+```
 
-### Issue 1: Module System Differences
+## Potential issues and solutions
+
+### Issue 1: module system differences
 
 **Problem**: NullScript uses `use`/`share` instead of `require`/`module.exports`
 
 **Solution**: Update import/export statements consistently across your project
 
-### Issue 2: Keyword Conflicts
+### Issue 2: keyword conflicts
 
-**Problem**: Some keywords might conflict with existing variable names
+**Problem**: Reserved keywords such as `kind` or `model` cannot be variable names
 
-**Solution**: Use the `nsc keywords` command to see all mappings and plan accordingly
+**Solution**: Rename the variable. Property names like `event.kind` are fine. See the [reserved keywords](../reference/keywords.md#reserved-keywords)
 
-### Issue 3: Build Process Integration
+### Issue 3: build process integration
 
 **Problem**: Build tools need to handle `.ns` files
 
 **Solution**: Use NullScript CLI to compile before your main build process
 
-## Testing Your Migration
+## Migration examples
 
-### Automated Testing
-
-```bash
-# Run existing tests
-npm test
-
-# Add NullScript-specific tests
-npm run test:ns
-```
-
-### Manual Verification
-
-1. **Compile and check output**: `nsc build src/ --outDir dist/`
-2. **Compare behavior**: Run both original and compiled versions
-3. **Check browser compatibility**: Test in different browsers
-4. **Verify performance**: Ensure no performance regression
-
-## Migration Examples
-
-### Example 1: Express.js Server
+### Example 1: Express.js server
 
 ```javascript
 // server.js → server.ns
@@ -256,7 +182,7 @@ app.listen(3000, () => {
 
 Convert to:
 
-```javascript
+```nullscript
 // server.ns
 use express from 'express';
 fixed app = express();
@@ -270,7 +196,7 @@ app.listen(3000, () => {
 });
 ```
 
-### Example 2: React Component
+### Example 2: React component
 
 ```javascript
 // Button.js → Button.ns
@@ -289,7 +215,7 @@ export default Button;
 
 Convert to:
 
-```javascript
+```nullscript
 // Button.ns
 use React from 'react';
 
@@ -304,39 +230,7 @@ fixed Button = ({ children, onClick, disabled = no }) => {
 share default Button;
 ```
 
-## Post-Migration Checklist
+## Next
 
-After completing your migration:
-
-- [ ] All tests pass
-- [ ] Build process works correctly
-- [ ] No runtime errors in production
-- [ ] Performance is maintained or improved
-- [ ] Team is trained on new syntax
-- [ ] Documentation is updated
-
-## Getting Help
-
-If you encounter issues during migration:
-
-1. **Check the [Keywords Reference](../reference/keywords.md)** for complete mappings
-2. **Use the [Playground](../playground.md)** to test syntax
-3. **Review [Examples](../examples/basic.md)** for common patterns
-4. **Join our community** for support
-
-## Next Steps
-
-Now that you've migrated to NullScript:
-
-- Explore [Advanced Examples](../examples/advanced.md)
-- Learn [Best Practices](../guide/best-practices.md)
-- Check out [IDE Support](../guide/ide-support.md)
-- Check out [JavaScript Compatibility](../guide/javascript-compatibility.md)
-- Try the [Interactive Playground](../playground.md)
-- Explore [Basic Examples](../examples/basic.md)
-
----
-
-**Ready to start your migration?**
-
-[Install NullScript](../guide/installation.md) | [View Keywords](../reference/keywords.md) | [Try Examples](../examples/basic.md)
+- [JavaScript compatibility](./javascript-compatibility.md) lists what differs from JavaScript
+- [Keywords](../reference/keywords.md) lists every word

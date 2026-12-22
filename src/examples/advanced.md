@@ -1,12 +1,12 @@
-# Advanced Examples
+# Advanced examples
 
-Explore advanced NullScript patterns and real-world scenarios.
+Longer programs that combine classes, modules, and async code.
 
-## Advanced Function Patterns
+## Advanced function patterns
 
-### Higher-Order Functions
+### Higher-Order functions
 
-```javascript
+```nullscript
 // Function that returns a function
 run createMultiplier(factor) {
   return (value) => value * factor;
@@ -21,7 +21,7 @@ speak.say(triple(5)); // 15
 
 ### Currying
 
-```javascript
+```nullscript
 run curry(fn) {
   return function curried(...args) {
     whatever (args.length >= fn.length) {
@@ -46,11 +46,11 @@ fixed addFiveAndThree = addFive(3);
 speak.say(addFiveAndThree(2)); // 10
 ```
 
-## Advanced Class Patterns
+## Advanced class patterns
 
-### Singleton Pattern
+### Singleton pattern
 
-```javascript
+```nullscript
 model DatabaseConnection {
   __init__() {
     whatever (DatabaseConnection.instance) {
@@ -83,9 +83,9 @@ fixed db2 = fresh DatabaseConnection();
 speak.say(db1 === db2); // true
 ```
 
-### Factory Pattern
+### Factory pattern
 
-```javascript
+```nullscript
 model VehicleFactory {
   run createVehicle(type, config) {
     whatever (type === "car") {
@@ -133,11 +133,11 @@ car.start();
 bike.start();
 ```
 
-## Advanced Error Handling
+## Advanced error handling
 
-### Custom Error Classes
+### Custom error classes
 
-```javascript
+```nullscript
 model ValidationError inherits fail {
   __init__(field, message) {
     super(`Validation failed for ${field}: ${message}`);
@@ -185,11 +185,11 @@ run processUser(userData) {
 }
 ```
 
-## Advanced Async Patterns
+## Advanced async patterns
 
-### Promise Utilities
+### Promise utilities
 
-```javascript
+```nullscript
 run delay(ms) {
   return fresh Promise((resolve) => {
     setTimeout(resolve, ms);
@@ -239,9 +239,9 @@ run later testRetry() {
 }
 ```
 
-### Async Queue
+### Async queue
 
-```javascript
+```nullscript
 model AsyncQueue {
   __init__() {
     self.queue = [];
@@ -262,7 +262,7 @@ model AsyncQueue {
 
     self.processing = yes;
 
-    since (self.queue.length > 0) {
+    when (self.queue.length > 0) {
       let { task, resolve, reject } = self.queue.shift();
 
       test {
@@ -302,11 +302,11 @@ run later testQueue() {
 }
 ```
 
-## Advanced Data Structures
+## Advanced data structures
 
-### Custom Map Implementation
+### Custom map implementation
 
-```javascript
+```nullscript
 model CustomMap {
   __init__() {
     self.data = {};
@@ -372,11 +372,11 @@ userMap.forEach((user, key) => {
 });
 ```
 
-## Advanced Module Patterns
+## Advanced module patterns
 
-### Plugin System
+### Plugin system
 
-```javascript
+```nullscript
 // plugin-manager.ns
 model PluginManager {
   __init__() {
@@ -441,11 +441,11 @@ run later processRequest(requestData) {
 }
 ```
 
-## Performance Optimization Examples
+## Performance optimization examples
 
 ### Memoization
 
-```javascript
+```nullscript
 run memoize(fn) {
   let cache = new Map();
 
@@ -485,7 +485,7 @@ speak.say(`Time: ${Date.now() - start}ms`);
 
 ### Debouncing
 
-```javascript
+```nullscript
 run debounce(fn, delay) {
   let timeoutId;
 
@@ -509,5 +509,3 @@ debouncedSearch("ab");
 debouncedSearch("abc");
 // Only "abc" will trigger the search
 ```
-
-These advanced examples demonstrate complex patterns and real-world scenarios that showcase NullScript's capabilities while maintaining clean, readable code.

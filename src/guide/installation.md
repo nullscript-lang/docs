@@ -1,13 +1,13 @@
 # Installation
 
-Get started with NullScript in seconds! 🚀
+Install the `nsc` command with npm.
 
 ## Prerequisites
 
-- **Node.js** 16 or higher
-- **npm** or **yarn** package manager
+- Node.js 18 or higher
+- npm or **yarn** package manager
 
-## Global Installation
+## Global installation
 
 Install NullScript globally to use the `nsc` command anywhere:
 
@@ -21,7 +21,7 @@ Verify the installation:
 nsc --version
 ```
 
-## Project Installation
+## Project installation
 
 For project-specific installations:
 
@@ -36,79 +36,61 @@ yarn add nullscript --dev
 pnpm add -D nullscript
 ```
 
-## Building from Source
+## Building from source
 
 If you want to build from source or contribute to NullScript:
 
 ### Prerequisites
 
-- **Rust** 1.70 or higher
-- **Cargo** (comes with Rust)
+- Rust 1.82 or higher
+- Cargo (comes with Rust)
 
 ### Steps
 
-1. **Clone the repository**:
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/nullscript-lang/nullscript.git
 cd nullscript
 ```
 
-2. **Install dependencies**:
-
-```bash
-npm install
-```
-
-3. **Build the Rust CLI**:
+2. Build the CLI:
 
 ```bash
 npm run build
 ```
 
-## Verify Installation
+## Verify installation
 
 Create a test file `hello.ns`:
 
-```javascript
-fixed greeting = "Hello, NullScript! 🎭";
+```nullscript
+fixed greeting = "Hello, NullScript!";
 speak.say(greeting);
 ```
 
 Run it:
 
 ```bash
-./target/debug/nsc run hello.ns
+nsc run hello.ns
 ```
 
 You should see:
 
 ```
-Hello, NullScript! 🎭
-```
+Hello, NullScript! ```
 
-## IDE Support
+## IDE support
 
 ### VS Code
 
-While there's no official extension yet, you can:
+Install the [NullScript Intelligence](https://marketplace.visualstudio.com/items?itemName=nullscript-lang.nullscript-intelligence) extension. See [VS Code Extension](./vscode-extension.md).
 
-1. Associate `.ns` files with JavaScript syntax highlighting
-2. Add to your VS Code settings:
-
-```json
-{
-  "files.associations": {
-    "*.ns": "javascript"
-  }
-}
-```
-
-### Other Editors
+### Other editors
 
 Most editors that support JavaScript syntax highlighting will work well with `.ns` files by associating the file extension with JavaScript mode.
 
-## Next Steps
+## Next steps
 
 - [Write your first program →](../guide/getting-started.md)
 - [Learn the basic concepts →](../guide/basic-concepts.md)

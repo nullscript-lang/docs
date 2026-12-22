@@ -1,59 +1,31 @@
 # Introduction
 
-Welcome to **NullScript** - JavaScript with Attitude! 🎭
+NullScript is JavaScript with different words. `if` is `whatever`, `true` is `yes`, and `console.error` is `speak.scream`.
 
-NullScript is a fun parody programming language that adds personality to your JavaScript development. It transpiles directly to clean, readable JavaScript while giving you creative keyword alternatives that make coding more enjoyable.
+You write `.ns` files. The `nsc` command turns them into ordinary `.js` files that run in Node.js or a browser.
 
-## What is NullScript?
+Drag the slider to translate a function one word at a time:
 
-NullScript is:
+<TranslateDemo />
 
-- **A transpiler** that converts `.ns` files to JavaScript
-- **100% JavaScript compatible** - same runtime behavior
-- **Zero overhead** - no runtime dependencies or performance cost
-- **Fun to use** - creative keywords that spark joy in programming
+## What it does
 
-## Philosophy
+- Replaces keywords, operators, and common global names
+- Leaves strings, comments, regular expressions, and property names alone
+- Keeps every line on the same line, so errors and stack traces match your code
+- Adds nothing to the output, so there is no runtime library to ship
 
-We believe programming should be both productive and enjoyable. NullScript maintains all the power and compatibility of JavaScript while adding a layer of personality that makes development more fun.
+## Is it right for you?
 
-### Key Principles
+NullScript is a parody language. It is good for side projects, learning how compilers work, and making a code review more interesting.
 
-1. **JavaScript First** - Everything compiles to clean, standard JavaScript
-2. **Zero Runtime Cost** - No additional dependencies or performance overhead
-3. **Full Compatibility** - Works with all JavaScript tools, libraries, and environments
-4. **Developer Joy** - Programming should spark creativity and fun
+It does not add types, new features, or speed. The output runs exactly as fast as the JavaScript you would have written.
 
-## How It Works
+## Where to start
 
-NullScript uses a simple transpilation process:
-
-1. **Write** your code in `.ns` files using NullScript syntax
-2. **Compile** using the `nsc` CLI tool
-3. **Run** the generated JavaScript in any environment
-
-```
-hello.ns → Transpiler → hello.js → Any JS Runtime
-```
-
-The output is always clean, readable JavaScript that you could have written by hand.
-
-## What's Different?
-
-Instead of writing:
-
-```javascript
-function greet(name) {
-  console.log(`Hello, ${name}!`);
-}
-```
-
-You write:
-
-```javascript
-run greet(name) {
-  speak.say(`Hello, ${name}!`);
-}
-```
-
-Both compile to the same JavaScript output, but NullScript adds personality to your development experience.
+| You want to | Start here |
+| --- | --- |
+| Try it without installing anything | [Playground](../playground.md) |
+| Write your first program | [Quick start](./getting-started.md) |
+| Convert a JavaScript file | [Convert existing code](./migration.md) |
+| Look up a word | [Keywords](../reference/keywords.md) |

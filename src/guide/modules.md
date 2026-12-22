@@ -1,10 +1,8 @@
-# Module System
+# Modules
 
-> **Organize and structure your NullScript code with an intuitive module system**
+`share` exports from a file and `use` imports into another. This page covers both, then ways to organize a larger project.
 
-NullScript provides a clean and expressive module system using `use`, `share`, and `from` keywords. This guide covers everything from basic imports to advanced module patterns.
-
-## Core Module Keywords
+## Core module keywords
 
 | NullScript | JavaScript | Description                           |
 | ---------- | ---------- | ------------------------------------- |
@@ -12,11 +10,11 @@ NullScript provides a clean and expressive module system using `use`, `share`, a
 | `share`    | `export`   | Export functions, classes, and values |
 | `from`     | `from`     | Specify import source (unchanged)     |
 
-## Basic Module Operations
+## Basic module operations
 
-### Exporting Values
+### Exporting values
 
-```javascript
+```nullscript
 // math.ns
 share run add(a, b) {
     return a + b;
@@ -35,9 +33,9 @@ share default run multiply(a, b) {
 }
 ```
 
-### Importing Values
+### Importing values
 
-```javascript
+```nullscript
 // main.ns
 use { add, subtract, PI } from './math.ns';
 use multiply from './math.ns';  // Default import
@@ -52,11 +50,11 @@ run calculate() {
 }
 ```
 
-## Advanced Import Patterns
+## Advanced import patterns
 
-### Named Imports
+### Named imports
 
-```javascript
+```nullscript
 // utils.ns
 share run formatDate(date) {
     return date.toLocaleDateString();
@@ -82,9 +80,9 @@ run processUser(user) {
 }
 ```
 
-### Default Imports
+### Default imports
 
-```javascript
+```nullscript
 // User.ns
 model User {
     __init__(name, email) {
@@ -108,22 +106,22 @@ run createUser(name, email) {
 }
 ```
 
-### Mixed Imports
+### Mixed imports
 
-```javascript
+```nullscript
 // react-components.ns
 use React from 'react';
 share { Button, Input, Modal } from './components.ns';
-share default App from './App.ns';
+share { default as App } from './App.ns';
 
 // main.ns
 use React, { Button, Input, Modal } from './react-components.ns';
-use App from './react-components.ns';
+use { App } from './react-components.ns';
 ```
 
-### Namespace Imports
+### Namespace imports
 
-```javascript
+```nullscript
 // math-utils.ns
 share run add(a, b) { return a + b; }
 share run subtract(a, b) { return a - b; }
@@ -143,20 +141,20 @@ run calculate() {
 
 ### Re-exporting
 
-```javascript
+```nullscript
 // index.ns - Barrel export
 share { add, subtract } from './math.ns';
 share { formatDate, validateEmail } from './utils.ns';
 share { User, Admin } from './models.ns';
-share default App from './App.ns';
+share { default as App } from './App.ns';
 
 // main.ns
 use { add, formatDate, User } from './index.ns';
 ```
 
-## Module Organization Patterns
+## Module organization patterns
 
-### Feature-Based Organization
+### Feature-Based organization
 
 ```
 src/
@@ -180,7 +178,7 @@ src/
 └── main.ns                  # Main application
 ```
 
-### Layer-Based Organization
+### Layer-Based organization
 
 ```
 src/
@@ -202,9 +200,9 @@ src/
     └── enums.ns
 ```
 
-## Module Configuration
+## Module configuration
 
-### Package.json Configuration
+### Package.json configuration
 
 ```json
 {
@@ -222,7 +220,7 @@ src/
 }
 ```
 
-### Import Maps (Browser)
+### Import maps (browser)
 
 ```html
 <script type="importmap">
@@ -241,11 +239,11 @@ src/
 </script>
 ```
 
-## Advanced Module Patterns
+## Advanced module patterns
 
-### Dynamic Imports
+### Dynamic imports
 
-```javascript
+```nullscript
 run later loadModule(moduleName) {
     test {
         let module = hold import(`./modules/${moduleName}.ns`);
@@ -259,16 +257,16 @@ run later loadModule(moduleName) {
 // Usage
 run later example() {
     let userModule = hold loadModule('user');
-    if (userModule) {
+    whatever (userModule) {
         let User = userModule.default;
         return fresh User("Alice", "alice@example.com");
     }
 }
 ```
 
-### Conditional Imports
+### Conditional imports
 
-```javascript
+```nullscript
 // feature-flags.ns
 share fixed FEATURES = {
     advancedSearch: true,
@@ -280,19 +278,19 @@ share fixed FEATURES = {
 use { FEATURES } from './feature-flags.ns';
 
 let searchModule = null;
-if (FEATURES.advancedSearch) {
+whatever (FEATURES.advancedSearch) {
     searchModule = await import('./advanced-search.ns');
 }
 
 let analyticsModule = null;
-if (FEATURES.analytics) {
+whatever (FEATURES.analytics) {
     analyticsModule = await import('./analytics.ns');
 }
 ```
 
-### Module Factories
+### Module factories
 
-```javascript
+```nullscript
 // module-factory.ns
 run createModule(config) {
     return {
@@ -319,9 +317,9 @@ let result1 = module1.process([1, 2, 3]);  // [2, 4, 6]
 let result2 = module2.process([1, 2, 3]);  // [10, 20, 30]
 ```
 
-### Plugin System
+### Plugin system
 
-```javascript
+```nullscript
 // plugin-interface.ns
 share run createPlugin(name, handler) {
     return {
@@ -363,11 +361,11 @@ run processWithPlugins(data) {
 }
 ```
 
-## Module Privacy and Encapsulation
+## Module privacy and encapsulation
 
-### Private Members
+### Private members
 
-```javascript
+```nullscript
 // counter.ns
 let privateCount = 0;  // Private variable
 
@@ -388,15 +386,15 @@ run resetCount() {
 // main.ns
 use { increment, getCount } from './counter.ns';
 
-increment();  // ✅ Public
-increment();  // ✅ Public
-speak.say(getCount());  // ✅ Public
-// resetCount();  // ❌ Private - not accessible
+increment();  // Public
+increment();  // Public
+speak.say(getCount());  // Public
+// resetCount();  // Private - not accessible
 ```
 
-### Module Closures
+### Module closures
 
-```javascript
+```nullscript
 // calculator.ns
 share run createCalculator() {
     let history = [];  // Private state
@@ -427,11 +425,11 @@ calc.add(10, 20);    // 30
 speak.say(calc.getHistory());  // Shows operation history
 ```
 
-## Testing Modules
+## Testing modules
 
-### Unit Testing
+### Unit testing
 
-```javascript
+```nullscript
 // math.test.ns
 use { add, subtract, PI } from './math.ns';
 
@@ -454,9 +452,9 @@ describe('Math Module', () => {
 });
 ```
 
-### Mocking Modules
+### Mocking modules
 
-```javascript
+```nullscript
 // user-service.test.ns
 use { UserService } from './user-service.ns';
 
@@ -474,11 +472,11 @@ describe('UserService', () => {
     });
 
     test('should create user successfully', async () => {
-        const mockUser = { id: 1, name: 'Alice', email: 'alice@example.com' };
+        fixed mockUser = { id: 1, name: 'Alice', email: 'alice@example.com' };
         createUser.mockResolvedValue(mockUser);
 
-        const userService = new UserService();
-        const result = await userService.createUser('Alice', 'alice@example.com');
+        fixed userService = new UserService();
+        fixed result = await userService.createUser('Alice', 'alice@example.com');
 
         expect(result).toEqual(mockUser);
         expect(createUser).toHaveBeenCalledWith('Alice', 'alice@example.com');
@@ -486,11 +484,11 @@ describe('UserService', () => {
 });
 ```
 
-## Performance Optimization
+## Performance optimization
 
-### Tree Shaking
+### Tree shaking
 
-```javascript
+```nullscript
 // utils.ns - Good for tree shaking
 share run add(a, b) { return a + b; }
 share run subtract(a, b) { return a - b; }
@@ -502,9 +500,9 @@ use { add, multiply } from './utils.ns';
 // subtract and divide are not included in the bundle
 ```
 
-### Lazy Loading
+### Lazy loading
 
-```javascript
+```nullscript
 // lazy-loading.ns
 run later loadHeavyModule() {
     let module = hold import('./heavy-module.ns');
@@ -513,7 +511,7 @@ run later loadHeavyModule() {
 
 // Only load when needed
 run later processData(data) {
-    if (data.length > 1000) {
+    whatever (data.length > 1000) {
         let heavyModule = hold loadHeavyModule();
         return heavyModule.processLargeDataset(data);
     }
@@ -522,9 +520,9 @@ run later processData(data) {
 }
 ```
 
-### Module Preloading
+### Module preloading
 
-```javascript
+```nullscript
 // Preload critical modules
 let criticalModules = [
     import('./auth.ns'),
@@ -540,13 +538,7 @@ run later initializeApp() {
 }
 ```
 
-## Related Topics
+## Next
 
-- **[Basic Concepts](../guide/basic-concepts.md)** - Foundation of NullScript
-- **[Classes](../guide/classes.md)** - Object-oriented programming
-- **[Best Practices](../guide/best-practices.md)** - Code organization
-- **[Testing](../guide/best-practices.md#testing)** - Testing modules
-
----
-
-**Next Steps**: Practice module organization in the [Playground](../playground.md) or explore [Advanced Examples](../examples/advanced.md) for complex module patterns.
+- [JavaScript compatibility](./javascript-compatibility.md) explains imports between `.ns` and `.js` files
+- [Advanced examples](../examples/advanced.md) include a plugin system

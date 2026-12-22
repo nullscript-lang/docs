@@ -1,10 +1,8 @@
-# Advanced Async Patterns
+# Async code
 
-> **Master asynchronous programming in NullScript with expressive keywords and powerful patterns**
+Functions marked `later` return promises, and `hold` waits for them. This page starts with the basics and builds up to queues, retries, and cancellation.
 
-NullScript transforms JavaScript's async/await syntax into more intuitive and readable patterns. This guide covers advanced asynchronous programming techniques using `later`, `hold`, `test`, and `grab`.
-
-## Core Async Keywords
+## Core async keywords
 
 | NullScript | JavaScript | Description                    |
 | ---------- | ---------- | ------------------------------ |
@@ -13,11 +11,11 @@ NullScript transforms JavaScript's async/await syntax into more intuitive and re
 | `test`     | `try`      | Error handling wrapp er        |
 | `grab`     | `catch`    | Catch and handle errors        |
 
-## Basic Async Patterns
+## Basic async patterns
 
-### Simple Async Function
+### Simple async function
 
-```javascript
+```nullscript
 run later fetchUserData(id) {
     let response = hold pull(`/api/users/${id}`);
     let userData = hold response.json();
@@ -25,22 +23,22 @@ run later fetchUserData(id) {
 }
 ```
 
-### Async Arrow Functions
+### Async arrow functions
 
-```javascript
+```nullscript
 let fetchData = later (url) => {
     let response = hold pull(url);
     return hold response.json();
 };
 ```
 
-## Advanced Async Patterns
+## Advanced async patterns
 
-### Parallel Execution
+### Parallel execution
 
 Execute multiple async operations simultaneously:
 
-```javascript
+```nullscript
 run later fetchAllData() {
     // Start all requests at once
     let userPromise = fetchUserData(1);
@@ -58,9 +56,9 @@ run later fetchAllData() {
 }
 ```
 
-### Sequential Execution with Error Handling
+### Sequential execution with error handling
 
-```javascript
+```nullscript
 run later processUserWorkflow(userId) {
     test {
         // Step 1: Fetch user
@@ -69,7 +67,7 @@ run later processUserWorkflow(userId) {
         // Step 2: Validate user
         let isValid = hold validateUser(user);
 
-        if (!isValid) {
+        whatever (!isValid) {
             trigger fresh fail("User validation failed");
         }
 
@@ -85,9 +83,9 @@ run later processUserWorkflow(userId) {
 }
 ```
 
-### Retry Pattern with Exponential Backoff
+### Retry pattern with exponential backoff
 
-```javascript
+```nullscript
 run later fetchWithRetry(url, maxRetries = 3) {
     let attempt = 1;
 
@@ -97,7 +95,7 @@ run later fetchWithRetry(url, maxRetries = 3) {
             return hold response.json();
 
         } grab (error) {
-            if (attempt === maxRetries) {
+            whatever (attempt === maxRetries) {
                 throw error;
             }
 
@@ -111,9 +109,9 @@ run later fetchWithRetry(url, maxRetries = 3) {
 }
 ```
 
-### Async Queue Pattern
+### Async queue pattern
 
-```javascript
+```nullscript
 model AsyncQueue {
     __init__() {
         self.queue = [];
@@ -128,7 +126,7 @@ model AsyncQueue {
     }
 
     run later process() {
-        if (self.processing || self.queue.length === 0) {
+        whatever (self.processing || self.queue.length === 0) {
             return;
         }
 
@@ -174,11 +172,11 @@ run later example() {
 }
 ```
 
-## Error Handling Patterns
+## Error handling patterns
 
-### Custom Error Classes
+### Custom error classes
 
-```javascript
+```nullscript
 model ValidationError inherits fail {
     __init__(field, message) {
         super(`Validation failed for ${field}: ${message}`);
@@ -196,9 +194,9 @@ model NetworkError inherits fail {
 }
 ```
 
-### Graceful Degradation
+### Graceful degradation
 
-```javascript
+```nullscript
 run later fetchUserWithFallback(userId) {
     test {
         // Try primary API
@@ -216,7 +214,7 @@ run later fetchUserWithFallback(userId) {
         } grab (fallbackError) {
             // Return cached data if available
             let cachedUser = getCachedUser(userId);
-            if (cachedUser) {
+            whatever (cachedUser) {
                 speak.say("Using cached user data");
                 return cachedUser;
             }
@@ -229,9 +227,9 @@ run later fetchUserWithFallback(userId) {
 }
 ```
 
-### Timeout Pattern
+### Timeout pattern
 
-```javascript
+```nullscript
 run later fetchWithTimeout(url, timeoutMs = 5000) {
     let timeoutPromise = new Promise((_, reject) => {
         setTimeout(() => reject(new Error("Request timeout")), timeoutMs);
@@ -243,11 +241,11 @@ run later fetchWithTimeout(url, timeoutMs = 5000) {
 }
 ```
 
-## Async Iteration
+## Async iteration
 
-### Async Generators
+### Async generators
 
-```javascript
+```nullscript
 run later *asyncGenerator() {
     let items = ["apple", "banana", "cherry"];
 
@@ -266,9 +264,9 @@ run later consumeGenerator() {
 }
 ```
 
-### Async Array Methods
+### Async array methods
 
-```javascript
+```nullscript
 run later processArrayAsync(items) {
     // Process items in parallel with concurrency limit
     let concurrency = 3;
@@ -286,18 +284,18 @@ run later processArrayAsync(items) {
 }
 ```
 
-## Best Practices
+## Best practices
 
-### 1. **Always Use Error Handling**
+### Always use error handling
 
-```javascript
-// ❌ Bad: No error handling
+```nullscript
+// Avoid: No error handling
 run later fetchData() {
     let response = hold pull(url);
     return hold response.json();
 }
 
-// ✅ Good: Proper error handling
+// Better: Proper error handling
 run later fetchData() {
     test {
         let response = hold pull(url);
@@ -309,10 +307,10 @@ run later fetchData() {
 }
 ```
 
-### 2. **Avoid Promise Hell**
+### Avoid promise hell
 
-```javascript
-// ❌ Bad: Nested promises
+```nullscript
+// Avoid: Nested promises
 run later badExample() {
     let user = hold fetchUser(1);
     let posts = hold fetchPosts(user.id);
@@ -320,7 +318,7 @@ run later badExample() {
     return comments;
 }
 
-// ✅ Good: Flattened structure
+// Better: Flattened structure
 run later goodExample() {
     let user = hold fetchUser(1);
     let posts = hold fetchPosts(user.id);
@@ -329,9 +327,9 @@ run later goodExample() {
 }
 ```
 
-### 3. **Use Appropriate Concurrency**
+### Use appropriate concurrency
 
-```javascript
+```nullscript
 // For independent operations: parallel execution
 let promises = items.map(item => processItem(item));
 let results = hold Promise.all(promises);
@@ -343,15 +341,15 @@ for (let item of items) {
 }
 ```
 
-### 4. **Handle Cleanup Properly**
+### Handle cleanup properly
 
-```javascript
+```nullscript
 run later fetchWithAbort(url, signal) {
     test {
         let response = hold pull(url, { signal });
         return hold response.json();
     } grab (error) {
-        if (error.name === 'AbortError') {
+        whatever (error.name === 'AbortError') {
             speak.say("Request was aborted");
             return null;
         }
@@ -367,11 +365,11 @@ let data = hold fetchWithAbort('/api/data', controller.signal);
 clearTimeout(timeoutId);
 ```
 
-## Testing Async Code
+## Testing async Code
 
-### Testing Async Functions
+### Testing async functions
 
-```javascript
+```nullscript
 // Test file: async-patterns.test.ns
 use { fetchUserData, fetchWithRetry } from './async-patterns.ns';
 
@@ -397,11 +395,11 @@ describe('Async Patterns', () => {
 });
 ```
 
-## Performance Tips
+## Performance tips
 
-### 1. **Batch Operations**
+### Batch operations
 
-```javascript
+```nullscript
 // Instead of individual requests
 for (let id of userIds) {
     let user = hold fetchUser(id);
@@ -413,14 +411,14 @@ let userPromises = userIds.map(id => fetchUser(id));
 let users = hold Promise.all(userPromises);
 ```
 
-### 2. **Use AbortController for Cancellation**
+### Use AbortController for cancellation
 
-```javascript
+```nullscript
 run later fetchWithTimeout(url, timeoutMs) {
     let controller = fresh AbortController();
     let timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
-    try {
+    test {
         let response = hold pull(url, { signal: controller.signal });
         return hold response.json();
     } finally {
@@ -429,9 +427,9 @@ run later fetchWithTimeout(url, timeoutMs) {
 }
 ```
 
-### 3. **Implement Connection Pooling**
+### Implement connection pooling
 
-```javascript
+```nullscript
 model ConnectionPool {
     __init__(maxConnections = 10) {
         self.connections = [];
@@ -439,11 +437,11 @@ model ConnectionPool {
     }
 
     run later getConnection() {
-        if (self.connections.length > 0) {
+        whatever (self.connections.length > 0) {
             return self.connections.pop();
         }
 
-        if (self.connections.length < self.maxConnections) {
+        whatever (self.connections.length < self.maxConnections) {
             return fresh Connection();
         }
 
@@ -454,7 +452,7 @@ model ConnectionPool {
     }
 
     run releaseConnection(connection) {
-        if (self.waitingQueue.length > 0) {
+        whatever (self.waitingQueue.length > 0) {
             let resolve = self.waitingQueue.shift();
             resolve(connection);
         } else {
@@ -464,13 +462,7 @@ model ConnectionPool {
 }
 ```
 
-## Related Topics
+## Next
 
-- **[Basic Concepts](../guide/basic-concepts.md)** - Foundation of NullScript
-- **[Error Handling](../guide/best-practices.md#error-handling)** - Error handling best practices
-- **[Testing](../guide/best-practices.md#testing)** - Testing async code
-- **[Performance](../guide/best-practices.md#performance)** - Performance optimization
-
----
-
-**Next Steps**: Practice these patterns in the [Playground](../playground.md) or explore [Advanced Examples](../examples/advanced.md) for more complex scenarios.
+- [Advanced examples](../examples/advanced.md) use these patterns together
+- [Playground](../playground.md) runs them in your browser

@@ -1,21 +1,21 @@
-# Getting Started
+# Quick start
 
-Let's write your first NullScript program! 🎭
+Write, run, and compile a small program. You need [NullScript installed](./installation.md).
 
-## Your First Program
+## Your first program
 
 Create a file called `hello.ns`:
 
-```javascript
+```nullscript
 run greet(name) {
-  return `Hello, ${name}! Welcome to NullScript! 🎭`;
+  return `Hello, ${name}! Welcome to NullScript!`;
 }
 
 fixed message = greet("Developer");
 speak.say(message);
 ```
 
-### Run the Program
+### Run the program
 
 ```bash
 nsc run hello.ns
@@ -24,8 +24,7 @@ nsc run hello.ns
 Output:
 
 ```
-Hello, Developer! Welcome to NullScript! 🎭
-```
+Hello, Developer! Welcome to NullScript! ```
 
 ### Compile to JavaScript
 
@@ -37,16 +36,16 @@ This creates `hello.js`:
 
 ```javascript
 function greet(name) {
-  return `Hello, ${name}! Welcome to NullScript! 🎭`;
+  return `Hello, ${name}! Welcome to NullScript!`;
 }
 
 const message = greet("Developer");
 console.log(message);
 ```
 
-## Understanding the Syntax
+## Understanding the syntax
 
-Let's break down what we just wrote:
+The program uses three NullScript words:
 
 | NullScript        | JavaScript             | Meaning            |
 | ----------------- | ---------------------- | ------------------ |
@@ -54,11 +53,11 @@ Let's break down what we just wrote:
 | `fixed message`   | `const message`        | Declare a constant |
 | `speak.say()`     | `console.log()`        | Print to console   |
 
-## More Examples
+## More examples
 
-### Variables and Data Types
+### Variables and data types
 
-```javascript
+```nullscript
 // Constants
 fixed name = "Alice";
 fixed age = 25;
@@ -75,7 +74,7 @@ speak.say(`Active: ${isActive}`);
 
 ### Functions
 
-```javascript
+```nullscript
 // Regular function
 run add(a, b) {
   return a + b;
@@ -91,9 +90,9 @@ run later fetchData(url) {
 }
 ```
 
-### Control Flow
+### Control flow
 
-```javascript
+```nullscript
 run checkAge(age) {
   whatever (age moreeq 18) {
     speak.say("You're an adult!");
@@ -116,9 +115,9 @@ since (fixed fruit part fruits) {
 }
 ```
 
-### Error Handling
+### Error handling
 
-```javascript
+```nullscript
 run safeDivide(a, b) {
   test {
     whatever (b is 0) {
@@ -136,7 +135,7 @@ run safeDivide(a, b) {
 
 ### Classes
 
-```javascript
+```nullscript
 model Person {
   __init__(name, age) {
     self.name = name;
@@ -148,7 +147,7 @@ model Person {
   }
 
   run later celebrate() {
-    speak.say("🎉 Celebrating!");
+    speak.say("Celebrating!");
     hold delay(() => speak.say("Party time!"), 1000);
   }
 }
@@ -158,7 +157,7 @@ speak.say(person.greet());
 person.celebrate();
 ```
 
-## Project Structure
+## Project structure
 
 For larger projects, organize your NullScript files:
 
@@ -175,7 +174,7 @@ my-project/
 └── package.json
 ```
 
-### Building a Project
+### Building a project
 
 ```bash
 # Build entire project
@@ -184,11 +183,11 @@ nsc build src/ --outDir dist
 
 ## Import/Export
 
-NullScript supports modern ES6 import/export syntax:
+Use `share` to export and `use` to import:
 
 **math.ns**:
 
-```javascript
+```nullscript
 share run add(a, b) {
   return a + b;
 }
@@ -202,7 +201,7 @@ share fixed PI = 3.14159;
 
 **main.ns**:
 
-```javascript
+```nullscript
 use { add, subtract, PI } from './math.ns';
 
 fixed result = add(5, 3);
@@ -210,7 +209,7 @@ speak.say(`5 + 3 = ${result}`);
 speak.say(`PI = ${PI}`);
 ```
 
-## CLI Commands
+## CLI commands
 
 | Command             | Description                     |
 | ------------------- | ------------------------------- |
@@ -220,14 +219,8 @@ speak.say(`PI = ${PI}`);
 | `nsc keywords`      | Show all keyword mappings       |
 | `nsc --help`        | Show help information           |
 
-## Next Steps
+## Next
 
-Now that you understand the basics:
-
-- **[Learn more concepts](../guide/basic-concepts.md)** - Deep dive into core language concepts
-- **[Advanced Async Patterns](../guide/async-patterns.md)** - Master asynchronous programming
-- **[Module System](../guide/modules.md)** - Organize your code effectively
-- **[Class System](../guide/classes.md)** - Build object-oriented applications
-- **[Explore the full keyword reference](../reference/keywords.md)** - Complete syntax reference
-- **[Check out more examples](../examples/basic.md)** - Practical code examples
-- **[Learn about CLI usage](../cli/usage.md)** - Command-line tooling
+- [Basic concepts](./basic-concepts.md) explains how the words map to JavaScript
+- [Basic examples](../examples/basic.md) has more small programs
+- [Command line](../cli/usage.md) lists every `nsc` command

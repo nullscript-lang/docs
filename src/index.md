@@ -1,113 +1,86 @@
 ---
 layout: home
-title: "NullScript - JavaScript with Attitude"
+title: "NullScript - JavaScript, but it says whatever"
 titleTemplate: false
 
 hero:
   name: "NullScript"
-  text: "JavaScript with Attitude"
-  tagline: "A fun parody programming language that transpiles to JavaScript"
-  image:
-    src: "/logo.png"
-    alt: NullScript Logo
-    width: 512
-    height: 512
+  text: "JavaScript, but it says whatever"
+  tagline: "NullScript replaces JavaScript's keywords with plain, slightly rude English. You write whatever, it compiles to if."
   actions:
     - theme: brand
-      text: Get Started
+      text: Get started
       link: /guide/introduction
     - theme: alt
-      text: Try Playground
+      text: Open the playground
       link: /playground
-    - theme: alt
-      text: VS Code Extension
-      link: https://marketplace.visualstudio.com/items?itemName=nullscript-lang.nullscript-intelligence
 
 features:
-  - icon: 🎪
-    title: Fun keyword aliases
-    details: Use speak instead of console, run instead of function, and more creative alternatives
-  - icon: 🔧
-    title: Pure JavaScript output
-    details: No type annotations, just clean JS that works everywhere
-  - icon: 📁
-    title: .ns file extension
-    details: Give your files that special NullScript feeling
-  - icon: ⚡
-    title: Zero runtime overhead
-    details: Compiles directly to JavaScript with same performance
-  - icon: 🛠️
-    title: CLI tooling
-    details: Build and run commands for seamless development
-  - icon: 🤝
-    title: JavaScript compatible
-    details: Import/export with JavaScript and Node.js projects
-  - icon: 🎯
-    title: VS Code Extension
-    details: Smart auto-completion with design patterns, contextual hover docs, import assistance, and beautiful syntax highlighting
-  - icon: 🔍
-    title: IDE Support
-    details: Language server protocol support for multiple editors and development tools
-  - icon: 🎨
-    title: Syntax Highlighting
-    details: Beautiful syntax highlighting optimized for NullScript
+  - title: Ordinary JavaScript comes out
+    details: Every .ns file becomes a readable .js file with the same line numbers. There is no runtime library.
+  - title: Only keywords change
+    details: Strings, comments, and property names are left alone. The word whatever in a message stays whatever.
+  - title: Errors point at your code
+    details: The compiler lists every mistake with its file, line, and column, and suggests the right keyword.
+  - title: Brings your JavaScript along
+    details: nsc convert rewrites an existing file, compiles it back, and stops if the two do not match.
+  - title: Works with npm
+    details: Import any package or Node.js module. NullScript and JavaScript files can share a project.
+  - title: Support in VS Code
+    details: The extension adds syntax highlighting, completion, and an explanation for every keyword on hover.
 ---
 
-## Quick Example
+## Quick examples
 
-```javascript
-run greet(name) {
-  return `Hello, ${name}! Welcome to NullScript! 🎭`;
+::: code-group
+
+```nullscript [Conditions]
+run describe(age) {
+  whatever (age moreeq 18) {
+    return "adult";
+  } otherwise {
+    return "minor";
+  }
 }
 
-fixed message = greet("Developer");
-speak.say(message);
+speak.say(describe(21));
 ```
 
-Compiles to clean JavaScript:
+```nullscript [Async]
+run later loadUser(id) {
+  test {
+    fixed response = hold pull(`/api/users/${id}`);
+    return hold response.json();
+  } grab (error) {
+    speak.scream(error.message);
+    return null;
+  }
+}
+```
 
-```javascript
-function greet(name) {
-  return `Hello, ${name}! Welcome to NullScript! 🎭`;
+```nullscript [Classes]
+model Dog inherits Animal {
+  run __init__(name) {
+    parent(name);
+    self.isGood = yes;
+  }
+
+  run greet() {
+    speak.say(`${self.name} wags`);
+  }
 }
 
-const message = greet("Developer");
-console.log(message);
+fresh Dog("Rex").greet();
 ```
 
-## VS Code Extension Available!
+```bash [Command line]
+npm install -g nullscript
+nsc run hello.ns
+nsc build src/
+```
 
-Get the full NullScript development experience with our **NullScript Intelligence** extension:
+:::
 
-- **Smart auto-completion** with design patterns and boilerplate code
-- **Enhanced hover documentation** with contextual hints and best practices
-- **Intelligent import assistance** for modules and packages
-- **Beautiful syntax highlighting** optimized for NullScript
-- **Performance insights** and usage statistics
-- **Configurable settings** to customize your experience
+## Is it a joke?
 
-[**Install from VS Code Marketplace →**](https://marketplace.visualstudio.com/items?itemName=nullscript-lang.nullscript-intelligence)
-
-## Why NullScript?
-
-NullScript makes JavaScript development more enjoyable by providing:
-
-- **Familiar syntax** with a fun twist
-- **No learning curve** - it's still JavaScript underneath
-- **Zero configuration** - just install and start coding
-- **Full compatibility** with existing JavaScript ecosystems
-- **Professional IDE support** with VS Code extension
-
-## Community & Resources
-
-Join our growing community and access comprehensive resources:
-
-- **[Documentation](./guide/introduction.md)** - Complete guides and examples
-- **[FAQ](./community/faq.md)** - Common questions and answers
-- **[Contributing](./community/contribute.md)** - Help improve documentation
-- **[Playground](./playground.md)** - Interactive code examples
-- **[Examples](./examples/basic.md)** - Practical code samples
-
----
-
-_"NullScript: Because programming should be fun, even when it's serious."_ 🎭
+The words are. The compiler is not. NullScript is a parody language, so ask your team before you put `whatever` in a shared codebase. If they say no, keep the compiled JavaScript and delete the rest.

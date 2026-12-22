@@ -24,9 +24,6 @@
 ehthumbs.db
 Thumbs.db
 
-# Scripts
-scripts/
-
 # Logs
 logs
 *.log
@@ -65,7 +62,6 @@ coverage/
 
 # Node.js specific (kept for compatibility)
 node_modules/
-package-lock.json
 yarn.lock
 pnpm-lock.yaml
 bun.lockb

@@ -5,34 +5,34 @@
   </h1>
 
   <p align="center">
-    A fun parody programming language that transpiles to JavaScript
+    JavaScript, but it says whatever
   </p>
 
   <p align="center">
-    <a href="https://nullscript.js.org">📚 Documentation</a>
+    <a href="https://nullscript.js.org">Documentation</a>
     ·
-    <a href="https://nullscript.js.org/examples/basic.html">💡 Examples</a>
+    <a href="https://nullscript.js.org/examples/basic.html">Examples</a>
     ·
-    <a href="https://nullscript.js.org/reference/keywords.html">🔤 Keywords</a>
+    <a href="https://nullscript.js.org/reference/keywords.html">Keywords</a>
   </p>
 </div>
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # Install NullScript CLI
 npm install -g nullscript
 
 # Create your first program
-echo 'speak.say("Hello, NullScript! 🎭");' > hello.ns
+echo 'speak.say("Hello, NullScript!");' > hello.ns
 
 # Run it
 nsc run hello.ns
 ```
 
-## 🎪 What is NullScript?
+## What is NullScript?
 
-NullScript is a playful programming language that replaces JavaScript keywords with fun alternatives:
+NullScript replaces JavaScript keywords and compiles to ordinary JavaScript:
 
 - `function` → `run`
 - `const` → `fixed`
@@ -41,6 +41,12 @@ NullScript is a playful programming language that replaces JavaScript keywords w
 - `true` → `yes`
 - `false` → `no`
 
----
+## Develop
 
-**Ready to add some attitude to your JavaScript?** 🚀
+```bash
+npm install
+npm run dev
+npm test
+```
+
+`npm test` compiles every NullScript sample. After changing the compiler, run `npm run update:compiler`.

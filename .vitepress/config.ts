@@ -1,16 +1,26 @@
 import { defineConfig } from "vitepress";
+import grammar from "./nullscript.tmLanguage.json" with { type: "json" };
+
+const TITLE = "NullScript - JavaScript, but it says whatever";
+const DESCRIPTION =
+  "NullScript replaces JavaScript keywords with plain, slightly rude English and compiles to ordinary JavaScript.";
 
 export default defineConfig({
   title: "NullScript",
   description:
-    "A fun parody programming language that transpiles to JavaScript",
+    DESCRIPTION,
 
   base: "/",
   srcDir: "src",
+  sitemap: { hostname: "https://nullscript.js.org" },
 
   appearance: true,
   cleanUrls: true,
   metaChunk: true,
+
+  markdown: {
+    languages: [{ ...grammar, name: "nullscript" }],
+  },
 
   head: [
     ["link", { rel: "icon", href: "/logo.png" }],
@@ -20,7 +30,7 @@ export default defineConfig({
       "meta",
       {
         property: "og:title",
-        content: "NullScript - JavaScript with Attitude",
+        content: TITLE,
       },
     ],
     [
@@ -28,10 +38,10 @@ export default defineConfig({
       {
         property: "og:description",
         content:
-          "A fun parody programming language that transpiles to JavaScript",
+          DESCRIPTION,
       },
     ],
-    ["meta", { property: "og:image", content: "/og-image.png" }],
+    ["meta", { property: "og:image", content: "https://nullscript.js.org/og-image.png" }],
     ["meta", { property: "og:url", content: "https://nullscript.js.org" }],
     // Twitter
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
@@ -39,7 +49,7 @@ export default defineConfig({
       "meta",
       {
         name: "twitter:title",
-        content: "NullScript - JavaScript with Attitude",
+        content: TITLE,
       },
     ],
     [
@@ -47,10 +57,10 @@ export default defineConfig({
       {
         name: "twitter:description",
         content:
-          "A fun parody programming language that transpiles to JavaScript",
+          DESCRIPTION,
       },
     ],
-    ["meta", { name: "twitter:image", content: "/og-image.png" }],
+    ["meta", { name: "twitter:image", content: "https://nullscript.js.org/og-image.png" }],
 
     [
       "script",
@@ -78,89 +88,71 @@ export default defineConfig({
     },
 
     nav: [
-      { text: "Guide", link: "/guide/introduction" },
-      { text: "Examples", link: "/examples/basic" },
+      { text: "Guide", link: "/guide/introduction", activeMatch: "^/(guide|cli|community)/" },
+      { text: "Examples", link: "/examples/basic", activeMatch: "^/examples/" },
       { text: "Playground", link: "/playground" },
-      { text: "Reference", link: "/reference/keywords" },
-      { text: "Community", link: "/community/faq" },
+      { text: "Reference", link: "/reference/keywords", activeMatch: "^/reference/" },
     ],
 
-    sidebar: {
-      "/guide/": [
-        {
-          text: "Introduction",
-          items: [
-            { text: "Introduction", link: "/guide/introduction" },
-            { text: "Basic Concepts", link: "/guide/basic-concepts" },
-          ],
-        },
-        {
-          text: "Getting Started",
-          items: [
-            { text: "Installation", link: "/guide/installation" },
-            { text: "Getting Started", link: "/guide/getting-started" },
-          ],
-        },
-        {
-          text: "Migration & Compatibility",
-          items: [
-            { text: "Migration Guide", link: "/guide/migration" },
-            {
-              text: "JavaScript Compatibility",
-              link: "/guide/javascript-compatibility",
-            },
-          ],
-        },
-        {
-          text: "Development",
-          items: [
-            { text: "Best Practices", link: "/guide/best-practices" },
-            { text: "Advanced Async Patterns", link: "/guide/async-patterns" },
-            { text: "Module System", link: "/guide/modules" },
-            { text: "Class System", link: "/guide/classes" },
-          ],
-        },
-        {
-          text: "IDE & Tooling",
-          items: [
-            { text: "VS Code Extension", link: "/guide/vscode-extension" },
-            { text: "IDE Support", link: "/guide/ide-support" },
-          ],
-        },
-      ],
-      "/community/": [
-        {
-          text: "Community",
-          items: [
-            { text: "Contribute", link: "/community/contribute" },
-            { text: "FAQ", link: "/community/faq" },
-          ],
-        },
-      ],
-      "/examples/": [
-        {
-          text: "Examples",
-          items: [
-            { text: "Basic Examples", link: "/examples/basic" },
-            { text: "Advanced Examples", link: "/examples/advanced" },
-          ],
-        },
-      ],
-      "/reference/": [
-        {
-          text: "Reference",
-          items: [
-            { text: "Keywords", link: "/reference/keywords" },
-            { text: "Complete Syntax", link: "/reference/syntax" },
-          ],
-        },
-      ],
-      "/cli/": [
-        {
-          text: "CLI",
-          items: [{ text: "Usage", link: "/cli/usage" }],
-        },
-      ],
+    sidebar: [
+      {
+        text: "Get started",
+        items: [
+          { text: "Introduction", link: "/guide/introduction" },
+          { text: "Installation", link: "/guide/installation" },
+          { text: "Quick start", link: "/guide/getting-started" },
+        ],
+      },
+      {
+        text: "Guide",
+        items: [
+          { text: "Basic concepts", link: "/guide/basic-concepts" },
+          { text: "Classes", link: "/guide/classes" },
+          { text: "Async code", link: "/guide/async-patterns" },
+          { text: "Modules", link: "/guide/modules" },
+          { text: "Best practices", link: "/guide/best-practices" },
+          { text: "JavaScript compatibility", link: "/guide/javascript-compatibility" },
+          { text: "Convert existing code", link: "/guide/migration" },
+        ],
+      },
+      {
+        text: "Examples",
+        items: [
+          { text: "Playground", link: "/playground" },
+          { text: "Basic examples", link: "/examples/basic" },
+          { text: "Advanced examples", link: "/examples/advanced" },
+        ],
+      },
+      {
+        text: "Tools",
+        items: [
+          { text: "Command line", link: "/cli/usage" },
+          { text: "VS Code", link: "/guide/vscode-extension" },
+          { text: "Other editors", link: "/guide/ide-support" },
+        ],
+      },
+      {
+        text: "Reference",
+        items: [
+          { text: "Keywords", link: "/reference/keywords" },
+          { text: "Syntax", link: "/reference/syntax" },
+        ],
+      },
+      {
+        text: "Community",
+        items: [
+          { text: "Questions", link: "/community/faq" },
+          { text: "Contributing", link: "/community/contribute" },
+        ],
+      },
+    ],
+
+    search: { provider: "local" },
+    outline: { level: 2 },
+
+    footer: {
+      message: "Released under the MIT License.",
+      copyright: "Copyright © 2025-present NullScript Language Team",
     },
 
     socialLinks: [

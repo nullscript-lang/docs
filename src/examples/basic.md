@@ -1,27 +1,27 @@
-# Basic Examples
+# Basic examples
 
-Here are some basic examples to get you started with NullScript.
+Short programs you can paste into the [playground](../playground.md).
 
-## Hello World
+## Hello world
 
-```javascript
-speak.say("Hello, NullScript World!");
+```nullscript
+speak.say("Hello, world");
 ```
 
-## Simple Function
+## Simple function
 
-```javascript
+```nullscript
 run greet(name) {
-  return `Hello, ${name}! Welcome to NullScript! 🎭`;
+  return `Hello, ${name}! Welcome to NullScript!`;
 }
 
 fixed message = greet("Developer");
 speak.say(message);
 ```
 
-## Variables and Data Types
+## Variables and data types
 
-```javascript
+```nullscript
 // Constants
 fixed name = "Alice";
 fixed age = 25;
@@ -36,9 +36,9 @@ speak.say(`Name: ${name}, Age: ${age}`);
 speak.say(`Active: ${isActive}`);
 ```
 
-## Control Flow
+## Control flow
 
-```javascript
+```nullscript
 run checkAge(age) {
   whatever (age >= 18) {
     speak.say("You're an adult!");
@@ -54,7 +54,7 @@ checkAge(20);
 
 ## Loops
 
-```javascript
+```nullscript
 // For loop
 since (let i = 0; i < 5; i++) {
   speak.say(`Count: ${i}`);
@@ -67,9 +67,9 @@ since (fixed fruit part fruits) {
 }
 ```
 
-## Error Handling
+## Error handling
 
-```javascript
+```nullscript
 run safeDivide(a, b) {
   test {
     whatever (b === 0) {
@@ -90,7 +90,7 @@ speak.say(`Result: ${result}`);
 
 ## Classes
 
-```javascript
+```nullscript
 model Person {
   __init__(name, age) {
     self.name = name;
@@ -106,9 +106,9 @@ fixed person = fresh Person("Alice", 25);
 speak.say(person.greet());
 ```
 
-## Async Functions
+## Async functions
 
-```javascript
+```nullscript
 run later fetchData(url) {
   let response = hold pull(url);
   return hold response.json();
