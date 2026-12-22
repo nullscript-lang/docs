@@ -23,8 +23,9 @@ export default defineConfig({
   },
 
   head: [
-    ["link", { rel: "icon", href: "/logo.png" }],
-    ["link", { rel: "apple-touch-icon", href: "/logo.png" }],
+    ["link", { rel: "icon", href: "/favicon.png", sizes: "48x48", type: "image/png" }],
+    ["link", { rel: "icon", href: "/favicon.svg", sizes: "any", type: "image/svg+xml" }],
+    ["link", { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
     ["meta", { property: "og:type", content: "website" }],
     [
       "meta",
@@ -83,7 +84,7 @@ export default defineConfig({
 
   themeConfig: {
     logo: {
-      src: "/logo.png",
+      src: "/logo.svg",
       alt: "NullScript Logo",
     },
 
