@@ -12,7 +12,7 @@ execFileSync("npm", ["run", "build:wasm"], {
   shell: process.platform === "win32",
 });
 copyFileSync(
-  path.join(compiler, "target/wasm32-unknown-unknown/release/nullscript.wasm"),
+  path.join(compiler, "target/wasm32-unknown-unknown/wasm/nullscript.wasm"),
   path.join(docs, ".vitepress/playground/nullscript.wasm"),
 );
 

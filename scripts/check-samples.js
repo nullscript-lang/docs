@@ -8,6 +8,8 @@ const compile = await instantiateCompiler(
   readFileSync(path.join(root, ".vitepress/playground/nullscript.wasm")),
 );
 
+const FRAGMENT_CODES = new Set(["unknown-name", "unused-name"]);
+
 const pages = readdirSync(path.join(root, "src"), { recursive: true })
   .filter((file) => file.endsWith(".md"))
   .map((file) => path.join("src", file));
@@ -20,7 +22,8 @@ for (const page of pages) {
   for (const match of text.matchAll(/^```nullscript\n(.*?)^```/gms)) {
     samples += 1;
     const firstLine = text.slice(0, match.index).split("\n").length;
-    for (const { line, column, message } of compile(match[1]).diagnostics) {
+    for (const { line, column, message, code } of compile(match[1]).diagnostics) {
+      if (FRAGMENT_CODES.has(code)) continue;
       failures += 1;
       console.error(`${page}:${firstLine + line}:${column} ${message}`);
     }
