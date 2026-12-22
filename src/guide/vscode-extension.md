@@ -1,6 +1,6 @@
 # VS Code
 
-The NullScript Intelligence extension adds highlighting, completion, and hover documentation for `.ns` files.
+The NullScript Intelligence extension explains your code on hover, reports mistakes while you type, and completes names in `.ns` files.
 
 ## Install
 
@@ -14,12 +14,35 @@ You can also install it from the [Marketplace](https://marketplace.visualstudio.
 
 | Feature | Details |
 | --- | --- |
+| Hover | The type and documentation of every name, including built-ins, Node.js modules, and your own files. Keywords, symbols, numbers, and regular expressions are explained too |
+| Problems | The [errors and warnings](../reference/errors.md) of `nsc check` while you type, plus mistakes that need type information |
+| Quick fixes | Replaces a misspelled name or a JavaScript keyword |
+| Completion | Names, members, imports, and keywords |
+| Parameter hints | What a function takes, while you write the call |
+| Go to definition | Works across files |
 | Highlighting | Keywords, strings, template literals, regular expressions, and numbers |
-| Completion | Every keyword, the methods after `terminal.`, and Node.js modules after `from` |
-| Hover | The JavaScript word, how to remember it, and an example |
 | Snippets | Common structures such as functions, classes, and loops |
 
-Hover text and completion ignore strings and comments.
+You do not have to install `nsc` or Node.js for this. Everything runs inside VS Code and nothing leaves your computer.
+
+## Better types
+
+Types are found automatically. To add what cannot be guessed, write a comment above the function:
+
+```nullscript
+/**
+ * Adds tax to a price.
+ * @param {number} price Without tax
+ * @returns {number}
+ */
+func withTax(price) {
+  return price * 1.2;
+}
+
+terminal.log(withTax(10));
+```
+
+The text appears whenever you hover over `withTax`.
 
 ## Snippets
 
@@ -45,8 +68,10 @@ You can also type the JavaScript word. `const` suggests `constant`.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
+| `nullscript.hover.enabled` | `true` | Show details on hover |
 | `nullscript.completion.enabled` | `true` | Show completions |
-| `nullscript.hover.enabled` | `true` | Show documentation on hover |
+| `nullscript.validation.enabled` | `true` | Report mistakes while typing |
+| `nullscript.validation.types` | `true` | Also report mistakes that need type information |
 
 ## Problems
 
@@ -62,9 +87,13 @@ Check that the file ends in `.ns` and that the language in the status bar is Nul
 }
 ```
 
-### Errors are not shown in the editor
+### A package has no details
 
-The extension does not check your code. Run `nsc build` or `nsc dev src` in the terminal to see problems.
+Its types are not installed. For most packages, `npm install --save-dev @types/<name>` adds them.
+
+### A warning is wrong
+
+Turn off `nullscript.validation.types` to keep only the checks of `nsc check`, and please [report it](https://github.com/nullscript-lang/nullscript-intelligence/issues).
 
 ## Work on the extension
 

@@ -86,6 +86,7 @@ foreach (constant name outof ["Ada", "Linus"]) {
 
 const javascriptCode = ref("");
 const consoleLines = ref([]);
+const problems = ref([]);
 const isRunning = ref(false);
 const isInputEmpty = computed(() => !nullScriptCode.value.trim());
 
@@ -102,6 +103,7 @@ async function transpile() {
   const source = nullScriptCode.value;
   if (isInputEmpty.value) {
     javascriptCode.value = "";
+    problems.value = [];
     consoleLines.value = [];
     return false;
   }
@@ -112,16 +114,22 @@ async function transpile() {
     if (source !== nullScriptCode.value) {
       return false;
     }
-    if (diagnostics.length > 0) {
-      javascriptCode.value = "";
-      consoleLines.value = diagnostics.map(({ line, column, message }) => ({
-        level: "error",
-        text: `Line ${line}, column ${column}: ${message}`,
-      }));
+    javascriptCode.value = code ?? "";
+    problems.value = diagnostics.map(
+      ({ severity, line, column, message, help }) => ({
+        level: severity,
+        text: [`Line ${line}, column ${column}: ${message}`, help]
+          .filter(Boolean)
+          .join("\n"),
+      }),
+    );
+    consoleLines.value = problems.value;
+    if (code === null) {
       return false;
     }
-    javascriptCode.value = code;
-    show("success", 'Compiled. Select Run to see the output.');
+    if (diagnostics.length === 0) {
+      show("success", "Compiled. Select Run to see the output.");
+    }
     return true;
   } catch (error) {
     javascriptCode.value = "";
@@ -141,7 +149,7 @@ async function runCode() {
   stop();
   if (!(await transpile())) return;
 
-  consoleLines.value = [];
+  consoleLines.value = [...problems.value];
   isRunning.value = true;
   worker = new Worker(new URL("../playground/runner.js", import.meta.url), {
     type: "module",
@@ -159,8 +167,11 @@ async function runCode() {
       return;
     }
     isRunning.value = false;
-    if (consoleLines.value.length === 0) {
-      show("success", "Finished without output");
+    if (consoleLines.value.length === problems.value.length) {
+      consoleLines.value.push({
+        level: "success",
+        text: "Finished without output",
+      });
     }
   };
   worker.onerror = (event) => {

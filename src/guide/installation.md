@@ -46,7 +46,7 @@ On any other system, build it yourself.
 
 ## Build from source
 
-You need [Rust](https://rustup.rs) 1.82 or higher.
+You need [Rust](https://rustup.rs) 1.98 or higher.
 
 ```bash
 cargo install --git https://github.com/nullscript-lang/nullscript

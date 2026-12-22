@@ -7,6 +7,7 @@ The `nsc` command builds, runs, converts, and inspects NullScript code. Run `nsc
 | Command | What it does |
 | --- | --- |
 | `nsc build` | Compile files to JavaScript |
+| `nsc check` | Find mistakes without writing files |
 | `nsc run` | Run a file |
 | `nsc dev` | Rebuild on every change |
 | `nsc convert` | Turn JavaScript into NullScript |
@@ -36,13 +37,26 @@ nsc build src/ --source-map        # Write .js.map files too
 
 - The directory structure is preserved.
 - `node_modules`, `.git`, and everything in `exclude` is skipped.
-- If any file has an error, every problem is listed and nothing is written.
+- If any file has an error, every problem is listed and nothing is written. Warnings are listed too, but do not stop the build.
 
 ```
-❌ src/main.ns:3:1 Use 'constant' instead of the JavaScript keyword 'const'.
-   const model = 1;
-   ^^^^^
+❌ You cannot change 'limit', because it is a constant.
+   src/main.ns:3:1 (constant-changed)
+   3 │ limit = 4;
+     │ ^^^^^
+   Try: If it should change, declare it with 'let' on line 1.
 ```
+
+### `nsc check`
+
+```bash
+nsc check                          # Check the project described by nsconfig.json
+nsc check src/                     # Check a directory
+nsc check src/ --strict            # Fail on warnings too
+nsc check src/ --format json       # For scripts and editors
+```
+
+It finds the same problems as `nsc build` and writes nothing. [Error messages](/reference/errors) lists every rule.
 
 ### `nsc run`
 
@@ -51,7 +65,7 @@ nsc run hello.ns
 nsc run hello.ns first --second    # Arguments are passed to your program
 ```
 
-Input, output, and the exit code are those of your program, and errors point to the original `.ns` line. Imported `.ns` files are compiled automatically.
+Input, output, and the exit code are those of your program, and errors point to the original `.ns` line. Imported `.ns` files are compiled automatically. If the check finds an error, the program does not start.
 
 ### `nsc dev`
 

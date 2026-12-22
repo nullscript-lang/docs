@@ -60,4 +60,4 @@ A `.ns` file uses NullScript keywords only. If you write `const`, the compiler t
 
 `nsc` splits your file into words, strings, and symbols, decides what each one is from its position, and replaces the keywords. Every line stays on the same line, so errors and stack traces match your source.
 
-It does not check types and does not run your code.
+Then it reads the result as JavaScript and looks for [mistakes](../reference/errors.md), such as a changed `constant` or a misspelled name. It does not run your code.
