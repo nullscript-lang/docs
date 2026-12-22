@@ -1,52 +1,14 @@
-<div align="center">
-  <img src="./src/public/logo.png" alt="NullScript Logo" width="128" height="128">
-  <h1 align="center">
-    NullScript
-  </h1>
+# NullScript documentation
 
-  <p align="center">
-    JavaScript's closest cousin
-  </p>
-
-  <p align="center">
-    <a href="https://nullscript.js.org">Documentation</a>
-    ·
-    <a href="https://nullscript.js.org/examples/basic.html">Examples</a>
-    ·
-    <a href="https://nullscript.js.org/reference/keywords.html">Keywords</a>
-  </p>
-</div>
-
-## Quick Start
-
-```bash
-# Install NullScript CLI
-npm install -g nullscript
-
-# Create your first program
-echo 'terminal.log("Hello, NullScript!");' > hello.ns
-
-# Run it
-nsc run hello.ns
-```
-
-## What is NullScript?
-
-NullScript replaces JavaScript keywords and compiles to ordinary JavaScript:
-
-- `function` → `func`
-- `const` → `constant`
-- `if` → `incase`
-- `async` → `asyncly`
-- `console.log` → `terminal.log`
-- `true` → `truthy`
-
-## Develop
+The source of [nullscript.js.org](https://nullscript.js.org). The compiler is in [nullscript-lang/nullscript](https://github.com/nullscript-lang/nullscript).
 
 ```bash
 npm install
-npm run dev
-npm test
+npm run dev      # Start the site
+npm test         # Compile every code sample
+npm run build
 ```
 
-`npm test` compiles every NullScript sample. After changing the compiler, run `npm run update:compiler`.
+Pages are Markdown files in `src/`. After changing the compiler, run `npm run update:compiler` to refresh the playground.
+
+Read the [contributing guide](https://nullscript.js.org/community/contribute) before you open a pull request.
