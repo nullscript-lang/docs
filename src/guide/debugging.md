@@ -27,6 +27,8 @@ terminal.timeEnd("load");
 
 ## Pause the program
 
+The debugger and the profiler need [Node.js](https://nodejs.org).
+
 Stop at a line and look around:
 
 ```bash
@@ -61,7 +63,7 @@ Open the recorded `.cpuprofile` file in the Performance panel of Chrome DevTools
 
 ## Write a test
 
-Node.js has a test runner built in, so you need no package:
+The test runner is built in, so you need no package:
 
 ```nullscript
 importing { test } from "node:test";
@@ -73,12 +75,12 @@ test("adds tax", () => {
 });
 ```
 
-A project made with `nsc init` runs its tests with `npm test`. It compiles `src` and `tests`, then starts the runner:
+Save it as `tests/price.test.ns` and run:
 
 ```bash
-nsc build src --outDir dist/test/src
-nsc build tests --outDir dist/test/tests
-node --test dist/test/tests/*.test.js
+nsc test
 ```
+
+It compiles `src` and `tests` into `dist/test`, then runs every file that ends in `.test.ns`.
 
 Jest, Vitest, and Mocha work the same way: compile first, then run the output.

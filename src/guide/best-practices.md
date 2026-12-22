@@ -61,7 +61,7 @@ Add `dist/` to `.gitignore` and build in your deployment. `nsc init` sets this u
 ```bash
 npx nsc check --strict
 npx nsc build
-npm test
+npx nsc test
 ```
 
 `nsc check --strict` fails on warnings as well as errors. `nsc build` fails only on errors, and then writes nothing.

@@ -20,9 +20,13 @@ Yes, file by file. Keep some files as `.js` and some as `.ns`, and import the co
 
 Run `nsc upgrade`. See [Upgrade from version 2](../guide/upgrade.md).
 
+## Do I need Node.js?
+
+No. The [installer](../guide/installation.md) brings its own runtime. You can still use Node.js if you prefer it.
+
 ## Can I use npm packages?
 
-Yes, all of them:
+Yes. Add one with `nsc add express`, then import it:
 
 ```nullscript
 importing express from "express";

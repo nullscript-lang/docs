@@ -32,13 +32,13 @@ features:
 ## Try it
 
 ```bash
-npm install -g nullscript
+curl -fsSL https://nullscript.js.org/install.sh | sh
 nsc init my-app
 cd my-app
 nsc run src/main.ns
 ```
 
-You need [Node.js](https://nodejs.org) 18 or higher. To look around without installing anything, open the [playground](./playground.md).
+On Windows, see [Installation](./guide/installation.md). To look around without installing anything, open the [playground](./playground.md).
 
 ## Is it a joke?
 
