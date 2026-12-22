@@ -1,3 +1,7 @@
+---
+aside: false
+---
+
 <script setup>
 import Playground from '../.vitepress/components/playground.vue'
 </script>

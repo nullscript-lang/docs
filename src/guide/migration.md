@@ -39,7 +39,10 @@ It also never overwrites an existing `.ns` file unless you pass `--force`.
 A few JavaScript names are reserved in NullScript. The command lists every one with its position:
 
 ```
-❌ src/shapes.js:4:7 'constant' is a reserved NullScript keyword. Rename it before converting.
+❌ 'constant' is a reserved NullScript keyword. Rename it before converting.
+   src/shapes.js:4:7 (name-conflict)
+   4 │ const constant = 5;
+     │       ^^^^^^^^
 ```
 
 Rename the variable in the JavaScript file and run the command again. Names like `func` or `equals` are fine.

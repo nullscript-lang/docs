@@ -57,9 +57,11 @@ Run it again. You should see two greetings and a warning.
 Change `constant` to `const` and run it once more:
 
 ```
-❌ src/main.ns:3:1 Use 'constant' instead of the JavaScript keyword 'const'.
-   const guests = ["Ada", "Linus", ""];
-   ^^^^^
+❌ Use 'constant' instead of the JavaScript keyword 'const'.
+   src/main.ns:3:1 (javascript-keyword)
+   3 │ const guests = ["Ada", "Linus", ""];
+     │ ^^^^^
+   Try: Run 'nsc convert' to translate a whole JavaScript file.
 ```
 
 The compiler shows where the problem is and what to write. Change it back.
