@@ -1,9 +1,8 @@
 :root {
-  --ns-accent: #d9b30f;
   --ns-hairline: rgb(31 29 18 / 10%);
-  --ns-track: rgb(31 29 18 / 14%);
+  --ns-wash: rgb(217 179 15 / 16%);
 
-  --vp-font-family-base: "Space Grotesk Variable", system-ui, sans-serif;
+  --vp-font-family-base: "Onest Variable", system-ui, sans-serif;
   --vp-font-family-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
   --vp-c-bg: #faf9f4;
@@ -39,9 +38,8 @@
 }
 
 .dark {
-  --ns-accent: #f2cf3a;
   --ns-hairline: rgb(239 236 222 / 9%);
-  --ns-track: rgb(239 236 222 / 16%);
+  --ns-wash: rgb(242 207 58 / 9%);
 
   --vp-c-bg: #151512;
   --vp-c-bg-alt: #10100d;
@@ -68,92 +66,101 @@
   font-weight: 500;
 }
 
-.VPHero .name {
-  font-size: 20px !important;
-  font-weight: 500 !important;
-  line-height: 28px !important;
-  letter-spacing: 0 !important;
-  margin-bottom: 16px !important;
+.Layout:has(.VPHome) {
+  background: linear-gradient(var(--ns-wash), transparent 640px);
+}
+
+.VPHero {
+  padding-bottom: 32px !important;
 }
 
 .VPHero .text {
+  max-width: none !important;
+  font-size: 44px !important;
   font-weight: 500 !important;
-  letter-spacing: -0.02em !important;
+  line-height: 48px !important;
+  letter-spacing: -0.03em !important;
   text-wrap: balance;
 }
 
 .VPHero .tagline {
+  max-width: 440px !important;
   padding-top: 20px !important;
   font-size: 18px !important;
   font-weight: 400 !important;
   line-height: 28px !important;
 }
 
-.VPHero.has-image .container {
-  text-align: left !important;
+.ns-hero-stage {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
 }
 
-.VPHero .image {
-  order: 2 !important;
-  margin: 48px 0 0 !important;
-}
-
-.VPHero .image-container {
-  width: 100% !important;
-  height: auto !important;
-  transform: none !important;
-}
-
-.VPHero .image-bg {
-  display: none;
-}
-
-.VPHero.has-image .main {
-  order: 1 !important;
-}
-
-.VPHero.has-image .actions {
-  justify-content: flex-start !important;
-}
-
-.VPHero.has-image :is(.name, .text, .tagline) {
-  margin-right: 0 !important;
-  margin-left: 0 !important;
+@media (min-width: 640px) {
+  .ns-hero-stage {
+    padding: 0 48px 56px;
+  }
 }
 
 @media (min-width: 960px) {
-  .VPHero .container {
-    align-items: center;
-    gap: 64px;
+  .VPHero {
+    padding-bottom: 40px !important;
   }
 
   .VPHero .main {
-    flex: 1 1 0;
-    width: auto !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    column-gap: 64px;
+    align-items: end;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .VPHero .heading {
+    grid-row: 1 / span 2;
   }
 
   .VPHero .text {
-    font-size: 60px !important;
-    line-height: 64px !important;
+    font-size: 72px !important;
+    line-height: 72px !important;
   }
 
-  .VPHero .image {
-    flex: 0 0 480px;
-    margin: 0 !important;
+  .VPHero .tagline {
+    padding-top: 0 !important;
   }
 
-  .VPHero .image-container {
-    justify-content: flex-end;
+  .VPHero .actions {
+    padding-top: 24px !important;
+  }
+
+  .ns-hero-stage {
+    padding: 0 64px 56px;
+  }
+
+  .ns-hero-stage .markup-demo {
+    max-width: 1152px;
+    margin: 0 auto;
   }
 }
 
 .VPFeature {
-  border-color: var(--ns-hairline) !important;
-  border-radius: 14px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--vp-c-divider) !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+
+.VPFeature .box {
+  padding: 20px 16px 20px 0 !important;
 }
 
 .VPFeature .title {
   font-weight: 500;
+}
+
+.VPFeature .details {
+  font-weight: 400 !important;
 }
 
 .vp-doc :is(h1, h2, h3, h4) {
@@ -162,4 +169,9 @@
 
 .vp-doc a {
   text-underline-offset: 4px;
+}
+
+::selection {
+  background: #f2cf3a;
+  color: #1f1d12;
 }

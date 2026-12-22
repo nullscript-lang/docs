@@ -4,9 +4,9 @@ NullScript is JavaScript with different words. `if` is `whatever`, `true` is `ye
 
 You write `.ns` files. The `nsc` command turns them into ordinary `.js` files that run in Node.js or a browser.
 
-Drag the slider to translate a function one word at a time:
+Think of it as JavaScript after someone went over it with a red pen:
 
-<TranslateDemo />
+<MarkupDemo compact />
 
 ## What it does
 

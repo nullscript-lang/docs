@@ -66,3 +66,6 @@ yarn.lock
 pnpm-lock.yaml
 bun.lockb
 bun.lock
+
+# Claude
+.claude/*

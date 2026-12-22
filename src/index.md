@@ -4,7 +4,6 @@ title: "NullScript - JavaScript, but it says whatever"
 titleTemplate: false
 
 hero:
-  name: "NullScript"
   text: "JavaScript, but it says whatever"
   tagline: "NullScript replaces JavaScript's keywords with plain, slightly rude English. You write whatever, it compiles to if."
   actions:
