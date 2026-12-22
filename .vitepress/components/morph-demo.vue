@@ -355,6 +355,56 @@ button:focus-visible {
   }
 }
 
+@media (min-width: 1920px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .code {
+    padding: 32px;
+    font-size: 17px;
+    line-height: 34px;
+  }
+
+  .line {
+    min-height: 34px;
+  }
+
+  .pairs {
+    padding: 32px;
+    font-size: 15px;
+    line-height: 32px;
+  }
+}
+
+@media (min-width: 3000px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) 440px;
+  }
+
+  button {
+    min-height: 56px;
+    padding: 0 20px;
+    font-size: 20px;
+  }
+
+  .code {
+    padding: 44px;
+    font-size: 25px;
+    line-height: 50px;
+  }
+
+  .line {
+    min-height: 50px;
+  }
+
+  .pairs {
+    padding: 44px;
+    font-size: 21px;
+    line-height: 46px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .old,
   .new {

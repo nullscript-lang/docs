@@ -203,3 +203,267 @@
 :is(code, pre, kbd, .code-input, .code-output, .console-output, .keyword-finder li) {
   font-variant-ligatures: none;
 }
+
+@media (min-width: 960px) {
+  .VPHero,
+  .VPFeatures,
+  .VPHome > .vp-doc.container {
+    padding-right: 32px !important;
+    padding-left: 32px !important;
+  }
+
+  .ns-hero-stage {
+    padding: 0 32px 56px;
+  }
+
+  .VPHero > .container,
+  .VPFeatures > .container {
+    max-width: calc(var(--vp-layout-max-width) - 64px) !important;
+  }
+
+  .ns-hero-stage,
+  .VPHome > .vp-doc.container {
+    max-width: var(--vp-layout-max-width) !important;
+  }
+
+  .VPSidebar {
+    border-right: 1px solid var(--vp-c-divider);
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --vp-layout-max-width: clamp(1440px, 90vw, 1920px);
+    --vp-sidebar-bg-color: var(--vp-c-bg);
+  }
+
+  .VPHome {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 64px;
+    align-items: center;
+    box-sizing: border-box;
+    max-width: var(--vp-layout-max-width);
+    margin-right: auto;
+    margin-left: auto;
+    padding: 72px 32px 0;
+  }
+
+  .VPHome > :not(.VPHero, .ns-hero-stage) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .VPHero,
+  .VPFeatures,
+  .ns-hero-stage,
+  .VPHome > .vp-doc.container {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .VPFeatures {
+    margin-top: 72px !important;
+  }
+
+  .VPHome > .vp-doc.container {
+    margin-top: 24px !important;
+    columns: 2;
+    column-gap: 64px;
+  }
+
+  .VPHome > .vp-doc.container h2 + * {
+    break-before: avoid;
+  }
+
+  .VPHome > .vp-doc.container h2:not(:first-of-type) {
+    break-before: column;
+  }
+
+  .VPHero .main {
+    display: block;
+  }
+
+  .VPHero .text {
+    font-size: clamp(72px, 5vw, 112px) !important;
+    line-height: 1 !important;
+  }
+
+  .VPHero .tagline {
+    max-width: 28em !important;
+    padding-top: 28px !important;
+    font-size: 20px !important;
+    line-height: 32px !important;
+  }
+
+  .VPHero .actions {
+    padding-top: 32px !important;
+  }
+
+  .VPDoc.has-aside .content-container {
+    max-width: 784px !important;
+  }
+}
+
+@media (min-width: 1680px) {
+  .VPDoc.has-aside .content-container {
+    max-width: 960px !important;
+  }
+
+  .vp-doc {
+    font-size: 17px;
+  }
+
+  .vp-doc :is(p, li, summary) {
+    line-height: 30px;
+  }
+
+  .vp-doc :is(p, ul, ol, blockquote) {
+    max-width: 46em;
+  }
+
+  .vp-doc h1 {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .vp-doc h2 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .vp-doc h3 {
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .vp-doc :is(th, td) {
+    padding: 10px 18px;
+    font-size: 16px;
+  }
+
+  .VPFeature .title {
+    font-size: 18px !important;
+  }
+
+  .VPFeature .details {
+    max-width: 30em;
+    font-size: 16px !important;
+    line-height: 26px !important;
+  }
+
+  .VPSidebarItem .text,
+  .VPDocAsideOutline .outline-link {
+    font-size: 15px !important;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --vp-sidebar-width: 320px;
+  }
+
+  .VPDoc.has-aside .content-container {
+    max-width: 1080px !important;
+  }
+
+  .vp-doc {
+    font-size: 18px;
+  }
+
+  .vp-doc :is(p, li, summary) {
+    line-height: 32px;
+  }
+
+  .VPHero .tagline {
+    font-size: 22px !important;
+    line-height: 34px !important;
+  }
+}
+
+@media (min-width: 3000px) {
+  :root {
+    --vp-layout-max-width: 2720px;
+    --vp-nav-height: 88px;
+    --vp-sidebar-width: 400px;
+  }
+
+  .VPDoc.has-aside .content-container {
+    max-width: 1440px !important;
+  }
+
+  .VPDoc .aside {
+    max-width: 340px !important;
+  }
+
+  .VPDoc .aside-container {
+    width: 308px !important;
+  }
+
+  .vp-doc {
+    font-size: 22px;
+  }
+
+  .vp-doc :is(p, li, summary) {
+    line-height: 38px;
+  }
+
+  .vp-doc h1 {
+    font-size: 56px;
+    line-height: 64px;
+  }
+
+  .vp-doc h2 {
+    font-size: 38px;
+    line-height: 48px;
+  }
+
+  .vp-doc h3 {
+    font-size: 28px;
+    line-height: 40px;
+  }
+
+  .vp-doc :is(th, td) {
+    padding: 14px 24px;
+    font-size: 20px;
+  }
+
+  .VPHero .text {
+    font-size: 164px !important;
+  }
+
+  .VPHero .tagline {
+    font-size: 30px !important;
+    line-height: 46px !important;
+  }
+
+  .VPButton.medium {
+    height: 60px;
+    padding: 0 30px !important;
+    font-size: 21px !important;
+    line-height: 58px !important;
+  }
+
+  .VPFeature .title {
+    font-size: 25px !important;
+    line-height: 34px !important;
+  }
+
+  .VPFeature .details {
+    font-size: 21px !important;
+    line-height: 34px !important;
+  }
+
+  .VPNavBarTitle .title,
+  .VPNavBarMenuLink,
+  .VPSidebarItem .text,
+  .VPDocAsideOutline :is(.outline-link, .outline-title) {
+    font-size: 20px !important;
+    line-height: 36px !important;
+  }
+
+  .VPNavBarTitle .logo {
+    height: 34px !important;
+  }
+}

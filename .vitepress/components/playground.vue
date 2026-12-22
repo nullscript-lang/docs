@@ -223,12 +223,14 @@ onBeforeUnmount(() => {
 <style scoped>
 .playground-container {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   margin: 24px 0;
 }
 
 .output-container {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 
@@ -257,6 +259,7 @@ h3 {
 
 .code-input {
   display: block;
+  white-space: pre;
   height: 280px;
   resize: vertical;
 }
@@ -277,6 +280,10 @@ h3 {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
+}
+
+.code-output {
+  white-space: pre;
 }
 
 .btn {
@@ -326,5 +333,72 @@ h3 {
 
 .warning {
   color: var(--vp-c-warning-1);
+}
+
+@media (min-width: 1280px) {
+  .playground-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .input-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .code-input {
+    flex: 1;
+    min-height: 440px;
+  }
+
+  .output-container {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .output-panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .code-output {
+    flex: 1;
+    max-height: none;
+  }
+
+  .console-output {
+    min-height: 140px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .code-input,
+  .code-output,
+  .console-output {
+    font-size: 16px;
+    line-height: 28px;
+  }
+}
+
+@media (min-width: 3000px) {
+  h3,
+  .btn {
+    font-size: 20px;
+  }
+
+  .btn {
+    height: 56px;
+    padding: 0 24px;
+  }
+
+  .code-input,
+  .code-output,
+  .console-output {
+    font-size: 22px;
+    line-height: 38px;
+  }
+
+  .code-input {
+    min-height: 720px;
+  }
 }
 </style>
