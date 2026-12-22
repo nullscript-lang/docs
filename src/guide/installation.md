@@ -1,116 +1,82 @@
 # Installation
 
-Get started with NullScript in seconds! 🚀
+You need [Node.js](https://nodejs.org) 18 or higher.
 
-## Prerequisites
-
-- **Node.js** 16 or higher
-- **npm** or **yarn** package manager
-
-## Global Installation
-
-Install NullScript globally to use the `nsc` command anywhere:
+## Install for every project
 
 ```bash
 npm install -g nullscript
 ```
 
-Verify the installation:
+Check that it works:
 
 ```bash
 nsc --version
+nsc system
 ```
 
-## Project Installation
-
-For project-specific installations:
+## Install in one project
 
 ```bash
-# npm
-npm install nullscript --save-dev
-
-# yarn
-yarn add nullscript --dev
-
-# pnpm
-pnpm add -D nullscript
+npm install --save-dev nullscript
 ```
 
-## Building from Source
-
-If you want to build from source or contribute to NullScript:
-
-### Prerequisites
-
-- **Rust** 1.70 or higher
-- **Cargo** (comes with Rust)
-
-### Steps
-
-1. **Clone the repository**:
-
-```bash
-git clone https://github.com/nullscript-lang/nullscript.git
-cd nullscript
-```
-
-2. **Install dependencies**:
-
-```bash
-npm install
-```
-
-3. **Build the Rust CLI**:
-
-```bash
-npm run build
-```
-
-## Verify Installation
-
-Create a test file `hello.ns`:
-
-```javascript
-fixed greeting = "Hello, NullScript! 🎭";
-speak.say(greeting);
-```
-
-Run it:
-
-```bash
-./target/debug/nsc run hello.ns
-```
-
-You should see:
-
-```
-Hello, NullScript! 🎭
-```
-
-## IDE Support
-
-### VS Code
-
-While there's no official extension yet, you can:
-
-1. Associate `.ns` files with JavaScript syntax highlighting
-2. Add to your VS Code settings:
+Then run it with `npx`, or use `nsc` in the `scripts` of `package.json`:
 
 ```json
 {
-  "files.associations": {
-    "*.ns": "javascript"
+  "scripts": {
+    "build": "nsc build",
+    "start": "nsc run src/main.ns"
   }
 }
 ```
 
-### Other Editors
+## Try it once
 
-Most editors that support JavaScript syntax highlighting will work well with `.ns` files by associating the file extension with JavaScript mode.
+```bash
+npx --package nullscript nsc --version
+```
 
-## Next Steps
+Plain `npx nsc` only works inside a project that has `nullscript` installed. Anywhere else, npm looks for a different package named `nsc`.
 
-- [Write your first program →](../guide/getting-started.md)
-- [Learn the basic concepts →](../guide/basic-concepts.md)
-- [Learn the best practices →](../guide/best-practices.md)
-- [Explore the language reference →](../reference/keywords.md)
+## Start programs faster with Bun
+
+`nsc run`, `nsc dev`, and `nsc test` use [Bun](https://bun.com) when version 1.5 or newer is installed, and Node.js otherwise. A small program starts about 60 ms sooner with Bun.
+
+Bun supports nearly all of Node.js. If a package needs the real one, choose it for one run or for the whole terminal:
+
+```bash
+nsc run --runtime node src/main.ns
+export NULLSCRIPT_RUNTIME=node
+```
+
+`nsc debug` always uses Node.js.
+
+## Supported systems
+
+The package contains ready-made programs for:
+
+| System | Processor |
+| --- | --- |
+| macOS | Apple silicon, Intel |
+| Linux | x64, arm64 |
+| Windows | x64 |
+
+On any other system, build it yourself.
+
+## Build from source
+
+You need [Rust](https://rustup.rs) 1.98 or higher.
+
+```bash
+cargo install --git https://github.com/nullscript-lang/nullscript
+```
+
+## Editor support
+
+Install the [VS Code extension](./vscode-extension.md) for highlighting and completion. [Other editors](./ide-support.md) need a short setup.
+
+## Next
+
+Write your first program in the [quick start](./getting-started.md).

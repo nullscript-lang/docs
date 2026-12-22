@@ -8,9 +8,13 @@
     "build": "vitepress build",
     "preview": "vitepress preview",
     "clean": "rm -rf .vitepress/dist",
-    "format": "prettier --write \"**/*.{css,js,json,md,vue}\""
+    "format": "prettier --write \"**/*.{css,js,json,md,vue}\"",
+    "update:compiler": "node scripts/update-compiler.js",
+    "test": "node scripts/check-samples.js"
   },
   "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/onest": "^5.3.2",
     "prettier": "^3.6.2",
     "vitepress": "^2.0.0-alpha.11"
   },

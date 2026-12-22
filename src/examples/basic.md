@@ -1,51 +1,51 @@
-# Basic Examples
+# Basic examples
 
-Here are some basic examples to get you started with NullScript.
+Short programs you can paste into the [playground](../playground.md).
 
-## Hello World
+## Hello world
 
-```javascript
-speak.say("Hello, NullScript World!");
+```nullscript
+terminal.log("Hello, world");
 ```
 
-## Simple Function
+## Simple function
 
-```javascript
-run greet(name) {
-  return `Hello, ${name}! Welcome to NullScript! 🎭`;
+```nullscript
+func greet(name) {
+  return `Hello, ${name}! Welcome to NullScript!`;
 }
 
-fixed message = greet("Developer");
-speak.say(message);
+constant message = greet("Developer");
+terminal.log(message);
 ```
 
-## Variables and Data Types
+## Variables and data types
 
-```javascript
+```nullscript
 // Constants
-fixed name = "Alice";
-fixed age = 25;
-fixed isActive = yes;
+constant name = "Alice";
+constant age = 25;
+constant isActive = truthy;
 
 // Variables
 let counter = 0;
 let items = [];
 
 // Output
-speak.say(`Name: ${name}, Age: ${age}`);
-speak.say(`Active: ${isActive}`);
+terminal.log(`Name: ${name}, Age: ${age}`);
+terminal.log(`Active: ${isActive}`);
 ```
 
-## Control Flow
+## Control flow
 
-```javascript
-run checkAge(age) {
-  whatever (age >= 18) {
-    speak.say("You're an adult!");
-  } otherwise whatever (age >= 13) {
-    speak.say("You're a teenager!");
-  } otherwise {
-    speak.say("You're a kid!");
+```nullscript
+func checkAge(age) {
+  incase (age atleast 18) {
+    terminal.log("You're an adult!");
+  } orelse incase (age atleast 13) {
+    terminal.log("You're a teenager!");
+  } orelse {
+    terminal.log("You're a kid!");
   }
 }
 
@@ -54,72 +54,72 @@ checkAge(20);
 
 ## Loops
 
-```javascript
+```nullscript
 // For loop
-since (let i = 0; i < 5; i++) {
-  speak.say(`Count: ${i}`);
+foreach (let i = 0; i below 5; i++) {
+  terminal.log(`Count: ${i}`);
 }
 
 // For...of loop
-fixed fruits = ["apple", "banana", "orange"];
-since (fixed fruit part fruits) {
-  speak.say(`Fruit: ${fruit}`);
+constant fruits = ["apple", "banana", "orange"];
+foreach (constant fruit outof fruits) {
+  terminal.log(`Fruit: ${fruit}`);
 }
 ```
 
-## Error Handling
+## Error handling
 
-```javascript
-run safeDivide(a, b) {
-  test {
-    whatever (b === 0) {
-      trigger fresh fail("Division by zero!");
+```nullscript
+func safeDivide(a, b) {
+  trythis {
+    incase (b equals 0) {
+      throwout anew Error("Division by zero!");
     }
     return a / b;
-  } grab (error) {
-    speak.scream(`Error: ${error.message}`);
+  } catchit (error) {
+    terminal.error(`Error: ${error.message}`);
     return null;
-  } atLast {
-    speak.say("Division operation completed");
+  } finallydo {
+    terminal.log("Division operation completed");
   }
 }
 
-fixed result = safeDivide(10, 2);
-speak.say(`Result: ${result}`);
+constant result = safeDivide(10, 2);
+terminal.log(`Result: ${result}`);
 ```
 
 ## Classes
 
-```javascript
-model Person {
-  __init__(name, age) {
-    self.name = name;
-    self.age = age;
+```nullscript
+classdef Person {
+  construct(name, age) {
+    thisone.name = name;
+    thisone.age = age;
   }
 
-  run greet() {
-    return `Hi, I'm ${self.name} and I'm ${self.age} years old.`;
+  greet() {
+    return `Hi, I'm ${thisone.name} and I'm ${thisone.age} years old.`;
   }
 }
 
-fixed person = fresh Person("Alice", 25);
-speak.say(person.greet());
+constant person = anew Person("Alice", 25);
+terminal.log(person.greet());
 ```
 
-## Async Functions
+## Async functions
 
-```javascript
-run later fetchData(url) {
-  let response = hold pull(url);
-  return hold response.json();
+```nullscript
+asyncly func fetchData(url) {
+  let response = awaiting fetch(url);
+  return awaiting response.json();
 }
 
-run later main() {
-  test {
-    let data = hold fetchData("https://api.example.com/data");
-    speak.say(`Fetched: ${data.title}`);
-  } grab (error) {
-    speak.scream(`Failed to fetch: ${error.message}`);
+asyncly func main() {
+  trythis {
+    let data = awaiting fetchData("https://api.example.com/data");
+    terminal.log(`Fetched: ${data.title}`);
+  } catchit (error) {
+    terminal.error(`Failed to fetch: ${error.message}`);
   }
 }
 

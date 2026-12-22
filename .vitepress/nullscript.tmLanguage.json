@@ -1,0 +1,317 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "NullScript",
+  "scopeName": "source.nullscript",
+  "patterns": [
+    {
+      "include": "#code"
+    }
+  ],
+  "repository": {
+    "code": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#regex"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#properties"
+        },
+        {
+          "include": "#object-keys"
+        },
+        {
+          "include": "#functions"
+        },
+        {
+          "include": "#classes"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#calls"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#variables"
+        },
+        {
+          "include": "#brackets"
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.shebang.nullscript",
+          "match": "\\A#!.*$"
+        },
+        {
+          "name": "comment.line.double-slash.nullscript",
+          "begin": "//",
+          "end": "$"
+        },
+        {
+          "name": "comment.block.nullscript",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.nullscript",
+          "begin": "\"",
+          "end": "\"|$",
+          "patterns": [
+            {
+              "include": "#escapes"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.nullscript",
+          "begin": "'",
+          "end": "'|$",
+          "patterns": [
+            {
+              "include": "#escapes"
+            }
+          ]
+        },
+        {
+          "name": "string.template.nullscript",
+          "begin": "`",
+          "end": "`",
+          "patterns": [
+            {
+              "include": "#escapes"
+            },
+            {
+              "name": "meta.embedded.expression.nullscript",
+              "contentName": "source.nullscript",
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.begin.nullscript"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.end.nullscript"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "#nested-braces"
+                },
+                {
+                  "include": "#code"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "nested-braces": {
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "meta.brace.curly.nullscript"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "meta.brace.curly.nullscript"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#nested-braces"
+        },
+        {
+          "include": "#code"
+        }
+      ]
+    },
+    "escapes": {
+      "name": "constant.character.escape.nullscript",
+      "match": "\\\\."
+    },
+    "regex": {
+      "name": "string.regexp.nullscript",
+      "match": "(?<=^|[=(,:\\[!&|?{};]|\\b(?:return|equals|notequals|and|or|not|typename|case))\\s*/(?![/*])(?:\\\\.|\\[(?:\\\\.|[^\\]\\\\])*\\]|[^/\\\\\\[])+/[a-z]*"
+    },
+    "numbers": {
+      "name": "constant.numeric.nullscript",
+      "match": "(?<![\\w$])(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|(?:\\d[\\d_]*(?:\\.[\\d_]*)?|\\.\\d[\\d_]*)(?:[eE][+-]?\\d+)?)n?\\b"
+    },
+    "properties": {
+      "match": "(?<!\\.)(\\?\\.|\\.)\\s*(?:(#?[a-zA-Z_$][\\w$]*)(?=\\s*\\()|(#?[a-zA-Z_$][\\w$]*))",
+      "captures": {
+        "1": {
+          "name": "punctuation.accessor.nullscript"
+        },
+        "2": {
+          "name": "entity.name.function.nullscript"
+        },
+        "3": {
+          "name": "variable.other.property.nullscript"
+        }
+      }
+    },
+    "object-keys": {
+      "match": "(?<=[{,])\\s*([a-zA-Z_$][\\w$]*)(?=\\s*:)",
+      "captures": {
+        "1": {
+          "name": "meta.object-literal.key.nullscript"
+        }
+      }
+    },
+    "functions": {
+      "match": "\\b(?:(asyncly)\\s+)?(func)\\b\\s*(\\*)?\\s*([a-zA-Z_$][\\w$]*)?(?=\\s*\\([^;]*$)",
+      "captures": {
+        "1": {
+          "name": "storage.modifier.async.nullscript"
+        },
+        "2": {
+          "name": "storage.type.function.nullscript"
+        },
+        "3": {
+          "name": "keyword.generator.asterisk.nullscript"
+        },
+        "4": {
+          "name": "entity.name.function.nullscript"
+        }
+      }
+    },
+    "classes": {
+      "match": "\\b(classdef)\\s+([a-zA-Z_$][\\w$]*)(?:\\s+(extending)\\s+([a-zA-Z_$][\\w$.]*))?",
+      "captures": {
+        "1": {
+          "name": "storage.type.class.nullscript"
+        },
+        "2": {
+          "name": "entity.name.type.class.nullscript"
+        },
+        "3": {
+          "name": "storage.modifier.nullscript"
+        },
+        "4": {
+          "name": "entity.other.inherited-class.nullscript"
+        }
+      }
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.nullscript",
+          "match": "\\b(incase|orelse|foreach|whilst|do|switchon|case|bydefault|breakout|continueon|return|throwout|trythis|catchit|finallydo|awaiting|yielding|debugnow|withscope|importing|exporting|from|as)\\b"
+        },
+        {
+          "name": "storage.type.nullscript",
+          "match": "\\b(constant|let|var|classdef)\\b|\\bfunc\\b(?=\\s*[\\w$*(].*[({]|\\s+\\w)"
+        },
+        {
+          "name": "storage.modifier.nullscript",
+          "match": "\\b(statically|asyncly|extending)\\b|\\b(?:getter|setter)\\b(?=\\s+[\\w$#\\[])"
+        },
+        {
+          "name": "entity.name.function.constructor.nullscript",
+          "match": "\\bconstruct\\b(?=\\s*\\()"
+        },
+        {
+          "name": "keyword.operator.word.nullscript",
+          "match": "\\b(and|or|not|anew|deleting|voiding)\\b|(?<=[\\w$)\\]'\"`]\\s)\\b(?:equals|notequals|above|below|atleast|atmost|isinstance|within|outof)\\b(?=\\s*[^\\s=;,.)])|\\btypename\\b(?=\\s+[\\w$'\"(])"
+        },
+        {
+          "name": "constant.language.nullscript",
+          "match": "\\b(null|undefined|truthy|falsy)\\b"
+        },
+        {
+          "name": "variable.language.nullscript",
+          "match": "\\b(thisone|superior)\\b"
+        },
+        {
+          "name": "support.class.console.nullscript",
+          "match": "\\bterminal\\b(?=\\s*\\.)"
+        },
+        {
+          "name": "support.class.nullscript",
+          "match": "\\b(Object|Array|String|Number|Boolean|Date|Math|JSON|RegExp|Error|TypeError|Promise|Map|Set|WeakMap|WeakSet|Symbol|Proxy|Reflect|Intl|URL|globalThis)\\b"
+        }
+      ]
+    },
+    "calls": {
+      "name": "entity.name.function.nullscript",
+      "match": "\\b[a-zA-Z_$][\\w$]*(?=\\s*\\()"
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "storage.type.function.arrow.nullscript",
+          "match": "=>"
+        },
+        {
+          "name": "keyword.operator.spread.nullscript",
+          "match": "\\.\\.\\."
+        },
+        {
+          "name": "keyword.operator.comparison.nullscript",
+          "match": "===|!==|==|!=|<=|>=|<(?!<)|>(?!>)"
+        },
+        {
+          "name": "keyword.operator.assignment.nullscript",
+          "match": "(?:\\*\\*|<<|>>>|>>|&&|\\|\\||\\?\\?|[-+*/%&|^])?="
+        },
+        {
+          "name": "keyword.operator.logical.nullscript",
+          "match": "&&|\\|\\||\\?\\?|!"
+        },
+        {
+          "name": "keyword.operator.arithmetic.nullscript",
+          "match": "\\+\\+|--|\\*\\*|[-+*/%]"
+        },
+        {
+          "name": "keyword.operator.bitwise.nullscript",
+          "match": "<<|>>>|>>|[&|^~]"
+        }
+      ]
+    },
+    "variables": {
+      "name": "variable.other.nullscript",
+      "match": "[a-zA-Z_$][\\w$]*"
+    },
+    "brackets": {
+      "patterns": [
+        {
+          "name": "meta.brace.round.nullscript",
+          "match": "[()]"
+        },
+        {
+          "name": "meta.brace.square.nullscript",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "meta.brace.curly.nullscript",
+          "match": "[{}]"
+        }
+      ]
+    }
+  }
+}

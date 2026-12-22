@@ -1,0 +1,387 @@
+[
+  {
+    "group": "Control flow",
+    "nullscript": "incase",
+    "javascript": "if",
+    "meaning": "Run a block when a condition is true",
+    "hint": "In case it rains, take a coat"
+  },
+  {
+    "group": "Control flow",
+    "nullscript": "orelse",
+    "javascript": "else",
+    "meaning": "Run a block when the condition was false",
+    "hint": "else, with an or in front"
+  },
+  {
+    "group": "Control flow",
+    "nullscript": "foreach",
+    "javascript": "for",
+    "meaning": "Repeat with a counter or over a collection",
+    "hint": "Starts with for"
+  },
+  {
+    "group": "Control flow",
+    "nullscript": "whilst",
+    "javascript": "while",
+    "meaning": "Repeat as long as a condition is true",
+    "hint": "British for while"
+  },
+  {
+    "group": "Control flow",
+    "nullscript": "do",
+    "javascript": "do",
+    "meaning": "Start a loop that runs at least once",
+    "hint": "Unchanged"
+  },
+  {
+    "group": "Control flow",
+    "nullscript": "switchon",
+    "javascript": "switch",
+    "meaning": "Choose a branch by value",
+    "hint": "Switch on a value"
+  },
+  {
+    "group": "Control flow",
+    "nullscript": "case",
+    "javascript": "case",
+    "meaning": "One branch of a switchon",
+    "hint": "Unchanged"
+  },
+  {
+    "group": "Control flow",
+    "nullscript": "bydefault",
+    "javascript": "default",
+    "meaning": "The branch used when no case matches",
+    "hint": "By default"
+  },
+  {
+    "group": "Control flow",
+    "nullscript": "breakout",
+    "javascript": "break",
+    "meaning": "Leave a loop or switchon",
+    "hint": "Break out"
+  },
+  {
+    "group": "Control flow",
+    "nullscript": "continueon",
+    "javascript": "continue",
+    "meaning": "Skip to the next round of a loop",
+    "hint": "Continue on"
+  },
+  {
+    "group": "Control flow",
+    "nullscript": "return",
+    "javascript": "return",
+    "meaning": "Give a value back from a function",
+    "hint": "Unchanged"
+  },
+  {
+    "group": "Variables",
+    "nullscript": "let",
+    "javascript": "let",
+    "meaning": "Declare a variable that can change",
+    "hint": "Unchanged"
+  },
+  {
+    "group": "Variables",
+    "nullscript": "constant",
+    "javascript": "const",
+    "meaning": "Declare a variable that cannot be reassigned",
+    "hint": "const, spelled out"
+  },
+  {
+    "group": "Variables",
+    "nullscript": "var",
+    "javascript": "var",
+    "meaning": "Declare a function-scoped variable",
+    "hint": "Unchanged"
+  },
+  {
+    "group": "Functions",
+    "nullscript": "func",
+    "javascript": "function",
+    "meaning": "Declare a function",
+    "hint": "function, shortened"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "and",
+    "javascript": "&&",
+    "meaning": "True when both sides are true",
+    "hint": "Read && aloud"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "or",
+    "javascript": "||",
+    "meaning": "True when either side is true",
+    "hint": "Read || aloud"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "not",
+    "javascript": "!",
+    "meaning": "Flip true and false",
+    "hint": "Read ! aloud"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "equals",
+    "javascript": "===",
+    "meaning": "Same type and value",
+    "hint": "Read === aloud"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "notequals",
+    "javascript": "!==",
+    "meaning": "Different type or value",
+    "hint": "not and equals"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "above",
+    "javascript": ">",
+    "meaning": "Greater than",
+    "hint": "18 is above 17"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "below",
+    "javascript": "<",
+    "meaning": "Less than",
+    "hint": "17 is below 18"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "atleast",
+    "javascript": ">=",
+    "meaning": "Greater than or equal to",
+    "hint": "At least 18"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "atmost",
+    "javascript": "<=",
+    "meaning": "Less than or equal to",
+    "hint": "At most 5"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "typename",
+    "javascript": "typeof",
+    "meaning": "The type of a value, as text",
+    "hint": "Starts with type"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "isinstance",
+    "javascript": "instanceof",
+    "meaning": "Check what class made an object",
+    "hint": "Contains instance"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "within",
+    "javascript": "in",
+    "meaning": "Check that an object has a property, or loop over keys",
+    "hint": "Contains in"
+  },
+  {
+    "group": "Operators",
+    "nullscript": "outof",
+    "javascript": "of",
+    "meaning": "Take each value from a collection",
+    "hint": "One out of many"
+  },
+  {
+    "group": "Output",
+    "nullscript": "terminal",
+    "javascript": "console",
+    "meaning": "Print output while a program runs",
+    "hint": "Another name for a console"
+  },
+  {
+    "group": "Values",
+    "nullscript": "truthy",
+    "javascript": "true",
+    "meaning": "The value true",
+    "hint": "Starts with tru"
+  },
+  {
+    "group": "Values",
+    "nullscript": "falsy",
+    "javascript": "false",
+    "meaning": "The value false",
+    "hint": "Starts with fals"
+  },
+  {
+    "group": "Values",
+    "nullscript": "null",
+    "javascript": "null",
+    "meaning": "No value, on purpose",
+    "hint": "Unchanged"
+  },
+  {
+    "group": "Values",
+    "nullscript": "undefined",
+    "javascript": "undefined",
+    "meaning": "No value has been set",
+    "hint": "Unchanged"
+  },
+  {
+    "group": "Modules",
+    "nullscript": "importing",
+    "javascript": "import",
+    "meaning": "Use something from another file or package",
+    "hint": "import with -ing"
+  },
+  {
+    "group": "Modules",
+    "nullscript": "exporting",
+    "javascript": "export",
+    "meaning": "Let other files use something",
+    "hint": "export with -ing"
+  },
+  {
+    "group": "Errors",
+    "nullscript": "trythis",
+    "javascript": "try",
+    "meaning": "Run code that may fail",
+    "hint": "Try this"
+  },
+  {
+    "group": "Errors",
+    "nullscript": "catchit",
+    "javascript": "catch",
+    "meaning": "Handle an error from trythis",
+    "hint": "Catch it"
+  },
+  {
+    "group": "Errors",
+    "nullscript": "finallydo",
+    "javascript": "finally",
+    "meaning": "Run code whether or not there was an error",
+    "hint": "Finally, do this"
+  },
+  {
+    "group": "Errors",
+    "nullscript": "throwout",
+    "javascript": "throw",
+    "meaning": "Raise an error",
+    "hint": "Throw out an error"
+  },
+  {
+    "group": "Classes and objects",
+    "nullscript": "classdef",
+    "javascript": "class",
+    "meaning": "Define a class",
+    "hint": "Class definition"
+  },
+  {
+    "group": "Classes and objects",
+    "nullscript": "extending",
+    "javascript": "extends",
+    "meaning": "Base a class on another class",
+    "hint": "extends with -ing"
+  },
+  {
+    "group": "Classes and objects",
+    "nullscript": "anew",
+    "javascript": "new",
+    "meaning": "Create an object from a class",
+    "hint": "a + new"
+  },
+  {
+    "group": "Classes and objects",
+    "nullscript": "thisone",
+    "javascript": "this",
+    "meaning": "The current object",
+    "hint": "This one"
+  },
+  {
+    "group": "Classes and objects",
+    "nullscript": "superior",
+    "javascript": "super",
+    "meaning": "The parent class",
+    "hint": "Starts with super"
+  },
+  {
+    "group": "Classes and objects",
+    "nullscript": "statically",
+    "javascript": "static",
+    "meaning": "Belongs to the class, not to each object",
+    "hint": "static with -ally"
+  },
+  {
+    "group": "Classes and objects",
+    "nullscript": "deleting",
+    "javascript": "delete",
+    "meaning": "Remove a property from an object",
+    "hint": "delete with -ing"
+  },
+  {
+    "group": "Classes and objects",
+    "nullscript": "construct",
+    "javascript": "constructor",
+    "meaning": "Set up a new object",
+    "hint": "constructor, shortened"
+  },
+  {
+    "group": "Classes and objects",
+    "nullscript": "getter",
+    "javascript": "get",
+    "meaning": "A property computed when it is read",
+    "hint": "get with -ter"
+  },
+  {
+    "group": "Classes and objects",
+    "nullscript": "setter",
+    "javascript": "set",
+    "meaning": "Code that runs when a property is assigned",
+    "hint": "set with -ter"
+  },
+  {
+    "group": "Async",
+    "nullscript": "asyncly",
+    "javascript": "async",
+    "meaning": "Mark a function that can wait",
+    "hint": "async with -ly"
+  },
+  {
+    "group": "Async",
+    "nullscript": "awaiting",
+    "javascript": "await",
+    "meaning": "Wait for a promise to finish",
+    "hint": "await with -ing"
+  },
+  {
+    "group": "Rarely needed",
+    "nullscript": "yielding",
+    "javascript": "yield",
+    "meaning": "Hand out one value from a generator",
+    "hint": "yield with -ing"
+  },
+  {
+    "group": "Rarely needed",
+    "nullscript": "voiding",
+    "javascript": "void",
+    "meaning": "Evaluate an expression and discard its value",
+    "hint": "void with -ing"
+  },
+  {
+    "group": "Rarely needed",
+    "nullscript": "debugnow",
+    "javascript": "debugger",
+    "meaning": "Pause here when a debugger is attached",
+    "hint": "Debug now"
+  },
+  {
+    "group": "Rarely needed",
+    "nullscript": "withscope",
+    "javascript": "with",
+    "meaning": "Look up names in an object first. Not allowed in modules",
+    "hint": "with a scope"
+  }
+]

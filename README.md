@@ -1,46 +1,44 @@
 <div align="center">
-  <img src="./src/public/logo.png" alt="NullScript Logo" width="128" height="128">
-  <h1 align="center">
-    NullScript
-  </h1>
 
-  <p align="center">
-    A fun parody programming language that transpiles to JavaScript
-  </p>
+<img src="src/public/logo.svg" alt="" width="96" height="96">
 
-  <p align="center">
-    <a href="https://nullscript.js.org">📚 Documentation</a>
-    ·
-    <a href="https://nullscript.js.org/examples/basic.html">💡 Examples</a>
-    ·
-    <a href="https://nullscript.js.org/reference/keywords.html">🔤 Keywords</a>
-  </p>
+# NullScript documentation
+
+The source of **[nullscript.js.org](https://nullscript.js.org)**: guides, a keyword reference, and a playground that runs the real compiler in your browser.
+
+[Read the docs](https://nullscript.js.org) · [Playground](https://nullscript.js.org/playground) · [Compiler](https://github.com/nullscript-lang/nullscript) · [VS Code extension](https://github.com/nullscript-lang/nullscript-intelligence)
+
+<a href="https://nullscript.js.org"><img src="src/public/og-image.png" alt="JavaScript's closest cousin, next to a NullScript example" width="800"></a>
+
 </div>
 
-## 🚀 Quick Start
+## What is inside
+
+| | |
+| --- | --- |
+| **Guides** | From the first program to classes, async code, and tests |
+| **Reference** | Every keyword, the full syntax, and every error message |
+| **Playground** | Compiles and runs NullScript without a server |
+| **Checked samples** | Every code sample is compiled before the site is published |
+
+## Work on it
+
+You need [Node.js](https://nodejs.org) 22 or higher.
 
 ```bash
-# Install NullScript CLI
-npm install -g nullscript
-
-# Create your first program
-echo 'speak.say("Hello, NullScript! 🎭");' > hello.ns
-
-# Run it
-nsc run hello.ns
+npm install
+npm run dev
 ```
 
-## 🎪 What is NullScript?
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the site and reload on every change |
+| `npm test` | Compile every code sample |
+| `npm run build` | Build the site and check its links |
+| `npm run update:compiler` | Refresh the playground after a compiler change |
 
-NullScript is a playful programming language that replaces JavaScript keywords with fun alternatives:
+Pages are Markdown files in `src/`. The site is built with [VitePress](https://vitepress.dev).
 
-- `function` → `run`
-- `const` → `fixed`
-- `console.log` → `speak.say`
-- `if` → `whatever`
-- `true` → `yes`
-- `false` → `no`
+Read the [contributing guide](https://nullscript.js.org/community/contribute) before you open a pull request.
 
----
-
-**Ready to add some attitude to your JavaScript?** 🚀
+[MIT license](https://github.com/nullscript-lang/nullscript/blob/main/LICENSE)

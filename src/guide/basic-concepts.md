@@ -1,127 +1,63 @@
-# Basic Concepts
+# How keywords work
 
-NullScript is a playful, parody programming language that compiles to JavaScript. It maintains full JavaScript compatibility while providing fun, expressive alternatives to standard keywords.
+One rule covers almost everything: **a NullScript keyword contains the JavaScript word, or its beginning.** When you see an unfamiliar word, look for the JavaScript word inside it.
 
-## Philosophy
+| You see | You find | It means |
+| --- | --- | --- |
+| `constant` | **const**ant | `const` |
+| `asyncly` | **async**ly | `async` |
+| `foreach` | **for**each | `for` |
+| `func` | **func**tion | `function` |
+| `anew` | a**new** | `new` |
 
-NullScript embraces the philosophy that programming should be enjoyable and expressive. It takes familiar JavaScript concepts and wraps them in more playful, memorable syntax without sacrificing functionality or performance.
+## The exceptions
 
-## Key Principles
+- `incase` is `if`. Think "in case it rains".
+- `terminal` is `console`.
+- Symbols become words you would say aloud: `===` is `equals`, `>` is `above`, `>=` is `atleast`.
 
-### 1. **JavaScript Compatibility**
+## Words that stay the same
 
-- Every NullScript program compiles to valid JavaScript
-- No runtime dependencies or overhead
-- Seamless integration with existing JavaScript projects
+`let`, `var`, `return`, `case`, `do`, `null`, and `undefined` are identical in both languages. So is every built-in name, such as `Array` or `setTimeout`.
 
-### 2. **Fun-First Design**
+## Position matters
 
-- Keywords are chosen for memorability and expressiveness
-- Syntax encourages creative, readable code
-- Maintains professional functionality with playful presentation
+A word is only a keyword where a keyword can stand. Everywhere else it is ordinary text:
 
-### 3. **Zero Learning Curve**
+```nullscript
+constant ticket = { equals: 1, func: "waiter" };
 
-- If you know JavaScript, you already know NullScript
-- Keywords map 1:1 to JavaScript equivalents
-- No new concepts to learn, just different ways to express them
-
-## Core Concepts
-
-### Function Declarations
-
-Instead of `function`, use `run`:
-
-```javascript
-// NullScript
-run greet(name) {
-  return `Hello, ${name}!`;
-}
-
-// Compiles to JavaScript
-function greet(name) {
-  return `Hello, ${name}!`;
-}
+terminal.log("in case you equals me", ticket.equals);
 ```
 
-### Variable Declarations
+The property names and the string are not translated.
 
-Use `fixed` for constants and `let` for variables:
+## Two groups of keywords
 
-```javascript
-// NullScript
-fixed PI = 3.14159;
-let counter = 0;
+**Reserved keywords** can never be the name of a variable or function. Examples are `constant`, `incase`, `truthy`, and `anew`.
 
-// Compiles to JavaScript
-const PI = 3.14159;
-let counter = 0;
-```
+**Contextual keywords** are only keywords in one position, so you can also use them as names. They are common words in real code: `func`, `equals`, `above`, `below`, `within`, `construct`, `getter`, and a few more.
 
-### Control Flow
-
-Express conditions with `whatever` and `otherwise`:
-
-```javascript
-// NullScript
-whatever (age >= 18) {
-  speak.say("Adult");
-} otherwise {
-  speak.say("Minor");
-}
-
-// Compiles to JavaScript
-if (age >= 18) {
-  console.log("Adult");
-} else {
-  console.log("Minor");
+```nullscript
+func debounce(func, wait) {
+  let timer;
+  return () => {
+    clearTimeout(timer);
+    timer = setTimeout(func, wait);
+  };
 }
 ```
 
-### Console Output
+Here the first `func` declares a function and the second is a parameter name.
 
-Use `speak.say()` instead of `console.log()`:
+The [keyword reference](../reference/keywords.md#reserved-and-contextual-words) lists both groups.
 
-```javascript
-// NullScript
-speak.say("Hello, World!");
-speak.scream("Error message");
+## JavaScript keywords are errors
 
-// Compiles to JavaScript
-console.log("Hello, World!");
-console.error("Error message");
-```
+A `.ns` file uses NullScript keywords only. If you write `const`, the compiler tells you to use `constant`. Symbols such as `===` and `&&` are allowed, because they are not words.
 
-## File Extension
+## What the compiler does
 
-NullScript uses the `.ns` file extension to distinguish NullScript files from regular JavaScript files. This makes it easy to identify and organize your code.
+`nsc` splits your file into words, strings, and symbols, decides what each one is from its position, and replaces the keywords. Every line stays on the same line, so errors and stack traces match your source.
 
-## Compilation Process
-
-1. **Parse**: NullScript parser reads `.ns` files
-2. **Transform**: Keywords are mapped to JavaScript equivalents
-3. **Generate**: Clean, readable JavaScript is output
-4. **Execute**: Standard JavaScript runtime executes the code
-
-The compilation is transparent - you get the same performance as writing JavaScript directly, but with more expressive syntax.
-
-## Integration
-
-NullScript integrates seamlessly with:
-
-- **Node.js** projects
-- **Browser** applications
-- **Build tools** (Webpack, Vite, etc.)
-- **Testing frameworks** (Jest, Mocha, etc.)
-- **Package managers** (npm, yarn, pnpm)
-
-Since NullScript compiles to JavaScript, it works everywhere JavaScript works.
-
-## Next Steps
-
-Now that you understand the basic concepts, explore:
-
-- **[Advanced Async Patterns](../guide/async-patterns.md)** - Master asynchronous programming with `later`, `hold`, `test`, and `grab`
-- **[Module System](../guide/modules.md)** - Learn to organize code with `use`, `share`, and `from`
-- **[Class System](../guide/classes.md)** - Build object-oriented code with `model`, `self`, and `__init__`
-- **[Best Practices](../guide/best-practices.md)** - Follow coding standards and patterns
+Then it reads the result as JavaScript and looks for [mistakes](../reference/errors.md), such as a changed `constant` or a misspelled name. It does not run your code.
