@@ -5,7 +5,7 @@
   </h1>
 
   <p align="center">
-    JavaScript, but it says whatever
+    JavaScript's closest cousin
   </p>
 
   <p align="center">
@@ -24,7 +24,7 @@
 npm install -g nullscript
 
 # Create your first program
-echo 'speak.say("Hello, NullScript!");' > hello.ns
+echo 'terminal.log("Hello, NullScript!");' > hello.ns
 
 # Run it
 nsc run hello.ns
@@ -34,12 +34,12 @@ nsc run hello.ns
 
 NullScript replaces JavaScript keywords and compiles to ordinary JavaScript:
 
-- `function` → `run`
-- `const` → `fixed`
-- `console.log` → `speak.say`
-- `if` → `whatever`
-- `true` → `yes`
-- `false` → `no`
+- `function` → `func`
+- `const` → `constant`
+- `if` → `incase`
+- `async` → `asyncly`
+- `console.log` → `terminal.log`
+- `true` → `truthy`
 
 ## Develop
 

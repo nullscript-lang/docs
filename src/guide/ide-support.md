@@ -15,9 +15,14 @@ if exists("b:current_syntax")
 endif
 
 " NullScript keywords
-syn keyword nsKeyword run return whatever otherwise since when
-syn keyword nsKeyword fixed let share use test grab later
-syn keyword nsKeyword model inherits speak yes no null undefined
+syn keyword nsKeyword incase orelse foreach whilst do switchon case
+syn keyword nsKeyword bydefault breakout continueon return let constant var
+syn keyword nsKeyword func and or not equals notequals above
+syn keyword nsKeyword below atleast atmost typename isinstance within outof
+syn keyword nsKeyword terminal truthy falsy null undefined importing exporting
+syn keyword nsKeyword trythis catchit finallydo throwout classdef extending anew
+syn keyword nsKeyword thisone superior statically deleting construct getter setter
+syn keyword nsKeyword asyncly awaiting yielding voiding debugnow withscope
 
 " Comments
 syn match nsComment "//.*$"
@@ -47,9 +52,16 @@ Create a major mode for NullScript:
 ```elisp
 ;; nullscript-mode.el
 (defvar nullscript-keywords
-  '("run" "return" "whatever" "otherwise" "since" "when"
-    "fixed" "let" "share" "use" "test" "grab" "later"
-    "model" "inherits" "speak" "yes" "no" "null" "undefined"))
+  '("incase" "orelse" "foreach" "whilst" "do" "switchon"
+    "case" "bydefault" "breakout" "continueon" "return" "let"
+    "constant" "var" "func" "and" "or" "not"
+    "equals" "notequals" "above" "below" "atleast" "atmost"
+    "typename" "isinstance" "within" "outof" "terminal" "truthy"
+    "falsy" "null" "undefined" "importing" "exporting" "trythis"
+    "catchit" "finallydo" "throwout" "classdef" "extending" "anew"
+    "thisone" "superior" "statically" "deleting" "construct" "getter"
+    "setter" "asyncly" "awaiting" "yielding" "voiding" "debugnow"
+    "withscope"))
 
 (defvar nullscript-font-lock-keywords
   `((,(regexp-opt nullscript-keywords 'words) . font-lock-keyword-face)))
@@ -76,7 +88,7 @@ monaco.languages.setMonarchTokensProvider("nullscript", {
   tokenizer: {
     root: [
       [
-        /\b(run|return|whatever|otherwise|since|when|fixed|let|share|use|test|grab|later|model|inherits|speak|yes|no|null|undefined)\b/,
+        /\b(incase|orelse|foreach|whilst|do|switchon|case|bydefault|breakout|continueon|return|let|constant|var|func|and|or|not|equals|notequals|above|below|atleast|atmost|typename|isinstance|within|outof|terminal|truthy|falsy|null|undefined|importing|exporting|trythis|catchit|finallydo|throwout|classdef|extending|anew|thisone|superior|statically|deleting|construct|getter|setter|asyncly|awaiting|yielding|voiding|debugnow|withscope)\b/,
         "keyword",
       ],
       [/"([^"\\]|\\.)*$/, "string.invalid"],
@@ -109,16 +121,16 @@ monaco.languages.registerCompletionItemProvider("nullscript", {
   provideCompletionItems: (model, position) => {
     const suggestions = [
       {
-        label: "run",
+        label: "func",
         kind: monaco.languages.CompletionItemKind.Keyword,
-        insertText: "run ${1:functionName}(${2:params}) {\n\t$0\n}",
+        insertText: "func ${1:functionName}(${2:params}) {\n\t$0\n}",
         insertTextRules:
           monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
       },
       {
-        label: "whatever",
+        label: "incase",
         kind: monaco.languages.CompletionItemKind.Keyword,
-        insertText: "whatever (${1:condition}) {\n\t$0\n}",
+        insertText: "incase (${1:condition}) {\n\t$0\n}",
         insertTextRules:
           monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
       },

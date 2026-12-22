@@ -1,11 +1,11 @@
 ---
 layout: home
-title: "NullScript - JavaScript, but it says whatever"
+title: "NullScript - JavaScript's closest cousin"
 titleTemplate: false
 
 hero:
-  text: "JavaScript, but it says whatever"
-  tagline: "NullScript replaces JavaScript's keywords with plain, slightly rude English. You write whatever, it compiles to if."
+  text: "JavaScript’s closest cousin"
+  tagline: "NullScript is a parody language you can already read. Its keywords look like the ones they replace, and it compiles to plain JavaScript."
   actions:
     - theme: brand
       text: Get started
@@ -15,71 +15,33 @@ hero:
       link: /playground
 
 features:
+  - title: You already know the words
+    details: const is constant, async is asyncly, try is trythis. Built-in names such as Map and fetch do not change at all.
   - title: Ordinary JavaScript comes out
     details: Every .ns file becomes a readable .js file with the same line numbers. There is no runtime library.
   - title: Only keywords change
-    details: Strings, comments, and property names are left alone. The word whatever in a message stays whatever.
-  - title: Errors point at your code
-    details: The compiler lists every mistake with its file, line, and column, and suggests the right keyword.
-  - title: Brings your JavaScript along
-    details: nsc convert rewrites an existing file, compiles it back, and stops if the two do not match.
+    details: Strings, comments, and property names are left alone, even when they contain a keyword.
+  - title: Errors that teach
+    details: Type const and the compiler answers with the line, the column, and the word to use instead.
+  - title: Two-way conversion
+    details: nsc convert rewrites JavaScript as NullScript, compiles it back, and stops if the two do not match.
   - title: Works with npm
     details: Import any package or Node.js module. NullScript and JavaScript files can share a project.
-  - title: Support in VS Code
-    details: The extension adds syntax highlighting, completion, and an explanation for every keyword on hover.
 ---
 
-## Quick examples
+## Try it
 
-::: code-group
-
-```nullscript [Conditions]
-run describe(age) {
-  whatever (age moreeq 18) {
-    return "adult";
-  } otherwise {
-    return "minor";
-  }
-}
-
-speak.say(describe(21));
-```
-
-```nullscript [Async]
-run later loadUser(id) {
-  test {
-    fixed response = hold pull(`/api/users/${id}`);
-    return hold response.json();
-  } grab (error) {
-    speak.scream(error.message);
-    return null;
-  }
-}
-```
-
-```nullscript [Classes]
-model Dog inherits Animal {
-  run __init__(name) {
-    parent(name);
-    self.isGood = yes;
-  }
-
-  run greet() {
-    speak.say(`${self.name} wags`);
-  }
-}
-
-fresh Dog("Rex").greet();
-```
-
-```bash [Command line]
+```bash
 npm install -g nullscript
-nsc run hello.ns
-nsc build src/
+nsc init my-app
+cd my-app
+nsc run src/main.ns
 ```
 
-:::
+You need [Node.js](https://nodejs.org) 18 or higher. To look around without installing anything, open the [playground](./playground.md).
 
 ## Is it a joke?
 
-The words are. The compiler is not. NullScript is a parody language, so ask your team before you put `whatever` in a shared codebase. If they say no, keep the compiled JavaScript and delete the rest.
+The words are. The compiler is not. It reads code token by token, tracks scopes, writes source maps, and is tested against thousands of published JavaScript files.
+
+Still, it is a parody language, so ask your team before you use it at work. If they say no, keep the compiled JavaScript and delete the rest.

@@ -1,64 +1,67 @@
 :root {
-  --ns-hairline: rgb(31 29 18 / 10%);
-  --ns-wash: rgb(217 179 15 / 16%);
+  --ns-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ns-wash: rgb(240 196 25 / 14%);
+  --ns-keyword: #1d4f91;
+  --ns-added: #8a6100;
 
   --vp-font-family-base: "Onest Variable", system-ui, sans-serif;
   --vp-font-family-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
-  --vp-c-bg: #faf9f4;
-  --vp-c-bg-alt: #f3f1e8;
-  --vp-c-bg-elv: #fffefa;
-  --vp-c-bg-soft: #f3f1e8;
-  --vp-c-text-1: #1f1d12;
-  --vp-c-text-2: #59553f;
-  --vp-c-text-3: #6f6a52;
-  --vp-c-border: rgb(31 29 18 / 16%);
-  --vp-c-divider: var(--ns-hairline);
-  --vp-c-gutter: var(--ns-hairline);
+  --vp-c-bg: #fbfbfa;
+  --vp-c-bg-alt: #f4f4f2;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f1f1ee;
+  --vp-c-text-1: #17181a;
+  --vp-c-text-2: #54575c;
+  --vp-c-text-3: #6b6f75;
+  --vp-c-border: rgb(23 24 26 / 18%);
+  --vp-c-divider: rgb(23 24 26 / 10%);
+  --vp-c-gutter: rgb(23 24 26 / 10%);
 
-  --vp-c-brand-1: #755b00;
-  --vp-c-brand-2: #5c4700;
-  --vp-c-brand-3: #f2cf3a;
-  --vp-c-brand-soft: rgb(217 179 15 / 16%);
+  --vp-c-brand-1: #7a5700;
+  --vp-c-brand-2: #5f4400;
+  --vp-c-brand-3: #f2c71f;
+  --vp-c-brand-soft: rgb(240 196 25 / 20%);
 
-  --vp-button-brand-bg: #f2cf3a;
-  --vp-button-brand-text: #1f1d12;
-  --vp-button-brand-hover-bg: #e6c22c;
-  --vp-button-brand-hover-text: #1f1d12;
-  --vp-button-brand-active-bg: #d9b30f;
-  --vp-button-brand-active-text: #1f1d12;
-  --vp-button-alt-bg: #ebe8da;
-  --vp-button-alt-hover-bg: #e2deca;
+  --vp-button-brand-bg: #f2c71f;
+  --vp-button-brand-text: #17181a;
+  --vp-button-brand-hover-bg: #e5b90f;
+  --vp-button-brand-hover-text: #17181a;
+  --vp-button-brand-active-bg: #d6ab05;
+  --vp-button-brand-active-text: #17181a;
+  --vp-button-alt-bg: #e9e9e5;
+  --vp-button-alt-hover-bg: #dededa;
 
-  --vp-code-bg: rgb(31 29 18 / 7%);
+  --vp-code-bg: rgb(23 24 26 / 6%);
   --vp-code-color: var(--vp-c-text-1);
-  --vp-code-block-bg: #f3f1e8;
-
-  --vp-home-hero-name-color: var(--vp-c-text-1);
+  --vp-code-block-bg: #f4f4f2;
 }
 
 .dark {
-  --ns-hairline: rgb(239 236 222 / 9%);
-  --ns-wash: rgb(242 207 58 / 9%);
+  --ns-wash: rgb(242 199 31 / 8%);
+  --ns-keyword: #8fb8f2;
+  --ns-added: #f2c71f;
 
-  --vp-c-bg: #151512;
-  --vp-c-bg-alt: #10100d;
-  --vp-c-bg-elv: #1c1c18;
-  --vp-c-bg-soft: #1c1c18;
-  --vp-c-text-1: #efecde;
-  --vp-c-text-2: #aba793;
-  --vp-c-text-3: #8c8875;
-  --vp-c-border: rgb(239 236 222 / 16%);
+  --vp-c-bg: #131416;
+  --vp-c-bg-alt: #0e0f11;
+  --vp-c-bg-elv: #1a1b1e;
+  --vp-c-bg-soft: #1a1b1e;
+  --vp-c-text-1: #ecedee;
+  --vp-c-text-2: #a4a7ad;
+  --vp-c-text-3: #888c93;
+  --vp-c-border: rgb(236 237 238 / 18%);
+  --vp-c-divider: rgb(236 237 238 / 9%);
+  --vp-c-gutter: rgb(236 237 238 / 9%);
 
-  --vp-c-brand-1: #f2cf3a;
-  --vp-c-brand-2: #f7dd6b;
-  --vp-c-brand-soft: rgb(242 207 58 / 12%);
+  --vp-c-brand-1: #f2c71f;
+  --vp-c-brand-2: #f7d75a;
+  --vp-c-brand-soft: rgb(242 199 31 / 14%);
 
-  --vp-button-alt-bg: #262620;
-  --vp-button-alt-hover-bg: #30302a;
+  --vp-button-alt-bg: #27292d;
+  --vp-button-alt-hover-bg: #313438;
 
-  --vp-code-bg: rgb(239 236 222 / 9%);
-  --vp-code-block-bg: #10100d;
+  --vp-code-bg: rgb(236 237 238 / 9%);
+  --vp-code-block-bg: #0e0f11;
 }
 
 .VPButton.medium {
@@ -138,10 +141,6 @@
     padding: 0 64px 56px;
   }
 
-  .ns-hero-stage .markup-demo {
-    max-width: 1152px;
-    margin: 0 auto;
-  }
 }
 
 .VPFeature {
@@ -172,6 +171,35 @@
 }
 
 ::selection {
-  background: #f2cf3a;
-  color: #1f1d12;
+  background: #f2c71f;
+  color: #17181a;
+}
+
+.vp-doc table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc td code {
+  white-space: nowrap;
+}
+
+.vp-doc :is(p, li, td) code {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 359px) {
+  .VPHero .text {
+    font-size: 36px !important;
+    line-height: 40px !important;
+  }
+
+  .VPHero .actions .VPButton {
+    padding: 0 16px;
+  }
+}
+
+:is(code, pre, kbd, .code-input, .code-output, .console-output, .keyword-finder li) {
+  font-variant-ligatures: none;
 }

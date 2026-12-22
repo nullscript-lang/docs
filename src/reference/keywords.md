@@ -1,291 +1,143 @@
 # Keywords
 
-Each NullScript word and the JavaScript it becomes.
+Every NullScript word and the JavaScript word it stands for.
 
-## Core language keywords
+<KeywordFinder />
 
-### Functions and variables
-
-| NullScript | JavaScript | Example                   |
-| ---------- | ---------- | ------------------------- |
-| `run`      | `function` | `run greet(name) { ... }` |
-| `fixed`    | `const`    | `fixed PI = 3.14159;`     |
-| `let`      | `let`      | `let counter = 0;`        |
-| `var`      | `var`      | `var legacy = "old";`     |
+## By topic
 
 ### Control flow
 
-| NullScript  | JavaScript | Example                         |
-| ----------- | ---------- | ------------------------------- |
-| `whatever`  | `if`       | `whatever (condition) { ... }`  |
-| `otherwise` | `else`     | `otherwise { ... }`             |
-| `since`     | `for`      | `since (let i = 0; i less 3; i++) { ... }` |
-| `when`      | `while`    | `when (condition) { ... }`      |
-| `switch`    | `switch`   | `switch (value) { ... }`        |
-| `case`      | `case`     | `case "value":`                 |
-| `done`      | `default`  | `done:`                         |
-| `stop`      | `break`    | `stop;`                         |
-| `keepgoing` | `continue` | `keepgoing;`                    |
+| NullScript | JavaScript | Meaning | Remember it as |
+| --- | --- | --- | --- |
+| `incase` | `if` | Run a block when a condition is true | In case it rains, take a coat |
+| `orelse` | `else` | Run a block when the condition was false | else, with an or in front |
+| `foreach` | `for` | Repeat with a counter or over a collection | Starts with for |
+| `whilst` | `while` | Repeat as long as a condition is true | British for while |
+| `do` | `do` | Start a loop that runs at least once | Unchanged |
+| `switchon` | `switch` | Choose a branch by value | Switch on a value |
+| `case` | `case` | One branch of a switchon | Unchanged |
+| `bydefault` | `default` | The branch used when no case matches | By default |
+| `breakout` | `break` | Leave a loop or switchon | Break out |
+| `continueon` | `continue` | Skip to the next round of a loop | Continue on |
+| `return` | `return` | Give a value back from a function | Unchanged |
+
+### Variables
+
+| NullScript | JavaScript | Meaning | Remember it as |
+| --- | --- | --- | --- |
+| `let` | `let` | Declare a variable that can change | Unchanged |
+| `constant` | `const` | Declare a variable that cannot be reassigned | const, spelled out |
+| `var` | `var` | Declare a function-scoped variable | Unchanged |
+
+### Functions
+
+| NullScript | JavaScript | Meaning | Remember it as |
+| --- | --- | --- | --- |
+| `func` | `function` | Declare a function | function, shortened |
+
+### Operators
+
+| NullScript | JavaScript | Meaning | Remember it as |
+| --- | --- | --- | --- |
+| `and` | `&&` | True when both sides are true | Read && aloud |
+| `or` | `\|\|` | True when either side is true | Read \|\| aloud |
+| `not` | `!` | Flip true and false | Read ! aloud |
+| `equals` | `===` | Same type and value | Read === aloud |
+| `notequals` | `!==` | Different type or value | not and equals |
+| `above` | `>` | Greater than | 18 is above 17 |
+| `below` | `<` | Less than | 17 is below 18 |
+| `atleast` | `>=` | Greater than or equal to | At least 18 |
+| `atmost` | `<=` | Less than or equal to | At most 5 |
+| `typename` | `typeof` | The type of a value, as text | Starts with type |
+| `isinstance` | `instanceof` | Check what class made an object | Contains instance |
+| `within` | `in` | Check that an object has a property, or loop over keys | Contains in |
+| `outof` | `of` | Take each value from a collection | One out of many |
+
+### Output
+
+| NullScript | JavaScript | Meaning | Remember it as |
+| --- | --- | --- | --- |
+| `terminal` | `console` | Print output while a program runs | Another name for a console |
+
+### Values
+
+| NullScript | JavaScript | Meaning | Remember it as |
+| --- | --- | --- | --- |
+| `truthy` | `true` | The value true | Starts with tru |
+| `falsy` | `false` | The value false | Starts with fals |
+| `null` | `null` | No value, on purpose | Unchanged |
+| `undefined` | `undefined` | No value has been set | Unchanged |
 
 ### Modules
 
-| NullScript | JavaScript | Example                 |
-| ---------- | ---------- | ----------------------- |
-| `use`      | `import`   | `use fs from 'fs';`     |
-| `share`    | `export`   | `share { myFunction };` |
+| NullScript | JavaScript | Meaning | Remember it as |
+| --- | --- | --- | --- |
+| `importing` | `import` | Use something from another file or package | import with -ing |
+| `exporting` | `export` | Let other files use something | export with -ing |
 
-### Error handling
+### Errors
 
-| NullScript | JavaScript | Example                |
-| ---------- | ---------- | ---------------------- |
-| `test`     | `try`      | `test { ... }`         |
-| `grab`     | `catch`    | `grab (error) { ... }` |
-| `atLast`   | `finally`  | `atLast { ... }`       |
-| `trigger`  | `throw`    | `trigger fresh fail();` |
+| NullScript | JavaScript | Meaning | Remember it as |
+| --- | --- | --- | --- |
+| `trythis` | `try` | Run code that may fail | Try this |
+| `catchit` | `catch` | Handle an error from trythis | Catch it |
+| `finallydo` | `finally` | Run code whether or not there was an error | Finally, do this |
+| `throwout` | `throw` | Raise an error | Throw out an error |
 
 ### Classes and objects
 
-| NullScript | JavaScript    | Example                        |
-| ---------- | ------------- | ------------------------------ |
-| `model`    | `class`       | `model MyClass { ... }`        |
-| `__init__` | `constructor` | `__init__() { ... }`           |
-| `inherits` | `extends`     | `model Child inherits Parent`  |
-| `fresh`    | `new`         | `fresh MyClass();`             |
-| `self`     | `this`        | `self.property`                |
-| `parent`   | `super`       | `parent.method();`             |
-| `forever`  | `static`      | `run forever method() { ... }` |
+| NullScript | JavaScript | Meaning | Remember it as |
+| --- | --- | --- | --- |
+| `classdef` | `class` | Define a class | Class definition |
+| `extending` | `extends` | Base a class on another class | extends with -ing |
+| `anew` | `new` | Create an object from a class | a + new |
+| `thisone` | `this` | The current object | This one |
+| `superior` | `super` | The parent class | Starts with super |
+| `statically` | `static` | Belongs to the class, not to each object | static with -ally |
+| `deleting` | `delete` | Remove a property from an object | delete with -ing |
+| `construct` | `constructor` | Set up a new object | constructor, shortened |
+| `getter` | `get` | A property computed when it is read | get with -ter |
+| `setter` | `set` | Code that runs when a property is assigned | set with -ter |
 
-### Async programming
+### Async
 
-| NullScript | JavaScript | Example                     |
-| ---------- | ---------- | --------------------------- |
-| `later`    | `async`    | `run later fetch() { ... }` |
-| `hold`     | `await`    | `let data = hold fetch();`  |
+| NullScript | JavaScript | Meaning | Remember it as |
+| --- | --- | --- | --- |
+| `asyncly` | `async` | Mark a function that can wait | async with -ly |
+| `awaiting` | `await` | Wait for a promise to finish | await with -ing |
 
-### Boolean values
+### Rarely needed
 
-| NullScript | JavaScript | Example                |
-| ---------- | ---------- | ---------------------- |
-| `yes`      | `true`     | `fixed isValid = yes;` |
-| `no`       | `false`    | `fixed isValid = no;`  |
+| NullScript | JavaScript | Meaning | Remember it as |
+| --- | --- | --- | --- |
+| `yielding` | `yield` | Hand out one value from a generator | yield with -ing |
+| `voiding` | `void` | Evaluate an expression and discard its value | void with -ing |
+| `debugnow` | `debugger` | Pause here when a debugger is attached | Debug now |
+| `withscope` | `with` | Look up names in an object first. Not allowed in modules | with a scope |
 
-### Other keywords
+## Reserved and contextual words
 
-| NullScript | JavaScript   | Example                               |
-| ---------- | ------------ | ------------------------------------- |
-| `remove`   | `delete`     | `remove obj.property;`                |
-| `what`     | `typeof`     | `what value`                          |
-| `kind`     | `instanceof` | `whatever (obj kind Array) { ... }`   |
-| `inside`   | `in`         | `whatever ("key" inside obj) { ... }` |
-| `part`     | `of`         | `since (fixed item part items) { ... }` |
-| `nothing`  | `void`       | `nothing 0`                           |
-| `using`    | `with`       | `using (obj) { ... }` (not allowed in modules) |
-| `freeze`   | `debugger`   | `freeze;`                             |
-| `pause`    | `yield`      | `pause value;`                        |
-| `getter`   | `get`        | `getter property() { ... }`           |
-| `setter`   | `set`        | `setter property(value) { ... }`      |
+**Reserved words** cannot name a variable, function, parameter, class, or import:
 
-## Examples
+`incase`, `orelse`, `foreach`, `whilst`, `do`, `switchon`, `case`, `bydefault`, `breakout`, `continueon`, `return`, `let`, `constant`, `var`, `trythis`, `catchit`, `finallydo`, `throwout`, `classdef`, `extending`, `anew`, `thisone`, `superior`, `statically`, `deleting`, `asyncly`, `awaiting`, `importing`, `exporting`, `truthy`, `falsy`, `null`, `and`, `or`, `not`, `yielding`, `voiding`, `debugnow`, `withscope`
 
-### Variable declarations
+**Contextual words** are keywords in one position and ordinary names everywhere else:
 
-```nullscript
-// Constants
-fixed name = "Alice";
-fixed age = 25;
-fixed skills = ["JavaScript", "Rust", "NullScript"];
+`func`, `construct`, `getter`, `setter`, `equals`, `notequals`, `above`, `below`, `atleast`, `atmost`, `typename`, `isinstance`, `within`, `outof`
 
-// Variables
-let score = 0;
-let isPlaying = yes;
+Both groups are always allowed as property names, as in `ticket.constant`.
 
-// Legacy variables (avoid when possible)
-var oldStyle = "not recommended";
+`terminal` is a normal name. If you declare your own `terminal`, it means your variable.
+
+## Names that never change
+
+Everything that comes with JavaScript keeps its name, such as `Array`, `Object`, `String`, `Number`, `Map`, `Set`, `Date`, `Math`, `JSON`, `RegExp`, `Error`, `Promise`, `Symbol`, `Intl`, `parseInt`, `setTimeout`, `setInterval`, `fetch`, `require`, `document`, and `process`.
+
+## In the terminal
+
+```bash
+nsc keywords
+nsc keywords --category "Control Flow"
+nsc keywords --format json
 ```
-
-### Function definitions
-
-```nullscript
-// Regular function
-run calculateArea(length, width) {
-  return length * width;
-}
-
-// Arrow function (same syntax as JavaScript)
-fixed multiply = (a, b) => a * b;
-
-// Async function
-run later fetchUserData(id) {
-  let response = hold pull(`/api/users/${id}`);
-  return hold response.json();
-}
-
-// Class method
-model Calculator {
-  run add(a, b) {
-    return a + b;
-  }
-
-  run forever multiply(a, b) {
-    return a * b;
-  }
-}
-```
-
-### Control flow examples
-
-```nullscript
-// Conditional statements
-whatever (age moreeq 18) {
-  speak.say("You can vote!");
-} otherwise whatever (age moreeq 16) {
-  speak.say("You can drive!");
-} otherwise {
-  speak.say("You're still young!");
-}
-
-// Loops
-since (let i = 0; i less 10; i++) {
-  speak.say(`Count: ${i}`);
-}
-
-since (fixed item part ["apple", "banana", "cherry"]) {
-  speak.say(`Fruit: ${item}`);
-}
-
-// While loop
-let count = 0;
-when (count less 5) {
-  speak.say(`Count: ${count}`);
-  count++;
-}
-```
-
-### Error handling
-
-```nullscript
-run safeDivision(a, b) {
-  test {
-    whatever (b is 0) {
-      trigger fresh fail("Cannot divide by zero!");
-    }
-    return a / b;
-  } grab (error) {
-    speak.scream(`Error: ${error.message}`);
-    return null;
-  } atLast {
-    speak.say("Division operation completed");
-  }
-}
-```
-
-## Console methods
-
-Console words are only keywords directly after `speak.`:
-
-| NullScript | JavaScript | Purpose |
-| --- | --- | --- |
-| `speak.say` | `console.log` | Print a message |
-| `speak.yell` | `console.warn` | Print a warning |
-| `speak.scream` | `console.error` | Print an error |
-| `speak.whisper` | `console.info` | Print info |
-| `speak.peek` | `console.debug` | Print debug output |
-| `speak.check` | `console.assert` | Print if a condition is false |
-| `speak.show` | `console.table` | Print a table |
-| `speak.time` | `console.time` | Start a timer |
-| `speak.stoptimer` | `console.timeEnd` | Stop a timer |
-| `speak.backtrace` | `console.trace` | Print a stack trace |
-
-Run `nsc keywords --category "Console Methods"` for the rest.
-
-## Clearer aliases
-
-These words mean exactly the same as the original keyword. Use whichever reads better; both keep working:
-
-| Alias | Same as | JavaScript |
-| --- | --- | --- |
-| `each` | `since` | `for` |
-| `during` | `when` | `while` |
-| `fallback` | `done` | `default` |
-| `attempt` | `test` | `try` |
-| `atlast` | `atLast` | `finally` |
-| `above` | `more` | `>` |
-| `below` | `less` | `<` |
-| `atleast` | `moreeq` | `>=` |
-| `atmost` | `lesseq` | `<=` |
-| `kindof` | `what` | `typeof` |
-| `isa` | `kind` | `instanceof` |
-| `among` | `part` | `of` |
-| `shared` | `forever` | `static` |
-| `within` | `using` | `with` |
-| `breakpoint` | `freeze` | `debugger` |
-
-```nullscript
-each (fixed user among users) {
-  whatever (user.age atleast 18 and kindof user.name is "string") {
-    speak.say(user.name);
-  }
-}
-
-during (attempts below 3) {
-  attempt {
-    connect();
-    stop;
-  } grab (error) {
-    attempts++;
-  }
-}
-```
-
-Aliases are contextual: you can still name a variable or function `each`, `above`, or `shared`. To tell a loop from a function call, `each` needs a declaration such as `each (let i = 0; ...)`, and the body of `during` or `within` must start on the same line or use braces. `nsc convert` writes the original keywords.
-
-## How keywords are matched
-
-Every word belongs to one of four groups.
-
-### Reserved keywords
-
-These cannot be names of variables, functions, parameters, classes, or imports:
-
-`run`, `return`, `let`, `fixed`, `var`, `share`, `use`, `whatever`, `otherwise`, `since`, `when`, `switch`, `case`, `fresh`, `model`, `inherits`, `trigger`, `hold`, `null`, `yes`, `no`, `is`, `isnt`, `more`, `less`, `moreeq`, `lesseq`, `and`, `or`, `not`, `what`, `kind`, `inside`, `nothing`
-
-They are always allowed as property names:
-
-```nullscript
-fixed event = { kind: "click", model: "button" };
-speak.say(event.kind);
-```
-
-### Contextual keywords
-
-These are keywords only in one position, so you can use them as names everywhere else. Examples are `test` before `{`, `done` before `:` in a `switch`, and `part` inside `since (...)`:
-
-```nullscript
-fixed done = no;
-test("adds numbers", () => {});
-```
-
-### Global names
-
-`list`, `text`, `num`, `json`, `delay`, `pull`, and the other global names stand for JavaScript globals until you declare your own:
-
-```nullscript
-run count(list) {
-  return list.length;
-}
-
-fixed empty = fresh list();
-```
-
-Inside `count`, `list` is the parameter. Below it, `list` is `Array`.
-
-### Console names
-
-`say`, `show`, `time`, and the other console methods are keywords only after `speak.`.
-
-## Compatibility notes
-
-- Strings, comments, regular expressions, and property names are never translated
-- Every keyword compiles to its exact JavaScript equivalent, including operator precedence: write `not (a kind list)`, because `not a kind list` negates `a` first
-- Unlisted JavaScript syntax passes through unchanged
-- Line numbers in the output match the source

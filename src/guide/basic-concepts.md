@@ -1,86 +1,63 @@
-# Basic concepts
+# How keywords work
 
-If you know JavaScript, you already know NullScript. The structure of a program is the same and only the words change.
+One rule covers almost everything: **a NullScript keyword contains the JavaScript word, or its beginning.** When you see an unfamiliar word, look for the JavaScript word inside it.
 
-## Function declarations
+| You see | You find | It means |
+| --- | --- | --- |
+| `constant` | **const**ant | `const` |
+| `asyncly` | **async**ly | `async` |
+| `foreach` | **for**each | `for` |
+| `func` | **func**tion | `function` |
+| `anew` | a**new** | `new` |
 
-Instead of `function`, use `run`:
+## The exceptions
+
+- `incase` is `if`. Think "in case it rains".
+- `terminal` is `console`.
+- Symbols become words you would say aloud: `===` is `equals`, `>` is `above`, `>=` is `atleast`.
+
+## Words that stay the same
+
+`let`, `var`, `return`, `case`, `do`, `null`, and `undefined` are identical in both languages. So is every built-in name, such as `Array` or `setTimeout`.
+
+## Position matters
+
+A word is only a keyword where a keyword can stand. Everywhere else it is ordinary text:
 
 ```nullscript
-run greet(name) {
-  return `Hello, ${name}!`;
+constant ticket = { equals: 1, func: "waiter" };
+
+terminal.log("in case you equals me", ticket.equals);
+```
+
+The property names and the string are not translated.
+
+## Two groups of keywords
+
+**Reserved keywords** can never be the name of a variable or function. Examples are `constant`, `incase`, `truthy`, and `anew`.
+
+**Contextual keywords** are only keywords in one position, so you can also use them as names. They are common words in real code: `func`, `equals`, `above`, `below`, `within`, `construct`, `getter`, and a few more.
+
+```nullscript
+func debounce(func, wait) {
+  let timer;
+  return () => {
+    clearTimeout(timer);
+    timer = setTimeout(func, wait);
+  };
 }
 ```
 
-This compiles to:
+Here the first `func` declares a function and the second is a parameter name.
 
-```javascript
-function greet(name) {
-  return `Hello, ${name}!`;
-}
-```
+The [keyword reference](../reference/keywords.md#reserved-and-contextual-words) lists both groups.
 
-## Variable declarations
+## JavaScript keywords are errors
 
-Use `fixed` for constants and `let` for variables:
-
-```nullscript
-fixed PI = 3.14159;
-let counter = 0;
-```
-
-This compiles to:
-
-```javascript
-const PI = 3.14159;
-let counter = 0;
-```
-
-## Control flow
-
-Express conditions with `whatever` and `otherwise`:
-
-```nullscript
-whatever (age >= 18) {
-  speak.say("Adult");
-} otherwise {
-  speak.say("Minor");
-}
-```
-
-This compiles to:
-
-```javascript
-if (age >= 18) {
-  console.log("Adult");
-} else {
-  console.log("Minor");
-}
-```
-
-## Console output
-
-Use `speak.say()` instead of `console.log()`:
-
-```nullscript
-speak.say("Hello, World!");
-speak.scream("Error message");
-```
-
-This compiles to:
-
-```javascript
-console.log("Hello, World!");
-console.error("Error message");
-```
+A `.ns` file uses NullScript keywords only. If you write `const`, the compiler tells you to use `constant`. Symbols such as `===` and `&&` are allowed, because they are not words.
 
 ## What the compiler does
 
-`nsc` reads a `.ns` file word by word and decides whether each word is a keyword from where it stands. `test` before `{` starts a try block, while `test("name")` is a function call.
+`nsc` splits your file into words, strings, and symbols, decides what each one is from its position, and replaces the keywords. Every line stays on the same line, so errors and stack traces match your source.
 
-Everything that is not a keyword goes to the output unchanged. The compiler does not check types or run your code.
-
-## Next
-
-- [Quick start](./getting-started.md) puts these pieces into a program
-- [Keywords](../reference/keywords.md) lists every word
+It does not check types and does not run your code.

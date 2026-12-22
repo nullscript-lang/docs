@@ -2,111 +2,67 @@
 
 NullScript compiles to plain JavaScript, so it works with everything JavaScript works with.
 
-## What is compatible
+## What works
 
-- Output: every `.ns` file compiles to a standard `.js` file with no runtime library.
-- Packages: import any npm package or Node.js module from NullScript.
-- Projects: `.ns` and `.js` files can live side by side and import each other's output.
-- Syntax: modern JavaScript expressions work unchanged, including arrow functions, destructuring, template literals, spread, optional chaining, classes with private fields, generators, and JSX.
+- Every npm package and Node.js module
+- Every browser and runtime that runs the JavaScript features you use
+- Modern syntax, including destructuring, spread, optional chaining, private fields, generators, and JSX
+- `.ns` and `.js` files side by side in one project
 
-## What is different
+## What does not
 
-NullScript is not a superset of JavaScript. Inside a `.ns` file:
+- **JavaScript keywords in `.ns` files.** Use the NullScript words. The compiler tells you which.
+- **TypeScript syntax.** Type annotations, interfaces, and enums are errors.
+- **Decorators.**
 
-- Statements use NullScript keywords. `function`, `const`, `if`, `else`, `class`, `try`, `catch`, and `finally` at the start of a line are errors, and the compiler tells you which keyword to use instead.
-- [Reserved keywords](../reference/keywords.md#reserved-keywords) such as `model`, `kind`, and `more` cannot be variable names.
-- TypeScript syntax is not supported.
+NullScript does not add support for new features to old browsers. If your JavaScript would not run there, neither will the output.
 
-```
-❌ src/main.ns:3:1 Use 'fixed' instead of the JavaScript keyword 'const'.
-```
+## Import between the two
 
-To bring existing JavaScript over, [convert it](./migration.md) instead of renaming the file.
-
-## How Code is translated
-
-The compiler reads your code as tokens and only translates keywords in keyword positions. Strings, comments, regular expressions, and property names are never changed, and every line stays on the same line.
+From NullScript, import a JavaScript file with its normal ending:
 
 ```nullscript
-run describe(text) {
-  fixed isEmpty = text.length is 0;
-  return isEmpty ? "text is empty" : text.list;
-}
+importing { validate } from "./validators.js";
+importing { formatDate } from "./dates.ns";
+
+terminal.log(validate(formatDate(anew Date())));
 ```
 
-compiles to:
+From JavaScript, import the compiled output:
 
 ```javascript
-function describe(text) {
-  const isEmpty = text.length === 0;
-  return isEmpty ? "text is empty" : text.list;
-}
+import { formatDate } from "../dist/dates.js";
 ```
 
-Here `text` is a parameter, so it keeps its name. Where you have not declared your own `text`, it means the global `String`.
+`nsc build` compiles `.ns` files only and does not copy `.js` files to the output directory.
 
-## Importing between files
+## Bundlers
 
-Relative imports ending in `.ns` are rewritten to `.js` in the output:
-
-```nullscript
-use { formatDate } from './utils.ns';
-use { validate } from './validators.js';
-
-speak.say(validate(formatDate(fresh clock())));
-```
-
-A JavaScript file imports the compiled output:
-
-```javascript
-import { formatDate } from "../dist/utils.js";
-```
-
-## Frameworks and build tools
-
-There are no official bundler plugins. Compile first, then point your tool at the output directory:
+There are no official plugins. Compile first, then point Vite, Webpack, Rollup, or another tool at the output directory:
 
 ```json
 {
   "scripts": {
-    "build": "nsc build src --outDir dist && vite build"
+    "build": "nsc build src --outDir build && vite build"
   }
 }
 ```
 
-JSX is passed through unchanged, so a React project needs its bundler to process the compiled files:
+::: warning
+Packages on npm that claim to be NullScript plugins or loaders are not made by the NullScript team.
+:::
+
+## React and JSX
+
+JSX passes through unchanged, so your bundler handles it after compiling:
 
 ```nullscript
-use { useState } from 'react';
+importing { useState } from "react";
 
-share run Counter() {
-  fixed [count, setCount] = useState(0);
+exporting func Counter() {
+  constant [count, setCount] = useState(0);
   return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
 }
 ```
 
-A plain Node.js server needs no bundler:
-
-```nullscript
-use express from 'express';
-
-fixed app = express();
-
-app.get('/api/users', (request, response) => {
-  response.json([{ name: 'Alice' }]);
-});
-
-app.listen(3000, () => speak.say('Server running'));
-```
-
-## Debugging
-
-- `nsc run` reports errors at the original `.ns` line and column.
-- `nsc build --source-map` writes a source map next to every output file.
-- `nsc debug` starts the Node.js debugger. Line numbers match your source.
-
-## Next steps
-
-- [Migration Guide](./migration.md)
-- [Keywords Reference](../reference/keywords.md)
-- [Playground](../playground.md)
+`nsc run` cannot run JSX, because Node.js cannot.

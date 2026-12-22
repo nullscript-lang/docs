@@ -1,19 +1,23 @@
 # Introduction
 
-NullScript is JavaScript with different words. `if` is `whatever`, `true` is `yes`, and `console.error` is `speak.scream`.
+NullScript is JavaScript with different keywords. Each keyword looks like the word it replaces, so if you can read JavaScript, you can read NullScript.
+
+<MorphDemo />
 
 You write `.ns` files. The `nsc` command turns them into ordinary `.js` files that run in Node.js or a browser.
 
-Think of it as JavaScript after someone went over it with a red pen:
+## What changes
 
-<MarkupDemo compact />
+- **Keywords.** `const` becomes `constant`, `if` becomes `incase`, `class` becomes `classdef`.
+- **Comparison and logic symbols**, if you like. `===` can be written `equals` and `&&` can be written `and`. The symbols still work.
+- **`console`** becomes `terminal`. Its methods keep their names, as in `terminal.log`.
 
-## What it does
+## What does not change
 
-- Replaces keywords, operators, and common global names
-- Leaves strings, comments, regular expressions, and property names alone
-- Keeps every line on the same line, so errors and stack traces match your code
-- Adds nothing to the output, so there is no runtime library to ship
+- Built-in names: `Array`, `Map`, `Date`, `Math`, `JSON`, `setTimeout`, `fetch`, and all the others
+- Strings, comments, regular expressions, and property names
+- Brackets, semicolons, arrow functions, destructuring, and template literals
+- What your program does
 
 ## Is it right for you?
 
@@ -27,5 +31,6 @@ It does not add types, new features, or speed. The output runs exactly as fast a
 | --- | --- |
 | Try it without installing anything | [Playground](../playground.md) |
 | Write your first program | [Quick start](./getting-started.md) |
-| Convert a JavaScript file | [Convert existing code](./migration.md) |
 | Look up a word | [Keywords](../reference/keywords.md) |
+| Convert a JavaScript file | [Convert JavaScript](./migration.md) |
+| Update an older NullScript project | [Upgrade from version 2](./upgrade.md) |

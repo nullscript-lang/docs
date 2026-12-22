@@ -4,6 +4,10 @@
 
 It is a parody of JavaScript with a real compiler. Programs written in it run anywhere JavaScript runs.
 
+## Why not just use JavaScript?
+
+For most work, you should. NullScript exists because it is fun, and because a language you can already read is a good way to see what a compiler does.
+
 ## Is it slower than JavaScript?
 
 No. The output is the JavaScript you would have written, with no library added.
@@ -12,19 +16,23 @@ No. The output is the JavaScript you would have written, with no library added.
 
 Yes, file by file. Keep some files as `.js` and some as `.ns`, and import the compiled output. Inside a `.ns` file, use the NullScript keywords. See [JavaScript compatibility](../guide/javascript-compatibility.md).
 
+## I used the old keywords. What now?
+
+Run `nsc upgrade`. See [Upgrade from version 2](../guide/upgrade.md).
+
 ## Can I use npm packages?
 
 Yes, all of them:
 
 ```nullscript
-use express from "express";
+importing express from "express";
 
-fixed app = express();
+constant app = express();
 ```
 
 ## Which words can I not use as names?
 
-Reserved keywords such as `model`, `kind`, and `more`. They are still fine as property names. The [full list](../reference/keywords.md#reserved-keywords) is short, and the compiler tells you when you hit one.
+Reserved words such as `constant`, `truthy`, and `anew`. They are still fine as property names. The [full list](../reference/keywords.md#reserved-and-contextual-words) is short, and the compiler tells you when you hit one.
 
 ## Does it support TypeScript?
 
@@ -40,13 +48,13 @@ Packages on npm that claim to be NullScript plugins or loaders are not made by t
 
 ## Can I use Jest, vitest, or mocha?
 
-Yes. Build your tests and run the compiled files. A call like `test("name", () => {})` is an ordinary function call, because `test` is a keyword only before `{`:
+Yes. Build your tests and run the compiled files:
 
 ```nullscript
 test("reports the problem", () => {
-  test {
+  trythis {
     explode();
-  } grab (error) {
+  } catchit (error) {
     expect(error.message).toBe("Too hot");
   }
 });

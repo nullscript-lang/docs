@@ -1,9 +1,9 @@
 import { defineConfig } from "vitepress";
 import grammar from "./nullscript.tmLanguage.json" with { type: "json" };
 
-const TITLE = "NullScript - JavaScript, but it says whatever";
+const TITLE = "NullScript - JavaScript's closest cousin";
 const DESCRIPTION =
-  "NullScript replaces JavaScript keywords with plain, slightly rude English and compiles to ordinary JavaScript.";
+  "NullScript is a parody language whose keywords look like the JavaScript words they replace. It compiles to plain JavaScript.";
 
 export default defineConfig({
   title: "NullScript",
@@ -88,7 +88,7 @@ export default defineConfig({
     },
 
     nav: [
-      { text: "Guide", link: "/guide/introduction", activeMatch: "^/(guide|cli|community)/" },
+      { text: "Guide", link: "/guide/introduction", activeMatch: "^/(guide|language|cli|community)/" },
       { text: "Examples", link: "/examples/basic", activeMatch: "^/examples/" },
       { text: "Playground", link: "/playground" },
       { text: "Reference", link: "/reference/keywords", activeMatch: "^/reference/" },
@@ -101,18 +101,30 @@ export default defineConfig({
           { text: "Introduction", link: "/guide/introduction" },
           { text: "Installation", link: "/guide/installation" },
           { text: "Quick start", link: "/guide/getting-started" },
+          { text: "How keywords work", link: "/guide/basic-concepts" },
         ],
       },
       {
-        text: "Guide",
+        text: "Language",
         items: [
-          { text: "Basic concepts", link: "/guide/basic-concepts" },
+          { text: "Variables and values", link: "/language/values" },
+          { text: "Conditions", link: "/language/conditions" },
+          { text: "Loops", link: "/language/loops" },
+          { text: "Functions", link: "/language/functions" },
           { text: "Classes", link: "/guide/classes" },
+          { text: "Errors", link: "/language/errors" },
           { text: "Async code", link: "/guide/async-patterns" },
           { text: "Modules", link: "/guide/modules" },
-          { text: "Best practices", link: "/guide/best-practices" },
+        ],
+      },
+      {
+        text: "Guides",
+        items: [
+          { text: "Convert JavaScript", link: "/guide/migration" },
+          { text: "Upgrade from version 2", link: "/guide/upgrade" },
           { text: "JavaScript compatibility", link: "/guide/javascript-compatibility" },
-          { text: "Convert existing code", link: "/guide/migration" },
+          { text: "Testing and debugging", link: "/guide/debugging" },
+          { text: "Best practices", link: "/guide/best-practices" },
         ],
       },
       {
@@ -127,6 +139,7 @@ export default defineConfig({
         text: "Tools",
         items: [
           { text: "Command line", link: "/cli/usage" },
+          { text: "Configuration", link: "/cli/configuration" },
           { text: "VS Code", link: "/guide/vscode-extension" },
           { text: "Other editors", link: "/guide/ide-support" },
         ],
@@ -136,6 +149,7 @@ export default defineConfig({
         items: [
           { text: "Keywords", link: "/reference/keywords" },
           { text: "Syntax", link: "/reference/syntax" },
+          { text: "Error messages", link: "/reference/errors" },
         ],
       },
       {

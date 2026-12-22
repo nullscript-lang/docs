@@ -2,13 +2,25 @@
 
 The `nsc` command builds, runs, converts, and inspects NullScript code. Run `nsc <command> --help` for every option.
 
-## Installation
+## Every command
 
-```bash
-npm install -g nullscript
-```
-
-Prebuilt binaries are included for macOS and Linux (x64 and arm64) and Windows (x64). `nsc run`, `nsc debug`, and `nsc dev --run-on-save` need [Node.js](https://nodejs.org).
+| Command | What it does |
+| --- | --- |
+| `nsc build` | Compile files to JavaScript |
+| `nsc run` | Run a file |
+| `nsc dev` | Rebuild on every change |
+| `nsc convert` | Turn JavaScript into NullScript |
+| `nsc upgrade` | Update files written for version 2 |
+| `nsc init` | Create a project |
+| `nsc config` | Create or check `nsconfig.json` |
+| `nsc debug` | Debug or profile a file |
+| `nsc analyze` | Write a build report |
+| `nsc analyze-clean` | Remove build reports |
+| `nsc analytics` | Show project statistics |
+| `nsc info` | Show file details |
+| `nsc keywords` | List every keyword |
+| `nsc complete` | Print completions for an editor |
+| `nsc system` | Show versions |
 
 ## Build and run
 
@@ -27,9 +39,9 @@ nsc build src/ --source-map        # Write .js.map files too
 - If any file has an error, every problem is listed and nothing is written.
 
 ```
-❌ src/main.ns:3:5 Cannot use 'model' as a name because it is the NullScript keyword for 'class'.
-   let model = 1;
-       ^^^^^
+❌ src/main.ns:3:1 Use 'constant' instead of the JavaScript keyword 'const'.
+   const model = 1;
+   ^^^^^
 ```
 
 ### `nsc run`
@@ -61,7 +73,16 @@ nsc convert app.js --format        # Re-indent the result
 nsc convert app.js --report        # Show a summary
 ```
 
-The result is compiled back and compared with the original before anything is written. See the [Migration Guide](/guide/migration).
+The result is compiled back and compared with the original before anything is written. See [Convert JavaScript](/guide/migration).
+
+### `nsc upgrade`
+
+```bash
+nsc upgrade src/ --check           # List files with version 2 keywords
+nsc upgrade src/                   # Rewrite them
+```
+
+If any file has a problem, nothing is changed. See [Upgrade from version 2](/guide/upgrade).
 
 ## Projects
 
@@ -83,33 +104,7 @@ nsc config --show
 nsc config --validate
 ```
 
-`nsconfig.json` is read from the current directory:
-
-```json
-{
-  "compilerOptions": {
-    "rootDir": "./src",
-    "outDir": "./dist",
-    "reports": {
-      "dir": "reports",
-      "defaultFormat": "html"
-    }
-  },
-  "include": ["src/**/*.ns"],
-  "exclude": ["node_modules", "dist", "reports"]
-}
-```
-
-| Option | Used by |
-| --- | --- |
-| `rootDir` | `nsc build` without a path |
-| `outDir` | `nsc build` and `nsc dev` |
-| `include` | `nsc build` without a path |
-| `exclude` | Every command that scans a directory |
-| `reports.dir` | `nsc analyze`, `nsc analyze-clean`, and `nsc debug --profile` |
-| `reports.defaultFormat` | `nsc analyze` (`html`, `json`, or `text`) |
-
-All fields are required and unknown fields are errors. An `exclude` entry is a file or directory name, a path, or a pattern with `*`.
+See [Configuration](./configuration.md) for every option.
 
 ## Debugging
 
@@ -167,7 +162,7 @@ nsc keywords --category "Control Flow"
 nsc keywords --format json
 ```
 
-Categories: `Control Flow`, `Variables & Declarations`, `Functions & Methods`, `Operators`, `Console Methods`, `Global Objects`, `Global Functions`, `Timing Functions`, `Boolean Values`, `Modules & Imports`, `Error Handling`, `Object-Oriented`, `Async/Await`, `Utility`.
+Categories: `Control Flow`, `Variables & Declarations`, `Functions & Methods`, `Operators`, `Console Methods`, `Boolean Values`, `Modules & Imports`, `Error Handling`, `Object-Oriented`, `Async/Await`, `Utility`.
 
 ### `nsc complete`
 

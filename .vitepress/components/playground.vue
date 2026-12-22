@@ -76,12 +76,12 @@ import { loadCompiler } from "../playground/compiler.js";
 const TIME_LIMIT = 10_000;
 const OUTPUT_LIMIT = 1_000;
 
-const nullScriptCode = ref(`run greet(name) {
+const nullScriptCode = ref(`func greet(name) {
   return \`Hello, \${name}\`;
 }
 
-whatever (yes) {
-  speak.say(greet("World"));
+foreach (constant name outof ["Ada", "Linus"]) {
+  terminal.log(greet(name));
 }`);
 
 const javascriptCode = ref("");

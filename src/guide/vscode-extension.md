@@ -15,8 +15,8 @@ You can also install it from the [Marketplace](https://marketplace.visualstudio.
 | Feature | Details |
 | --- | --- |
 | Highlighting | Keywords, strings, template literals, regular expressions, and numbers |
-| Completion | Every keyword, the methods after `speak.` and `clock.`, and Node.js modules after `from` |
-| Hover | The JavaScript equivalent, syntax, and an example for each keyword |
+| Completion | Every keyword, the methods after `terminal.`, and Node.js modules after `from` |
+| Hover | The JavaScript word, how to remember it, and an example |
 | Snippets | Common structures such as functions, classes, and loops |
 
 Hover text and completion ignore strings and comments.
@@ -27,17 +27,19 @@ Type a prefix and press Tab.
 
 | Prefix | Creates |
 | --- | --- |
-| `run` | A function |
-| `later` | An async function |
-| `model` | A class with a constructor |
-| `whatever` | An if statement |
-| `since` | A for loop |
-| `when` | A while loop |
-| `test` | A try and catch block |
-| `use`, `share` | An import or export |
+| `func`, `asyncly` | A function or async function |
+| `classdef` | A class with a constructor |
+| `incase`, `incaseelse` | An if statement, with or without else |
+| `foreach`, `foreachi` | A loop over values or with a counter |
+| `whilst` | A while loop |
+| `switchon` | A switch statement |
+| `trythis` | A try and catch block |
+| `importing`, `exporting` | An import or export |
 | `observer-pattern` | A class that notifies observers |
 | `event-handler` | A class with `on`, `off`, and `emit` |
 | `api-handler` | A request handler with error handling |
+
+You can also type the JavaScript word. `const` suggests `constant`.
 
 ## Settings
 

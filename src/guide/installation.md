@@ -1,98 +1,61 @@
 # Installation
 
-Install the `nsc` command with npm.
+You need [Node.js](https://nodejs.org) 18 or higher.
 
-## Prerequisites
-
-- Node.js 18 or higher
-- npm or **yarn** package manager
-
-## Global installation
-
-Install NullScript globally to use the `nsc` command anywhere:
+## Install for every project
 
 ```bash
 npm install -g nullscript
 ```
 
-Verify the installation:
+Check that it works:
 
 ```bash
 nsc --version
+nsc system
 ```
 
-## Project installation
-
-For project-specific installations:
+## Install in one project
 
 ```bash
-# npm
-npm install nullscript --save-dev
-
-# yarn
-yarn add nullscript --dev
-
-# pnpm
-pnpm add -D nullscript
+npm install --save-dev nullscript
 ```
 
-## Building from source
+Then run it with `npx`, or use `nsc` in the `scripts` of `package.json`:
 
-If you want to build from source or contribute to NullScript:
+```json
+{
+  "scripts": {
+    "build": "nsc build",
+    "start": "nsc run src/main.ns"
+  }
+}
+```
 
-### Prerequisites
+## Supported systems
 
-- Rust 1.82 or higher
-- Cargo (comes with Rust)
+The package contains ready-made programs for:
 
-### Steps
+| System | Processor |
+| --- | --- |
+| macOS | Apple silicon, Intel |
+| Linux | x64, arm64 |
+| Windows | x64 |
 
-1. Clone the repository:
+On any other system, build it yourself.
+
+## Build from source
+
+You need [Rust](https://rustup.rs) 1.82 or higher.
 
 ```bash
-git clone https://github.com/nullscript-lang/nullscript.git
-cd nullscript
+cargo install --git https://github.com/nullscript-lang/nullscript
 ```
 
-2. Build the CLI:
+## Editor support
 
-```bash
-npm run build
-```
+Install the [VS Code extension](./vscode-extension.md) for highlighting and completion. [Other editors](./ide-support.md) need a short setup.
 
-## Verify installation
+## Next
 
-Create a test file `hello.ns`:
-
-```nullscript
-fixed greeting = "Hello, NullScript!";
-speak.say(greeting);
-```
-
-Run it:
-
-```bash
-nsc run hello.ns
-```
-
-You should see:
-
-```
-Hello, NullScript! ```
-
-## IDE support
-
-### VS Code
-
-Install the [NullScript Intelligence](https://marketplace.visualstudio.com/items?itemName=nullscript-lang.nullscript-intelligence) extension. See [VS Code Extension](./vscode-extension.md).
-
-### Other editors
-
-Most editors that support JavaScript syntax highlighting will work well with `.ns` files by associating the file extension with JavaScript mode.
-
-## Next steps
-
-- [Write your first program →](../guide/getting-started.md)
-- [Learn the basic concepts →](../guide/basic-concepts.md)
-- [Learn the best practices →](../guide/best-practices.md)
-- [Explore the language reference →](../reference/keywords.md)
+Write your first program in the [quick start](./getting-started.md).

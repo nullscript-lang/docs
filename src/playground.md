@@ -17,24 +17,24 @@ Your code stays in your browser. Programs stop after 10 seconds, and Node.js mod
 ### Basic function
 
 ```nullscript
-run add(a, b) {
+func add(a, b) {
   return a + b;
 }
 
-fixed result = add(5, 3);
-speak.say(`Result: ${result}`);
+constant result = add(5, 3);
+terminal.log(`Result: ${result}`);
 ```
 
 ### Control flow
 
 ```nullscript
-run checkNumber(num) {
-  whatever (num > 0) {
-    speak.say("Positive number");
-  } otherwise whatever (num < 0) {
-    speak.say("Negative number");
-  } otherwise {
-    speak.say("Zero");
+func checkNumber(num) {
+  incase (num above 0) {
+    terminal.log("Positive number");
+  } orelse incase (num below 0) {
+    terminal.log("Negative number");
+  } orelse {
+    terminal.log("Zero");
   }
 }
 
@@ -44,55 +44,55 @@ checkNumber(42);
 ### Classes
 
 ```nullscript
-model Calculator {
-  __init__() {
-    self.result = 0;
+classdef Calculator {
+  construct() {
+    thisone.result = 0;
   }
 
-  run add(value) {
-    self.result += value;
-    return self;
+  add(value) {
+    thisone.result += value;
+    return thisone;
   }
 
-  run getResult() {
-    return self.result;
+  getResult() {
+    return thisone.result;
   }
 }
 
-fixed calc = fresh Calculator();
+constant calc = anew Calculator();
 calc.add(10).add(5);
-speak.say(`Total: ${calc.getResult()}`);
+terminal.log(`Total: ${calc.getResult()}`);
 ```
 
 ### Error handling
 
 ```nullscript
-run safeDivide(a, b) {
-  test {
-    whatever (b === 0) {
-      trigger fresh fail("Division by zero!");
+func safeDivide(a, b) {
+  trythis {
+    incase (b equals 0) {
+      throwout anew Error("Division by zero!");
     }
     return a / b;
-  } grab (error) {
-    speak.scream(`Error: ${error.message}`);
+  } catchit (error) {
+    terminal.error(`Error: ${error.message}`);
     return null;
   }
 }
 
-fixed result = safeDivide(10, 2);
-speak.say(`Result: ${result}`);
+constant result = safeDivide(10, 2);
+terminal.log(`Result: ${result}`);
 ```
 
 ### Arrays and loops
 
 ```nullscript
-fixed fruits = ["apple", "banana", "cherry"];
+constant fruits = ["apple", "banana", "cherry"];
 
-since (fixed fruit part fruits) {
-  speak.say(`I love ${fruit}!`);
+foreach (constant fruit outof fruits) {
+  terminal.log(`I love ${fruit}!`);
 }
 
-fixed numbers = [1, 2, 3, 4, 5];
-fixed doubled = numbers.map(n => n * 2);
-speak.say(`Doubled: ${doubled}`);
+constant numbers = [1, 2, 3, 4, 5];
+constant doubled = numbers.map(n => n * 2);
+terminal.log(`Doubled: ${doubled}`);
 ```
