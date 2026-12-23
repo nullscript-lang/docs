@@ -1,3 +1,7 @@
+---
+description: "Fix or add a page in the NullScript documentation, from setup to pull request."
+---
+
 # Contributing
 
 This page is about the documentation. To work on the compiler, read the [compiler guide](https://github.com/nullscript-lang/nullscript/blob/main/CONTRIBUTING.md).
@@ -23,12 +27,13 @@ Pages are Markdown files in `src/`:
 | Folder | Contents |
 | --- | --- |
 | `guide/` | Explanations and tutorials |
+| `language/` | One page for each part of the language |
 | `examples/` | Complete programs |
-| `reference/` | Keywords and syntax |
+| `reference/` | Keywords, syntax, and error messages |
 | `cli/` | The `nsc` command |
 | `community/` | Questions and this page |
 
-If you add a page, link it in `.vitepress/config.ts`.
+Start each page with a one-sentence `description`. Search engines and shared links show it. If you add a page, link it in `.vitepress/config.ts`.
 
 ### Code samples
 
@@ -37,6 +42,8 @@ Mark NullScript samples with `nullscript` and plain JavaScript with `javascript`
 ```bash
 npm test
 ```
+
+Add `runnable: true` to the top of a page to give every sample a **Try it** button that opens the playground.
 
 ### Writing
 

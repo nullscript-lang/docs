@@ -1,3 +1,7 @@
+---
+description: "Make decisions in NullScript with incase, orelse, switchon, and comparison words such as equals."
+---
+
 # Conditions
 
 ## Choose with incase

@@ -1,3 +1,7 @@
+---
+description: "Wait for promises with asyncly and awaiting, run work in parallel, retry, and read streams."
+---
+
 # Async code
 
 `asyncly` marks a function that can wait. `awaiting` waits for a promise and gives you its result.

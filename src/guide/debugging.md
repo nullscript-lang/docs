@@ -1,3 +1,7 @@
+---
+description: "Read errors, pause a NullScript program, record a CPU profile, and write tests with nsc test."
+---
+
 # Testing and debugging
 
 ## Read an error

@@ -1,18 +1,19 @@
 import { defineConfig } from "vitepress";
+import { addSecurityPolicy, pageHead, SITE } from "./head.ts";
+import { extendMarkdown } from "./markdown.ts";
 import grammar from "./nullscript.tmLanguage.json" with { type: "json" };
 
-const TITLE = "NullScript - JavaScript's closest cousin";
 const DESCRIPTION =
   "NullScript is a parody language whose keywords look like the JavaScript words they replace. It compiles to plain JavaScript.";
+const IMAGE_TEXT = "JavaScript's closest cousin, next to a NullScript example";
 
 export default defineConfig({
   title: "NullScript",
-  description:
-    DESCRIPTION,
+  description: DESCRIPTION,
 
   base: "/",
   srcDir: "src",
-  sitemap: { hostname: "https://nullscript.js.org" },
+  sitemap: { hostname: SITE },
 
   appearance: true,
   cleanUrls: true,
@@ -20,48 +21,36 @@ export default defineConfig({
 
   markdown: {
     languages: [{ ...grammar, name: "nullscript" }],
+    config: extendMarkdown,
   },
 
+  transformHead: pageHead,
+  transformHtml: addSecurityPolicy,
+
   head: [
-    ["link", { rel: "icon", href: "/favicon.png", sizes: "48x48", type: "image/png" }],
-    ["link", { rel: "icon", href: "/favicon.svg", sizes: "any", type: "image/svg+xml" }],
+    [
+      "link",
+      { rel: "icon", href: "/favicon.png", sizes: "48x48", type: "image/png" },
+    ],
+    [
+      "link",
+      {
+        rel: "icon",
+        href: "/favicon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
+      },
+    ],
     ["link", { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
     ["meta", { property: "og:type", content: "website" }],
-    [
-      "meta",
-      {
-        property: "og:title",
-        content: TITLE,
-      },
-    ],
-    [
-      "meta",
-      {
-        property: "og:description",
-        content:
-          DESCRIPTION,
-      },
-    ],
-    ["meta", { property: "og:image", content: "https://nullscript.js.org/og-image.png" }],
-    ["meta", { property: "og:url", content: "https://nullscript.js.org" }],
-    // Twitter
+    ["meta", { property: "og:site_name", content: "NullScript" }],
+    ["meta", { property: "og:image", content: `${SITE}/og-image.png` }],
+    ["meta", { property: "og:image:width", content: "1200" }],
+    ["meta", { property: "og:image:height", content: "630" }],
+    ["meta", { property: "og:image:alt", content: IMAGE_TEXT }],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
-    [
-      "meta",
-      {
-        name: "twitter:title",
-        content: TITLE,
-      },
-    ],
-    [
-      "meta",
-      {
-        name: "twitter:description",
-        content:
-          DESCRIPTION,
-      },
-    ],
-    ["meta", { name: "twitter:image", content: "https://nullscript.js.org/og-image.png" }],
+    ["meta", { name: "twitter:image", content: `${SITE}/og-image.png` }],
+    ["meta", { name: "twitter:image:alt", content: IMAGE_TEXT }],
 
     [
       "script",
@@ -85,14 +74,22 @@ export default defineConfig({
   themeConfig: {
     logo: {
       src: "/logo.svg",
-      alt: "NullScript Logo",
+      alt: "",
     },
 
     nav: [
-      { text: "Guide", link: "/guide/introduction", activeMatch: "^/(guide|language|cli|community)/" },
+      {
+        text: "Guide",
+        link: "/guide/introduction",
+        activeMatch: "^/(guide|language|cli|community)/",
+      },
       { text: "Examples", link: "/examples/basic", activeMatch: "^/examples/" },
       { text: "Playground", link: "/playground" },
-      { text: "Reference", link: "/reference/keywords", activeMatch: "^/reference/" },
+      {
+        text: "Reference",
+        link: "/reference/keywords",
+        activeMatch: "^/reference/",
+      },
     ],
 
     sidebar: [
@@ -123,7 +120,10 @@ export default defineConfig({
         items: [
           { text: "Convert JavaScript", link: "/guide/migration" },
           { text: "Upgrade from version 2", link: "/guide/upgrade" },
-          { text: "JavaScript compatibility", link: "/guide/javascript-compatibility" },
+          {
+            text: "JavaScript compatibility",
+            link: "/guide/javascript-compatibility",
+          },
           { text: "Testing and debugging", link: "/guide/debugging" },
           { text: "Best practices", link: "/guide/best-practices" },
         ],
@@ -164,14 +164,14 @@ export default defineConfig({
 
     search: { provider: "local" },
     outline: { level: 2 },
-
-    footer: {
-      message: "Released under the MIT License.",
-      copyright: "Copyright © 2025-present NullScript Language Team",
+    editLink: {
+      pattern: "https://github.com/nullscript-lang/docs/edit/main/src/:path",
+      text: "Edit this page",
     },
 
     socialLinks: [
       { icon: "github", link: "https://github.com/nullscript-lang/nullscript" },
+      { icon: "npm", link: "https://www.npmjs.com/package/nullscript" },
     ],
   },
 });

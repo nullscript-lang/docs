@@ -1,3 +1,7 @@
+---
+description: "Short answers about NullScript: speed, npm packages, TypeScript, bundlers, and tests."
+---
+
 # Questions
 
 ## Is NullScript a real language?
@@ -46,7 +50,7 @@ Run `nsc build` first and point the bundler at the output folder. There are no o
 Packages on npm that claim to be NullScript plugins or loaders are not made by the NullScript team.
 :::
 
-## Can I use Jest, vitest, or mocha?
+## Can I use Jest, Vitest, or Mocha?
 
 Yes. Build your tests and run the compiled files:
 
@@ -68,4 +72,4 @@ test("reports the problem", () => {
 
 ## Where can I ask something else?
 
-In [GitHub Discussions](https://github.com/nullscript-lang/nullscript/discussions) or on [Discord](https://discord.gg/W33KGnsF). Report bugs as [issues](https://github.com/nullscript-lang/nullscript/issues).
+In [GitHub Discussions](https://github.com/nullscript-lang/nullscript/discussions). Report bugs as [issues](https://github.com/nullscript-lang/nullscript/issues).

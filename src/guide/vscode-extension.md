@@ -1,3 +1,7 @@
+---
+description: "Types on hover, live errors, completion, and snippets for NullScript in VS Code."
+---
+
 # VS Code
 
 The NullScript Intelligence extension explains your code on hover, reports mistakes while you type, and completes names in `.ns` files.

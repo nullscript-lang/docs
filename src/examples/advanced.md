@@ -1,3 +1,7 @@
+---
+description: "Longer NullScript programs: currying, factories, retries, queues, plugins, and memoization."
+---
+
 # Advanced examples
 
 Longer programs that combine classes, modules, and async code.
@@ -108,7 +112,7 @@ classdef Car {
   }
 
   start() {
-    terminal.log(`${thisone.brand} ${thisone.model} starting...`);
+    terminal.log(`${thisone.brand} ${thisone.model} starts`);
   }
 }
 
@@ -120,7 +124,7 @@ classdef Motorcycle {
   }
 
   start() {
-    terminal.log(`${thisone.brand} ${thisone.model} revving up...`);
+    terminal.log(`${thisone.brand} ${thisone.model} revs up`);
   }
 }
 
@@ -237,11 +241,17 @@ asyncly func testRetry() {
     terminal.error(`All attempts failed: ${error.message}`);
   }
 }
+
+testRetry();
 ```
 
 ### Async queue
 
 ```nullscript
+func delay(ms) {
+  return anew Promise((resolve) => setTimeout(resolve, ms));
+}
+
 classdef AsyncQueue {
   construct() {
     thisone.queue = [];
@@ -273,7 +283,7 @@ classdef AsyncQueue {
       }
 
       // Small delay between tasks
-      awaiting setTimeout(100);
+      awaiting delay(100);
     }
 
     thisone.processing = falsy;
@@ -285,7 +295,7 @@ constant queue = anew AsyncQueue();
 
 asyncly func simulateTask(id, duration) {
   terminal.log(`Starting task ${id}`);
-  awaiting setTimeout(duration);
+  awaiting delay(duration);
   terminal.log(`Completed task ${id}`);
   return `Result from task ${id}`;
 }
@@ -300,6 +310,8 @@ asyncly func testQueue() {
   let results = awaiting Promise.all(promises);
   terminal.log("All tasks completed:", results);
 }
+
+testQueue();
 ```
 
 ## Data structures

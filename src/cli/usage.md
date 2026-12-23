@@ -1,3 +1,7 @@
+---
+description: "Every nsc command and option: build, check, run, test, convert, upgrade, debug, and more."
+---
+
 # Command line
 
 The `nsc` command builds, runs, converts, and inspects NullScript code. Run `nsc <command> --help` for every option.
@@ -57,7 +61,7 @@ nsc check src/ --strict            # Fail on warnings too
 nsc check src/ --format json       # For scripts and editors
 ```
 
-It finds the same problems as `nsc build` and writes nothing. [Error messages](/reference/errors) lists every rule.
+It finds the same problems as `nsc build` and writes nothing. [Error messages](../reference/errors.md) lists every rule.
 
 ### `nsc run`
 
@@ -74,9 +78,10 @@ Input, output, and the exit code are those of your program, and errors point to 
 ```bash
 nsc test                           # Run every .test.ns file in tests/
 nsc test spec                      # Use another folder
+nsc test --runtime node            # Use Node.js even if Bun is installed
 ```
 
-It compiles your source and tests to `dist/test`, then runs the tests. See [Testing](/guide/debugging#write-a-test).
+It compiles your source and tests to `dist/test`, then runs the tests. See [Testing](../guide/debugging.md#write-a-test).
 
 ### `nsc dev`
 
@@ -86,7 +91,7 @@ nsc dev src/ --run-on-save         # Also run the changed file
 nsc dev src/ --outDir build
 ```
 
-Deleting a `.ns` file deletes its output.
+Deleting a `.ns` file deletes its output. Without a folder, `nsc dev` watches `src`.
 
 ### `nsc convert`
 
@@ -98,7 +103,7 @@ nsc convert app.js --format        # Re-indent the result
 nsc convert app.js --report        # Show a summary
 ```
 
-The result is compiled back and compared with the original before anything is written. See [Convert JavaScript](/guide/migration).
+The result is compiled back and compared with the original before anything is written. See [Convert JavaScript](../guide/migration.md).
 
 ### `nsc upgrade`
 
@@ -107,7 +112,7 @@ nsc upgrade src/ --check           # List files with version 2 keywords
 nsc upgrade src/                   # Rewrite them
 ```
 
-If any file has a problem, nothing is changed. See [Upgrade from version 2](/guide/upgrade).
+If any file has a problem, nothing is changed. See [Upgrade from version 2](../guide/upgrade.md).
 
 ## Projects
 
@@ -117,6 +122,7 @@ If any file has a problem, nothing is changed. See [Upgrade from version 2](/gui
 nsc init my-app                    # Create ./my-app
 nsc init                           # Use the current directory
 nsc init --force                   # Allow a non-empty directory
+nsc init my-app --template basic   # The default, and the only template so far
 ```
 
 Existing files are never overwritten.
@@ -143,7 +149,7 @@ nsc debug app.ns --profile         # Record a CPU profile
 
 The debugger shows compiled JavaScript with the same line numbers as your source. Enter `cont`, `next`, `step`, or `exec <code>`, and `.exit` to quit. Open a recorded `.cpuprofile` file in the Performance panel of Chrome DevTools.
 
-## Inspecting Code
+## Inspect code
 
 ### `nsc analyze`
 
@@ -153,12 +159,12 @@ nsc analyze src/ --format markdown --output reports/
 nsc analyze src/ --bundle-size-limit 1000000 --build-time-budget 5000
 ```
 
-Reports sizes, compile time, decision points, imports, and files with identical output. The command fails when a limit is exceeded, so you can use it in CI. The size limit is in bytes and the time budget in milliseconds.
+Reports sizes, compile time, decision points, imports, and files with identical output. The command fails when a limit is exceeded, so you can use it in CI. The format is `html`, `json`, `markdown`, or `text`. The size limit is in bytes and the time budget in milliseconds.
 
 ### `nsc analyze-clean`
 
 ```bash
-nsc analyze-clean
+nsc analyze-clean                  # Asks before it deletes
 nsc analyze-clean --reports-dir custom/ --force
 ```
 
@@ -195,6 +201,7 @@ For editor integrations. Prints completions at a position and every problem in t
 
 ```bash
 nsc complete src/app.ns --line 10 --column 5 --format json
+nsc complete src/app.ns --line 10 --column 5 --format text
 ```
 
 ### `nsc system`
@@ -202,6 +209,20 @@ nsc complete src/app.ns --line 10 --column 5 --format json
 ```bash
 nsc system
 ```
+
+## Short options
+
+| Short | Long | Used by |
+| --- | --- | --- |
+| `-o` | `--outDir` | `nsc build`, `nsc dev` |
+| `-o` | `--output` | `nsc analyze`, `nsc convert` |
+| `-f` | `--force` | `nsc convert`, `nsc analyze-clean` |
+| `-c` | `--category` | `nsc keywords` |
+| `-d` | `--detailed` | `nsc info` |
+| `-g`, `-s`, `-v` | `--generate`, `--show`, `--validate` | `nsc config` |
+| `-l`, `-c` | `--line`, `--column` | `nsc complete` |
+| `-t` | `--template` | `nsc init` |
+| `-v` | `--version` | `nsc` on its own |
 
 ## Continuous integration
 
@@ -212,8 +233,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: npm ci
@@ -221,8 +242,8 @@ jobs:
       - run: npx nsc analyze src/ --bundle-size-limit 1000000
 ```
 
-## Getting help
+## Get help
 
-- CLI Help: `nsc --help` or `nsc <command> --help`
-- Keywords: [Keywords Reference](/reference/keywords)
-- Issues: [Report bugs and feature requests](https://github.com/nullscript-lang/nullscript/issues)
+- `nsc --help` lists the commands, and `nsc <command> --help` lists the options of one
+- [Keywords](../reference/keywords.md) explains every word
+- [GitHub issues](https://github.com/nullscript-lang/nullscript/issues) is the place for bugs and requests

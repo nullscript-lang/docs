@@ -40,7 +40,9 @@ const matches = computed(() => {
       <template v-if="query.trim()"
         >{{ matches.length }} of {{ entries.length }} words</template
       >
-      <template v-else>{{ entries.length }} words, listed by topic below</template>
+      <template v-else
+        >{{ entries.length }} words, listed by topic below</template
+      >
     </p>
     <ul v-if="matches.length > 0">
       <li v-for="entry in matches" :key="entry.nullscript">
@@ -64,25 +66,25 @@ const matches = computed(() => {
 
 <style scoped>
 .keyword-finder {
-  margin: 24px 0;
+  margin: 1.5rem 0;
 }
 
 label {
   display: block;
-  margin-bottom: 8px;
-  font-size: 14px;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 
 input {
   box-sizing: border-box;
   width: 100%;
-  height: 44px;
-  padding: 0 16px;
+  height: 2.75rem;
+  padding: 0 1rem;
   border: 1px solid var(--vp-c-border);
-  border-radius: 10px;
+  border-radius: 0.625rem;
   background: var(--vp-c-bg-elv);
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 input::placeholder {
@@ -95,14 +97,14 @@ input:focus-visible {
 }
 
 .count {
-  margin: 8px 0 0;
+  margin: 0.5rem 0 0;
   color: var(--vp-c-text-2);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
 
 ul {
-  margin: 8px 0 0;
+  margin: 0.5rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -110,12 +112,12 @@ ul {
 li {
   display: grid;
   grid-template-columns: 11ch minmax(0, 1fr);
-  gap: 0 16px;
+  gap: 0 1rem;
   margin: 0;
-  padding: 10px 0;
+  padding: 0.625rem 0;
   border-bottom: 1px solid var(--vp-c-divider);
-  font-size: 14px;
-  line-height: 24px;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
 }
 
 .javascript,

@@ -1,3 +1,7 @@
+---
+description: "Move NullScript 2 files to the version 3 keywords with nsc upgrade, with a table of old and new words."
+---
+
 # Upgrade from version 2
 
 Version 3 replaces the keywords. The old ones, such as `run`, `whatever`, and `speak.say`, were hard to connect to JavaScript. The new ones look like the words they stand for.

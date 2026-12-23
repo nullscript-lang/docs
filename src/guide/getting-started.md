@@ -1,3 +1,7 @@
+---
+description: "Create a NullScript project, run it, make a mistake, and compile it to JavaScript."
+---
+
 # Quick start
 
 Make a small project, run it, and compile it. You need [NullScript installed](./installation.md).
@@ -18,6 +22,7 @@ my-app/
 │   └── greet.ns
 ├── tests/
 │   └── greet.test.ns
+├── .gitignore
 ├── nsconfig.json
 └── package.json
 ```

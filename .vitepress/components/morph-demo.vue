@@ -7,13 +7,15 @@ const SAMPLES = [
     name: "Async",
     file: "users",
     lines: [
-      "[async|asyncly] [function|func] loadUser(id) {",
+      "[async|asyncly] [function|func] load(id) {",
       "  [try|trythis] {",
-      "    [const|constant] response = [await|awaiting] fetch(`/users/${id}`);",
-      "    [if|incase] ([!|not ]response.ok) [throw|throwout] [new|anew] Error(id);",
-      "    return [await|awaiting] response.json();",
+      "    [const|constant] user = [await|awaiting] get(id);",
+      "    [if|incase] ([!|not ]user) {",
+      "      [throw|throwout] [new|anew] Error(id);",
+      "    }",
+      "    return user;",
       "  } [catch|catchit] (error) {",
-      "    [console|terminal].error(error.message);",
+      "    [console|terminal].error(error);",
       "  }",
       "}",
     ],
@@ -22,7 +24,7 @@ const SAMPLES = [
     name: "Class",
     file: "dog",
     lines: [
-      "[export|exporting] [class|classdef] Dog [extends|extending] Animal {",
+      "[class|classdef] Dog [extends|extending] Animal {",
       "  [constructor|construct](name) {",
       "    [super|superior](name);",
       "    [this|thisone].isGood = [true|truthy];",
@@ -40,10 +42,10 @@ const SAMPLES = [
     lines: [
       "[let|let] best = 0;",
       "",
-      "[for|foreach] ([const|constant] score [of|outof] scores) {",
-      "  [if|incase] (score [===|equals] null) [continue|continueon];",
-      "  [if|incase] (score [>|above] best [&&|and] score [<=|atmost] 100) {",
-      "    best = score;",
+      "[for|foreach] ([const|constant] n [of|outof] scores) {",
+      "  [if|incase] (n [===|equals] null) [continue|continueon];",
+      "  [if|incase] (n [>|above] best) {",
+      "    best = n;",
       "  }",
       "}",
       "",
@@ -177,39 +179,41 @@ onBeforeUnmount(() => clearTimeout(timer));
 
 <style scoped>
 .morph-demo {
+  container-type: inline-size;
   overflow: hidden;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
+  border-radius: 1rem;
   background: var(--vp-c-bg-elv);
+  box-shadow: var(--ns-card-shadow);
 }
 
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px 16px;
-  padding: 8px;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem;
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
 .tabs,
 .switch {
   display: flex;
-  gap: 4px;
+  gap: 0.25rem;
 }
 
 .switch {
   padding: 2px;
-  border-radius: 10px;
+  border-radius: 0.625rem;
   background: var(--vp-c-bg-soft);
 }
 
 button {
-  min-height: 40px;
-  padding: 0 12px;
-  border-radius: 8px;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
   color: var(--vp-c-text-2);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   transition:
     background-color 160ms var(--ns-ease),
@@ -217,7 +221,7 @@ button {
 }
 
 .switch button {
-  min-height: 36px;
+  min-height: 2.25rem;
 }
 
 button:hover {
@@ -225,7 +229,7 @@ button:hover {
 }
 
 button[aria-pressed="true"] {
-  background: var(--vp-button-alt-bg);
+  background: var(--ns-pressed-bg);
   color: var(--vp-c-text-1);
 }
 
@@ -236,12 +240,12 @@ button[aria-pressed="true"] {
 
 .code {
   margin: 0;
-  padding: 20px;
+  padding: 1.25rem;
   overflow-x: auto;
   color: var(--vp-c-text-1);
   font-family: var(--vp-font-family-mono);
-  font-size: 13px;
-  line-height: 26px;
+  font-size: 0.8125rem;
+  line-height: 1.625rem;
 }
 
 .code:focus-visible,
@@ -252,13 +256,13 @@ button:focus-visible {
 
 .line {
   display: block;
-  min-height: 26px;
+  min-height: 1.625rem;
   white-space: pre;
 }
 
 .word {
   color: var(--ns-keyword);
-  border-radius: 4px;
+  border-radius: 0.25rem;
   transition: background-color 160ms var(--ns-ease);
 }
 
@@ -301,18 +305,18 @@ button:focus-visible {
 
 .pairs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
   margin: 0;
-  padding: 12px 20px 16px;
+  padding: 0.75rem 1.25rem 1rem;
   border-top: 1px solid var(--vp-c-divider);
   font-family: var(--vp-font-family-mono);
-  font-size: 13px;
-  line-height: 28px;
+  font-size: 0.8125rem;
+  line-height: 1.75rem;
 }
 
 .pairs div {
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .pairs dt {
@@ -325,83 +329,52 @@ button:focus-visible {
   color: var(--vp-c-text-1);
 }
 
-@media (min-width: 640px) {
+@media (max-width: 359px) {
   .code {
-    padding: 24px;
-    font-size: 15px;
-    line-height: 30px;
+    padding: 0.75rem;
+    font-size: 0.6875rem;
+    line-height: 1.5rem;
   }
 
   .line {
-    min-height: 30px;
+    min-height: 1.5rem;
   }
 }
 
-@media (min-width: 960px) {
+@media (max-width: 639px) {
+  button,
+  .switch button {
+    min-height: 2.75rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .code {
+    padding: 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.875rem;
+  }
+
+  .line {
+    min-height: 1.875rem;
+  }
+}
+
+@container (min-width: 36rem) {
   .body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-columns: minmax(0, 1fr) 14.5rem;
   }
 
   .code {
-    min-height: 348px;
+    min-height: 21.75rem;
   }
 
   .pairs {
     display: block;
-    padding: 24px;
+    padding: 1.5rem;
     border-top: 0;
     border-left: 1px solid var(--vp-c-divider);
-  }
-}
-
-@media (min-width: 1920px) {
-  .body {
-    grid-template-columns: minmax(0, 1fr) 320px;
-  }
-
-  .code {
-    padding: 32px;
-    font-size: 17px;
-    line-height: 34px;
-  }
-
-  .line {
-    min-height: 34px;
-  }
-
-  .pairs {
-    padding: 32px;
-    font-size: 15px;
-    line-height: 32px;
-  }
-}
-
-@media (min-width: 3000px) {
-  .body {
-    grid-template-columns: minmax(0, 1fr) 440px;
-  }
-
-  button {
-    min-height: 56px;
-    padding: 0 20px;
-    font-size: 20px;
-  }
-
-  .code {
-    padding: 44px;
-    font-size: 25px;
-    line-height: 50px;
-  }
-
-  .line {
-    min-height: 50px;
-  }
-
-  .pairs {
-    padding: 44px;
-    font-size: 21px;
-    line-height: 46px;
   }
 }
 

@@ -1,3 +1,7 @@
+---
+description: "Use NullScript with npm packages, JavaScript files, bundlers, and React, and see what is not supported."
+---
+
 # JavaScript compatibility
 
 NullScript compiles to plain JavaScript, so it works with everything JavaScript works with.

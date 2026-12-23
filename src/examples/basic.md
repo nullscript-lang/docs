@@ -1,6 +1,11 @@
+---
+description: "Short NullScript programs you can open in the playground with one click."
+runnable: true
+---
+
 # Basic examples
 
-Short programs you can paste into the [playground](../playground.md).
+Short programs. **Try it** opens one in the [playground](../playground.md).
 
 ## Hello world
 
@@ -12,10 +17,10 @@ terminal.log("Hello, world");
 
 ```nullscript
 func greet(name) {
-  return `Hello, ${name}! Welcome to NullScript!`;
+  return `Hello, ${name}`;
 }
 
-constant message = greet("Developer");
+constant message = greet("Ada");
 terminal.log(message);
 ```
 
@@ -41,11 +46,11 @@ terminal.log(`Active: ${isActive}`);
 ```nullscript
 func checkAge(age) {
   incase (age atleast 18) {
-    terminal.log("You're an adult!");
+    terminal.log("You are an adult");
   } orelse incase (age atleast 13) {
-    terminal.log("You're a teenager!");
+    terminal.log("You are a teenager");
   } orelse {
-    terminal.log("You're a kid!");
+    terminal.log("You are a child");
   }
 }
 
@@ -73,7 +78,7 @@ foreach (constant fruit outof fruits) {
 func safeDivide(a, b) {
   trythis {
     incase (b equals 0) {
-      throwout anew Error("Division by zero!");
+      throwout anew Error("Cannot divide by zero");
     }
     return a / b;
   } catchit (error) {
@@ -116,12 +121,12 @@ asyncly func fetchData(url) {
 
 asyncly func main() {
   trythis {
-    let data = awaiting fetchData("https://api.example.com/data");
-    terminal.log(`Fetched: ${data.title}`);
+    let data = awaiting fetchData("https://api.github.com/repos/nullscript-lang/nullscript");
+    terminal.log(`${data.name}: ${data.description}`);
   } catchit (error) {
     terminal.error(`Failed to fetch: ${error.message}`);
   }
 }
 
-main();
+awaiting main();
 ```

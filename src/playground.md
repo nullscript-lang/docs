@@ -1,4 +1,6 @@
 ---
+description: "Write NullScript in your browser, see the JavaScript it becomes, and run it. Nothing to install."
+runnable: true
 aside: false
 ---
 
@@ -17,6 +19,8 @@ Write NullScript and see the JavaScript it becomes. This page runs the same comp
 Your code stays in your browser. Programs stop after 10 seconds, and Node.js modules are not available here.
 
 ## Try these
+
+**Try it** puts a sample in the editor above.
 
 ### Basic function
 
@@ -74,7 +78,7 @@ terminal.log(`Total: ${calc.getResult()}`);
 func safeDivide(a, b) {
   trythis {
     incase (b equals 0) {
-      throwout anew Error("Division by zero!");
+      throwout anew Error("Cannot divide by zero");
     }
     return a / b;
   } catchit (error) {
@@ -93,7 +97,7 @@ terminal.log(`Result: ${result}`);
 constant fruits = ["apple", "banana", "cherry"];
 
 foreach (constant fruit outof fruits) {
-  terminal.log(`I love ${fruit}!`);
+  terminal.log(`I love ${fruit}`);
 }
 
 constant numbers = [1, 2, 3, 4, 5];

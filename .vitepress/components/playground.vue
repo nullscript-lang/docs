@@ -1,5 +1,5 @@
 <template>
-  <div class="playground-container">
+  <div ref="container" class="playground-container">
     <div class="input-section">
       <h3>NullScript</h3>
       <textarea
@@ -19,6 +19,7 @@
           Compile
         </button>
         <button
+          ref="runButton"
           @click="isRunning ? stop() : runCode()"
           :disabled="isInputEmpty"
           class="btn btn-primary"
@@ -45,17 +46,15 @@
     <div class="output-container">
       <div class="output-panel">
         <h3>JavaScript</h3>
-        <div class="code-output">{{
-          javascriptCode || "JavaScript appears here"
-        }}</div>
+        <div class="code-output">
+          {{ javascriptCode || "JavaScript appears here" }}
+        </div>
       </div>
 
       <div class="output-panel">
         <h3>Output</h3>
         <div class="console-output" role="log">
-          <div v-if="consoleLines.length === 0">
-            Output appears here
-          </div>
+          <div v-if="consoleLines.length === 0">Output appears here</div>
           <div
             v-for="(line, index) in consoleLines"
             :key="index"
@@ -70,11 +69,13 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { prefersReducedMotion } from "../theme/scroll.js";
 import { loadCompiler } from "../playground/compiler.js";
 
 const TIME_LIMIT = 10_000;
 const OUTPUT_LIMIT = 1_000;
+const CODE_PREFIX = "#code=";
 
 const nullScriptCode = ref(`func greet(name) {
   return \`Hello, \${name}\`;
@@ -88,6 +89,8 @@ const javascriptCode = ref("");
 const consoleLines = ref([]);
 const problems = ref([]);
 const isRunning = ref(false);
+const container = ref(null);
+const runButton = ref(null);
 const isInputEmpty = computed(() => !nullScriptCode.value.trim());
 
 let worker;
@@ -213,8 +216,35 @@ function debouncedTranspile() {
   transpileTimeout = setTimeout(transpile, 300);
 }
 
-onMounted(transpile);
+function readSharedCode() {
+  if (!location.hash.startsWith(CODE_PREFIX)) return null;
+  try {
+    return decodeURIComponent(location.hash.slice(CODE_PREFIX.length));
+  } catch {
+    return null;
+  }
+}
+
+async function loadSharedCode() {
+  const code = readSharedCode();
+  if (code === null) return;
+  history.replaceState(history.state, "", location.pathname + location.search);
+  stop();
+  nullScriptCode.value = code;
+  await Promise.all([transpile(), nextTick()]);
+  container.value?.scrollIntoView({
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
+  });
+  runButton.value?.focus({ preventScroll: true });
+}
+
+onMounted(() => {
+  addEventListener("hashchange", loadSharedCode);
+  if (readSharedCode() === null) transpile();
+  else loadSharedCode();
+});
 onBeforeUnmount(() => {
+  removeEventListener("hashchange", loadSharedCode);
   stop();
   clearTimeout(transpileTimeout);
 });
@@ -224,20 +254,21 @@ onBeforeUnmount(() => {
 .playground-container {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  margin: 24px 0;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+  scroll-margin-top: calc(var(--vp-nav-height) + 1.5rem);
 }
 
 .output-container {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+  gap: 1.5rem;
 }
 
 h3 {
-  margin: 0 0 8px;
-  font-size: 14px;
-  line-height: 20px;
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 .code-input,
@@ -245,22 +276,22 @@ h3 {
 .console-output {
   box-sizing: border-box;
   width: 100%;
-  padding: 16px;
+  padding: 1rem;
   overflow: auto;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
+  border-radius: 0.625rem;
   background: var(--vp-code-block-bg);
   color: var(--vp-c-text-1);
   font-family: var(--vp-font-family-mono);
-  font-size: 14px;
-  line-height: 24px;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
   white-space: pre-wrap;
 }
 
 .code-input {
   display: block;
   white-space: pre;
-  height: 280px;
+  height: 17.5rem;
   resize: vertical;
 }
 
@@ -271,15 +302,15 @@ h3 {
 
 .code-output,
 .console-output {
-  min-height: 120px;
-  max-height: 320px;
+  min-height: 7.5rem;
+  max-height: 20rem;
 }
 
 .button-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 }
 
 .code-output {
@@ -287,10 +318,10 @@ h3 {
 }
 
 .btn {
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 10px;
-  font-size: 14px;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
   font-weight: 500;
   transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -305,6 +336,7 @@ h3 {
 }
 
 .btn-secondary {
+  border: 1px solid var(--vp-c-divider);
   background: var(--vp-button-alt-bg);
   color: var(--vp-c-text-1);
 }
@@ -348,7 +380,7 @@ h3 {
 
   .code-input {
     flex: 1;
-    min-height: 440px;
+    min-height: 27.5rem;
   }
 
   .output-container {
@@ -366,39 +398,13 @@ h3 {
   }
 
   .console-output {
-    min-height: 140px;
+    min-height: 8.75rem;
   }
 }
 
-@media (min-width: 1920px) {
-  .code-input,
-  .code-output,
-  .console-output {
-    font-size: 16px;
-    line-height: 28px;
-  }
-}
-
-@media (min-width: 3000px) {
-  h3,
+@media (pointer: coarse), (max-width: 47.99rem) {
   .btn {
-    font-size: 20px;
-  }
-
-  .btn {
-    height: 56px;
-    padding: 0 24px;
-  }
-
-  .code-input,
-  .code-output,
-  .console-output {
-    font-size: 22px;
-    line-height: 38px;
-  }
-
-  .code-input {
-    min-height: 720px;
+    height: 2.75rem;
   }
 }
 </style>

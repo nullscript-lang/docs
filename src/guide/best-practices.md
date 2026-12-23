@@ -1,3 +1,7 @@
+---
+description: "Short habits that keep NullScript code easy to read and safe to change."
+---
+
 # Best practices
 
 ## Prefer constant

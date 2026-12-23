@@ -1,3 +1,7 @@
+---
+description: "Write NullScript functions with func, arrow functions, asyncly functions, and generators."
+---
+
 # Functions
 
 ## Declare a function
