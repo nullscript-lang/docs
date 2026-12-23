@@ -1,3 +1,7 @@
+---
+description: "Classes in NullScript: classdef, construct, thisone, inheritance, fields, getters, and setters."
+---
+
 # Classes
 
 ## Define a class

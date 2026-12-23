@@ -1,3 +1,7 @@
+---
+description: "Share code between files with importing and exporting, and use npm packages and CommonJS."
+---
+
 # Modules
 
 Each file is a module. `exporting` makes something available to other files, and `importing` uses it.

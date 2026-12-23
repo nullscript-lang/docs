@@ -1,3 +1,7 @@
+---
+description: "Search every NullScript keyword, the JavaScript word it stands for, and a way to remember it."
+---
+
 # Keywords
 
 Every NullScript word and the JavaScript word it stands for.

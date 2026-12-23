@@ -1,10 +1,14 @@
+---
+description: "Highlight NullScript in Vim, Neovim, Emacs, Monaco, and editors that read TextMate grammars."
+---
+
 # Other editors
 
 Only [VS Code](./vscode-extension.md) has an official extension. For other editors, the settings below add basic keyword highlighting.
 
 If your editor lets you pick a language for a file type, choosing JavaScript for `.ns` files is a good start. Strings and comments look right, but most NullScript words stay uncolored.
 
-## Vim and neovim
+## Vim and Neovim
 
 Create a Vim syntax file:
 

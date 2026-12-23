@@ -1,3 +1,7 @@
+---
+description: "Declare NullScript variables with constant and let, and use truthy, falsy, text, and built-in names."
+---
+
 # Variables and values
 
 ## Declare a variable

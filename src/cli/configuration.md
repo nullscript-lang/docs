@@ -1,3 +1,7 @@
+---
+description: "Every option in nsconfig.json, its default, and which nsc commands use it."
+---
+
 # Configuration
 
 `nsconfig.json` in your project folder tells `nsc` where files are. Create one with:

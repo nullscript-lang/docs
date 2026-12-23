@@ -1,3 +1,7 @@
+---
+description: "What each NullScript compiler error and warning means, and how to fix it."
+---
+
 # Error messages
 
 `nsc check`, `nsc build`, the playground, and the [VS Code extension](../guide/vscode-extension.md) report problems in the same words:

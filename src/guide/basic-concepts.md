@@ -1,3 +1,7 @@
+---
+description: "How to guess a NullScript keyword from its JavaScript word, and when a word is a keyword at all."
+---
+
 # How keywords work
 
 One rule covers almost everything: **a NullScript keyword contains the JavaScript word, or its beginning.** When you see an unfamiliar word, look for the JavaScript word inside it.

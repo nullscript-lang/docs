@@ -1,3 +1,7 @@
+---
+description: "What NullScript changes about JavaScript, what stays the same, and where to start."
+---
+
 # Introduction
 
 NullScript is JavaScript with different keywords. Each keyword looks like the word it replaces, so if you can read JavaScript, you can read NullScript.

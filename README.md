@@ -17,8 +17,9 @@ The source of **[nullscript.js.org](https://nullscript.js.org)**: guides, a keyw
 | | |
 | --- | --- |
 | **Guides** | From the first program to classes, async code, and tests |
-| **Reference** | Every keyword, the full syntax, and every error message |
-| **Playground** | Compiles and runs NullScript without a server |
+| **Keyword search** | Find a word in either language, with a way to remember it |
+| **Reference** | Every command, setting, and error message, and the full syntax |
+| **Playground** | Compiles and runs NullScript in your browser. Samples open in it with one click |
 | **Checked samples** | Every code sample is compiled before the site is published |
 
 ## Work on it
@@ -35,9 +36,10 @@ npm run dev
 | `npm run dev` | Start the site and reload on every change |
 | `npm test` | Compile every code sample |
 | `npm run build` | Build the site and check its links |
+| `npm run preview` | Look at the finished build |
 | `npm run update:compiler` | Refresh the playground after a compiler change |
 
-Pages are Markdown files in `src/`. The site is built with [VitePress](https://vitepress.dev).
+Pages are Markdown files in `src/`, and every page has an **Edit this page** link. The site is built with [VitePress](https://vitepress.dev).
 
 Read the [contributing guide](https://nullscript.js.org/community/contribute) before you open a pull request.
 

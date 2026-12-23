@@ -1,3 +1,7 @@
+---
+description: "All NullScript syntax on one page, from variables and loops to classes and modules."
+---
+
 # Syntax
 
 Every construct on one page. For single words, see [Keywords](./keywords.md).

@@ -1,3 +1,7 @@
+---
+description: "Catch and raise errors in NullScript with trythis, catchit, finallydo, and throwout."
+---
+
 # Errors
 
 This page is about errors in your program. For messages from the compiler, see [error messages](../reference/errors.md).

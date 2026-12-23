@@ -1,3 +1,7 @@
+---
+description: "Turn JavaScript files into NullScript with nsc convert, one file or a whole project at a time."
+---
+
 # Convert JavaScript
 
 `nsc convert` rewrites a JavaScript file as NullScript, so you can move a project over one file at a time.

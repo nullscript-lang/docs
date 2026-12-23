@@ -1,3 +1,7 @@
+---
+description: "Install the nsc command with npm on macOS, Linux, or Windows, for every project or just one."
+---
+
 # Installation
 
 You need [Node.js](https://nodejs.org) 18 or higher.
